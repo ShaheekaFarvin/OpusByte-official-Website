@@ -7,10 +7,10 @@ import {
   Cloud,
   Rocket,
   Box,
-  Code2,
   Mouse,
   Sparkles,
-  ShieldCheck
+  ShieldCheck,
+  Users
 } from 'lucide-react';
 
 export default function HeroBanner({ onOpenVideo }) {
@@ -126,28 +126,26 @@ export default function HeroBanner({ onOpenVideo }) {
               <div className="hero-orbit-ring ring-outer" />
               <div className="hero-orbit-ring ring-inner" />
 
-              {/* Central 3D Laptop / Code Core */}
+              {/* Central 3D Laptop with Collaborative Team Visual Inside */}
               <div className="hero-3d-laptop">
                 <div className="laptop-screen">
                   <div className="laptop-screen-topbar">
                     <span className="dot red" />
                     <span className="dot yellow" />
                     <span className="dot green" />
-                    <span className="screen-file">opusbyte.core.ts</span>
+                    <span className="screen-file">opusbyte.workspace</span>
                   </div>
-                  <div className="laptop-screen-body">
-                    <div className="code-emblem">
-                      <Code2 size={32} />
-                    </div>
-                    <div className="code-lines">
-                      <span className="line w-75" />
-                      <span className="line w-55 accent" />
-                      <span className="line w-85" />
-                      <span className="line w-45" />
-                    </div>
+                  <div className="laptop-screen-photo-wrap">
+                    <img
+                      src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=85"
+                      alt="OpusByte Engineering Team Collaborating"
+                      className="laptop-collab-img"
+                    />
+                    <div className="laptop-photo-overlay" />
                     <div className="laptop-live-status">
                       <span className="status-pulse" />
-                      <span>Deploy Ready · v4.2</span>
+                      <Users size={11} />
+                      <span>Team Sync · Live</span>
                     </div>
                   </div>
                 </div>
@@ -162,21 +160,21 @@ export default function HeroBanner({ onOpenVideo }) {
               {/* Dedicated Foreground Layer so Cloud Native & tiles ALWAYS render in front */}
               <div className="hero-float-layer">
                 <div className="hero-float-tile tile-cube-top float-bob-y">
-                  <Box size={22} />
+                  <Box size={20} />
                 </div>
 
                 <div className="hero-float-tile tile-cloud float-bob-x">
-                  <Cloud size={18} />
+                  <Cloud size={17} />
                   <span>Cloud Native</span>
                 </div>
 
                 <div className="hero-float-tile tile-ai float-bob-y">
-                  <Sparkles size={15} className="ai-spark" />
+                  <Sparkles size={14} className="ai-spark" />
                   <span className="ai-glyph">AI</span>
                 </div>
 
                 <div className="hero-float-tile tile-rocket float-bob-x">
-                  <Rocket size={19} />
+                  <Rocket size={18} />
                 </div>
               </div>
             </div>
