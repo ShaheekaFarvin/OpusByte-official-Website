@@ -1,34 +1,73 @@
-import React from 'react';
-import { ArrowUpRight, Play, CheckCircle2, Cpu, ShieldCheck } from 'lucide-react';
+import React, { useState } from 'react';
+import {
+  ArrowUpRight,
+  Play,
+  CheckCircle2,
+  Cpu,
+  Cloud,
+  Rocket,
+  Box,
+  Code2,
+  Mouse,
+  Sparkles,
+  ShieldCheck
+} from 'lucide-react';
 
 export default function HeroBanner({ onOpenVideo }) {
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
+    const y = ((e.clientY - rect.top) / rect.height - 0.5) * -10;
+    setTilt({ x, y });
+  };
+
+  const handleMouseLeave = () => {
+    setTilt({ x: 0, y: 0 });
+  };
+
   return (
-    <section className="banner-three" id="hero">
-      {/* Background Decorative Shapes */}
-      <div 
-        className="deco-shape float-bob-x" 
-        style={{ top: '15%', left: '4%', opacity: 0.7 }}
-      >
-        <svg width="45" height="45" viewBox="0 0 45 45" fill="none">
-          <circle cx="22.5" cy="22.5" r="22.5" fill="var(--thm-secondary)" fillOpacity="0.4" />
-        </svg>
-      </div>
-
-      <div 
-        className="deco-shape float-bob-y" 
-        style={{ top: '65%', left: '8%', opacity: 0.6 }}
-      >
-        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
-          <rect width="36" height="36" rx="8" fill="var(--thm-primary)" fillOpacity="0.3" transform="rotate(25 18 18)" />
-        </svg>
-      </div>
-
-      <div 
-        className="deco-shape rotate-me" 
-        style={{ top: '20%', right: '6%', opacity: 0.5 }}
-      >
-        <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
-          <path d="M30 0L39 21L60 30L39 39L30 60L21 39L0 30L21 21L30 0Z" fill="var(--thm-secondary)" fillOpacity="0.6"/>
+    <section
+      className="banner-three"
+      id="hero"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+    >
+      {/* Ambient Light Rays ("Light Velicham") */}
+      <div className="hero-light-stage" aria-hidden="true">
+        <div className="light-beam light-beam-1" />
+        <div className="light-beam light-beam-2" />
+        <div className="light-orb light-orb-left" />
+        <div className="light-orb light-orb-right" />
+        <svg
+          className="hero-light-waves"
+          viewBox="0 0 1440 420"
+          fill="none"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M-80 350C240 210 520 400 840 260C1140 130 1320 260 1520 140"
+            stroke="url(#heroWaveGrad1)"
+            strokeWidth="2.5"
+          />
+          <path
+            d="M-80 385C280 260 560 420 880 295C1180 175 1340 300 1520 190"
+            stroke="url(#heroWaveGrad2)"
+            strokeWidth="1.5"
+          />
+          <defs>
+            <linearGradient id="heroWaveGrad1" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="var(--thm-accent)" stopOpacity="0" />
+              <stop offset="45%" stopColor="var(--thm-accent)" stopOpacity="0.55" />
+              <stop offset="100%" stopColor="var(--thm-accent)" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="heroWaveGrad2" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="var(--thm-accent)" stopOpacity="0" />
+              <stop offset="60%" stopColor="var(--thm-accent)" stopOpacity="0.3" />
+              <stop offset="100%" stopColor="var(--thm-accent)" stopOpacity="0" />
+            </linearGradient>
+          </defs>
         </svg>
       </div>
 
@@ -37,11 +76,14 @@ export default function HeroBanner({ onOpenVideo }) {
           {/* Left Content Column */}
           <div className="banner-content">
             <div className="hero-badge">
-              <Cpu size={16} color="var(--thm-primary)" />
-              <span>Technology Solutions & AI Innovation</span>
+              <Cpu size={14} className="badge-accent-icon" />
+              <span>Technology Solutions &amp; AI Innovation</span>
             </div>
 
-            <h1>Transform Ideas Into<br />Impactful Digital Products</h1>
+            <h1>
+              Transform Ideas Into{' '}
+              <span className="text-glow-accent">Impactful</span> Digital Products
+            </h1>
 
             <p className="hero-desc">
               We combine software engineering excellence, cloud technologies, and artificial intelligence to deliver innovative solutions that drive growth, efficiency, and long-term success.
@@ -49,12 +91,12 @@ export default function HeroBanner({ onOpenVideo }) {
 
             <div className="banner-btn-group">
               <a href="#services" className="thm-btn">
-                Explore Services <ArrowUpRight size={17} />
+                Explore Services <ArrowUpRight size={16} />
               </a>
 
               <div className="video-trigger-btn" onClick={onOpenVideo}>
                 <div className="play-pulse-circle">
-                  <Play size={20} fill="#fff" />
+                  <Play size={16} fill="currentColor" />
                 </div>
                 <div className="video-btn-text">
                   <span className="label">Watch Company</span>
@@ -62,35 +104,104 @@ export default function HeroBanner({ onOpenVideo }) {
                 </div>
               </div>
             </div>
+
+            <a href="#services" className="hero-scroll-hint">
+              <Mouse size={15} />
+              <span>Scroll Down</span>
+            </a>
           </div>
 
-          {/* Right Image Composition Column */}
-          <div className="banner-images-wrapper">
-            {/* Floating Metric Card */}
-            <div className="hero-floating-stat float-bob-y">
-              <div className="stat-icon-box">
-                <CheckCircle2 size={24} />
+          {/* Right 3D Interactive Visual Stage */}
+          <div className="banner-3d-wrapper">
+            <div
+              className="hero-3d-scene"
+              style={{
+                transform: `perspective(1100px) rotateY(${tilt.x}deg) rotateX(${tilt.y}deg)`
+              }}
+            >
+              {/* Glowing Neural Backdrop Card */}
+              <div className="hero-backdrop-grid" aria-hidden="true" />
+
+              {/* Glowing Orbit Rings */}
+              <div className="hero-orbit-ring ring-outer" />
+              <div className="hero-orbit-ring ring-inner" />
+
+              {/* Central 3D Laptop / Code Core */}
+              <div className="hero-3d-laptop">
+                <div className="laptop-screen">
+                  <div className="laptop-screen-topbar">
+                    <span className="dot red" />
+                    <span className="dot yellow" />
+                    <span className="dot green" />
+                    <span className="screen-file">opusbyte.core.ts</span>
+                  </div>
+                  <div className="laptop-screen-body">
+                    <div className="code-emblem">
+                      <Code2 size={32} />
+                    </div>
+                    <div className="code-lines">
+                      <span className="line w-75" />
+                      <span className="line w-55 accent" />
+                      <span className="line w-85" />
+                      <span className="line w-45" />
+                    </div>
+                    <div className="laptop-live-status">
+                      <span className="status-pulse" />
+                      <span>Deploy Ready · v4.2</span>
+                    </div>
+                  </div>
+                </div>
+                <div className="laptop-keyboard-base" />
               </div>
-              <div className="stat-text">
-                <h4>99.9%</h4>
-                <p>Enterprise Scalability & SLA</p>
+
+              {/* 3D Pedestal Platform */}
+              <div className="hero-3d-pedestal">
+                <div className="pedestal-glow" />
+              </div>
+
+              {/* Dedicated Foreground Layer so Cloud Native & tiles ALWAYS render in front */}
+              <div className="hero-float-layer">
+                <div className="hero-float-tile tile-cube-top float-bob-y">
+                  <Box size={22} />
+                </div>
+
+                <div className="hero-float-tile tile-cloud float-bob-x">
+                  <Cloud size={18} />
+                  <span>Cloud Native</span>
+                </div>
+
+                <div className="hero-float-tile tile-ai float-bob-y">
+                  <Sparkles size={15} className="ai-spark" />
+                  <span className="ai-glyph">AI</span>
+                </div>
+
+                <div className="hero-float-tile tile-rocket float-bob-x">
+                  <Rocket size={19} />
+                </div>
               </div>
             </div>
 
-            {/* Main Technology Solutions Visual */}
-            <div className="hero-main-card">
-              <img 
-                src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=900&q=80" 
-                alt="OpusByte Software Engineers Designing Scalable Systems" 
-              />
-            </div>
+            {/* Docked Bottom Metrics Bar */}
+            <div className="hero-metrics-dock">
+              <div className="hero-floating-stat">
+                <div className="stat-icon-box">
+                  <CheckCircle2 size={18} />
+                </div>
+                <div className="stat-text">
+                  <h4>99.9%</h4>
+                  <p>Enterprise Scalability &amp; SLA</p>
+                </div>
+              </div>
 
-            {/* Secondary Accent Card */}
-            <div className="hero-secondary-card float-bob-x">
-              <img 
-                src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80" 
-                alt="Intelligent Cloud & AI Integration" 
-              />
+              <div className="hero-floating-stat">
+                <div className="stat-icon-box">
+                  <ShieldCheck size={18} />
+                </div>
+                <div className="stat-text">
+                  <h4>100+</h4>
+                  <p>Cloud &amp; AI Deployments</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>

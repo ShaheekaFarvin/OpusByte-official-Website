@@ -1,15 +1,17 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Sparkles, 
-  Phone, 
-  Mail, 
-  Search, 
-  Menu, 
-  ChevronDown, 
-  ArrowUpRight 
+import {
+  Sparkles,
+  Phone,
+  Mail,
+  Search,
+  Menu,
+  ChevronDown,
+  ArrowUpRight,
+  Sun,
+  Moon
 } from 'lucide-react';
 
-export default function Header({ onOpenSearch, onOpenMobileMenu }) {
+export default function Header({ theme, onToggleTheme, onOpenSearch, onOpenMobileMenu }) {
   const [isSticky, setIsSticky] = useState(false);
 
   useEffect(() => {
@@ -32,16 +34,18 @@ export default function Header({ onOpenSearch, onOpenMobileMenu }) {
         <div className="container">
           <div className="main-header-top-inner">
             <div className="top-left-announcement">
-              <span className="badge-icon"><Sparkles size={15} color="var(--thm-secondary)" /></span>
+              <span className="badge-icon">
+                <Sparkles size={14} color="var(--thm-accent)" />
+              </span>
               <span>OpusByte: Transforming Ideas Into Impactful Digital Products & Intelligent Solutions</span>
             </div>
             <ul className="top-right-contacts">
               <li>
-                <Phone size={14} color="var(--thm-secondary)" />
+                <Phone size={13} color="var(--thm-accent)" />
                 <a href="tel:18005550198">+1 (800) 555-0198</a>
               </li>
               <li>
-                <Mail size={14} color="var(--thm-secondary)" />
+                <Mail size={13} color="var(--thm-accent)" />
                 <a href="mailto:contact@opusbyte.com">contact@opusbyte.com</a>
               </li>
             </ul>
@@ -62,7 +66,7 @@ export default function Header({ onOpenSearch, onOpenMobileMenu }) {
             {/* Desktop Navigation Links */}
             <nav className="main-nav-menu">
               <div className="nav-item active">
-                <a href="#">Home <ChevronDown size={14} /></a>
+                <a href="#">Home <ChevronDown size={13} /></a>
                 <ul className="nav-dropdown">
                   <li><a href="#hero">Technology Solutions</a></li>
                   <li><a href="#about">About OpusByte</a></li>
@@ -75,7 +79,7 @@ export default function Header({ onOpenSearch, onOpenMobileMenu }) {
               </div>
 
               <div className="nav-item">
-                <a href="#services">Services <ChevronDown size={14} /></a>
+                <a href="#services">Services <ChevronDown size={13} /></a>
                 <ul className="nav-dropdown">
                   <li><a href="#services">Custom Software Development</a></li>
                   <li><a href="#services">Web & Mobile Applications</a></li>
@@ -87,7 +91,7 @@ export default function Header({ onOpenSearch, onOpenMobileMenu }) {
               </div>
 
               <div className="nav-item">
-                <a href="#portfolio">Case Studies <ChevronDown size={14} /></a>
+                <a href="#portfolio">Case Studies <ChevronDown size={13} /></a>
                 <ul className="nav-dropdown">
                   <li><a href="#portfolio">AI & Automation</a></li>
                   <li><a href="#portfolio">Cloud-Native Platforms</a></li>
@@ -106,24 +110,36 @@ export default function Header({ onOpenSearch, onOpenMobileMenu }) {
 
             {/* Right Side Actions */}
             <div className="header-right-actions">
-              <button 
-                className="search-toggler-btn" 
+              <button
+                className="theme-toggle-btn"
+                onClick={onToggleTheme}
+                aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+                title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Theme`}
+              >
+                {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+                <span className="theme-toggle-label">
+                  {theme === 'dark' ? 'Light' : 'Dark'}
+                </span>
+              </button>
+
+              <button
+                className="search-toggler-btn"
                 onClick={onOpenSearch}
                 aria-label="Search"
               >
-                <Search size={18} />
+                <Search size={16} />
               </button>
 
               <a href="#footer" className="thm-btn header-cta-btn">
-                Get In Touch <ArrowUpRight size={16} />
+                Get In Touch <ArrowUpRight size={15} />
               </a>
 
-              <button 
+              <button
                 className="mobile-nav-toggler"
                 onClick={onOpenMobileMenu}
                 aria-label="Toggle Menu"
               >
-                <Menu size={22} />
+                <Menu size={20} />
               </button>
             </div>
           </div>
