@@ -1,30 +1,36 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   ArrowUpRight,
   Play,
   CheckCircle2,
   Cpu,
-  Cloud,
-  Rocket,
-  Box,
   Mouse,
-  Sparkles,
   ShieldCheck,
-  Users
+  Activity
 } from 'lucide-react';
 
 export default function HeroBanner({ onOpenVideo }) {
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const [pointer, setPointer] = useState({ x: 0, y: 0 });
+  const [scrollOffset, setScrollOffset] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const y = Math.min(window.scrollY, 600);
+      setScrollOffset(y * 0.08);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
-    const y = ((e.clientY - rect.top) / rect.height - 0.5) * -10;
-    setTilt({ x, y });
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    setPointer({ x, y });
   };
 
   const handleMouseLeave = () => {
-    setTilt({ x: 0, y: 0 });
+    setPointer({ x: 0, y: 0 });
   };
 
   return (
@@ -111,93 +117,74 @@ export default function HeroBanner({ onOpenVideo }) {
             </a>
           </div>
 
-          {/* Right 3D Interactive Visual Stage */}
-          <div className="banner-3d-wrapper">
+          {/* Right Multi-Plane 3D Parallax Showcase */}
+          <div className="hero-parallax-stage">
+            {/* Back Ambient Frame */}
             <div
-              className="hero-3d-scene"
+              className="parallax-back-glow"
               style={{
-                transform: `perspective(1100px) rotateY(${tilt.x}deg) rotateX(${tilt.y}deg)`
+                transform: `translate3d(${pointer.x * -14}px, ${pointer.y * -14 - scrollOffset * 0.4}px, 0)`
+              }}
+              aria-hidden="true"
+            />
+
+            {/* Main Primary Photo Plane */}
+            <div
+              className="parallax-main-frame card-3d"
+              style={{
+                transform: `perspective(1200px) rotateY(${pointer.x * 8}deg) rotateX(${pointer.y * -8}deg) translateY(${-scrollOffset * 0.5}px)`
               }}
             >
-              {/* Glowing Neural Backdrop Card */}
-              <div className="hero-backdrop-grid" aria-hidden="true" />
+              <img
+                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=85"
+                alt="OpusByte Engineering Team Collaborating"
+                className="parallax-main-img"
+              />
+              <div className="parallax-img-vignette" />
+            </div>
 
-              {/* Glowing Orbit Rings */}
-              <div className="hero-orbit-ring ring-outer" />
-              <div className="hero-orbit-ring ring-inner" />
-
-              {/* Central 3D Laptop with Collaborative Team Visual Inside */}
-              <div className="hero-3d-laptop">
-                <div className="laptop-screen">
-                  <div className="laptop-screen-topbar">
-                    <span className="dot red" />
-                    <span className="dot yellow" />
-                    <span className="dot green" />
-                    <span className="screen-file">opusbyte.workspace</span>
-                  </div>
-                  <div className="laptop-screen-photo-wrap">
-                    <img
-                      src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=85"
-                      alt="OpusByte Engineering Team Collaborating"
-                      className="laptop-collab-img"
-                    />
-                    <div className="laptop-photo-overlay" />
-                    <div className="laptop-live-status">
-                      <span className="status-pulse" />
-                      <Users size={11} />
-                      <span>Team Sync · Live</span>
-                    </div>
-                  </div>
-                </div>
-                <div className="laptop-keyboard-base" />
+            {/* Mid-Layer Top-Right Architecture Card */}
+            <div
+              className="parallax-layer-card parallax-card-top"
+              style={{
+                transform: `translate3d(${pointer.x * 22}px, ${pointer.y * 18 - scrollOffset * 0.9}px, 40px)`
+              }}
+            >
+              <div className="p-card-icon">
+                <Activity size={17} />
               </div>
-
-              {/* 3D Pedestal Platform */}
-              <div className="hero-3d-pedestal">
-                <div className="pedestal-glow" />
-              </div>
-
-              {/* Dedicated Foreground Layer so Cloud Native & tiles ALWAYS render in front */}
-              <div className="hero-float-layer">
-                <div className="hero-float-tile tile-cube-top float-bob-y">
-                  <Box size={20} />
-                </div>
-
-                <div className="hero-float-tile tile-cloud float-bob-x">
-                  <Cloud size={17} />
-                  <span>Cloud Native</span>
-                </div>
-
-                <div className="hero-float-tile tile-ai float-bob-y">
-                  <Sparkles size={14} className="ai-spark" />
-                  <span className="ai-glyph">AI</span>
-                </div>
-
-                <div className="hero-float-tile tile-rocket float-bob-x">
-                  <Rocket size={18} />
-                </div>
+              <div>
+                <span className="p-card-kicker">Cloud &amp; AI Core</span>
+                <strong>Real-Time Delivery</strong>
               </div>
             </div>
 
-            {/* Docked Bottom Metrics Bar */}
-            <div className="hero-metrics-dock">
-              <div className="hero-floating-stat">
-                <div className="stat-icon-box">
-                  <CheckCircle2 size={18} />
+            {/* Foreground Bottom-Left Metrics Plane */}
+            <div
+              className="parallax-layer-card parallax-card-bottom"
+              style={{
+                transform: `translate3d(${pointer.x * 28}px, ${pointer.y * 24 + scrollOffset * 0.45}px, 60px)`
+              }}
+            >
+              <div className="parallax-stat-pair">
+                <div className="p-stat-item">
+                  <div className="stat-icon-box">
+                    <CheckCircle2 size={17} />
+                  </div>
+                  <div className="stat-text">
+                    <h4>99.9%</h4>
+                    <p>Enterprise SLA</p>
+                  </div>
                 </div>
-                <div className="stat-text">
-                  <h4>99.9%</h4>
-                  <p>Enterprise Scalability &amp; SLA</p>
-                </div>
-              </div>
-
-              <div className="hero-floating-stat">
-                <div className="stat-icon-box">
-                  <ShieldCheck size={18} />
-                </div>
-                <div className="stat-text">
-                  <h4>100+</h4>
-                  <p>Cloud &amp; AI Deployments</p>
+                <div className="p-stat-divider" />
+                <div className="p-stat-item">
+                  <div className="stat-icon-box">
+                    <ShieldCheck size={17} />
+                  </div>
+                  <div className="stat-text">
+                    <h4>100+</h4>
+                    <p>Deployments</p>
+                  </div>
                 </div>
               </div>
             </div>
