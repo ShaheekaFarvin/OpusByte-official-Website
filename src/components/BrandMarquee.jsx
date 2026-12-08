@@ -1,51 +1,52 @@
 import React from 'react';
 import {
-  Cloud,
-  Terminal,
-  Layers,
-  Database,
-  Cpu,
-  Globe2,
-  Server,
-  Sparkles,
-  Code2,
-  Smartphone,
-  Network,
-  GitBranch,
-  Box
-} from 'lucide-react';
+  ReactIcon,
+  TypeScriptIcon,
+  PythonIcon,
+  NodeJsIcon,
+  FlutterIcon,
+  PostgresIcon,
+  SwiftIcon,
+  GoIcon,
+  AwsIcon,
+  AzureIcon,
+  GcpIcon,
+  KubernetesIcon,
+  OpenAiIcon,
+  PyTorchIcon,
+  TerraformIcon,
+  RedisIcon
+} from './TechBrandIcons';
 
 const allTechnologies = [
-  { name: 'React & Next.js', category: 'Frontend Framework', icon: Globe2 },
-  { name: 'TypeScript', category: 'Typed Core Language', icon: Code2 },
-  { name: 'Python & FastAPI', category: 'Backend & AI Systems', icon: Terminal },
-  { name: 'Node.js & Express', category: 'Server Architecture', icon: Server },
-  { name: 'Flutter & React Native', category: 'Cross-Platform Mobile', icon: Smartphone },
-  { name: 'PostgreSQL & MongoDB', category: 'Relational & NoSQL', icon: Database },
-  { name: 'Swift & Kotlin', category: 'Native Mobile Engineering', icon: Smartphone },
-  { name: 'Go & Microservices', category: 'High-Concurrency Systems', icon: Layers },
-  { name: 'Amazon Web Services (AWS)', category: 'Cloud Infrastructure', icon: Cloud },
-  { name: 'Microsoft Azure', category: 'Enterprise Cloud', icon: Layers },
-  { name: 'Google Cloud Platform (GCP)', category: 'Cloud & AI Platform', icon: Globe2 },
-  { name: 'Kubernetes & Docker', category: 'Container Orchestration', icon: Box },
-  { name: 'Artificial Intelligence & OpenAI', category: 'Intelligent Automation', icon: Sparkles },
-  { name: 'PyTorch & TensorFlow', category: 'Machine Learning Models', icon: Cpu },
-  { name: 'Terraform & CI/CD Pipelines', category: 'Infrastructure as Code', icon: GitBranch },
-  { name: 'Redis & Apache Kafka', category: 'Caching & Event Streaming', icon: Network }
+  { name: 'React & Next.js', category: 'Frontend Framework', icon: ReactIcon },
+  { name: 'TypeScript', category: 'Typed Core Language', icon: TypeScriptIcon },
+  { name: 'Python & FastAPI', category: 'Backend & AI Systems', icon: PythonIcon },
+  { name: 'Node.js & Express', category: 'Server Architecture', icon: NodeJsIcon },
+  { name: 'Flutter & React Native', category: 'Cross-Platform Mobile', icon: FlutterIcon },
+  { name: 'PostgreSQL & MongoDB', category: 'Relational & NoSQL', icon: PostgresIcon },
+  { name: 'Swift & Kotlin', category: 'Native Mobile Engineering', icon: SwiftIcon },
+  { name: 'Go & Microservices', category: 'High-Concurrency Systems', icon: GoIcon },
+  { name: 'Amazon Web Services (AWS)', category: 'Cloud Infrastructure', icon: AwsIcon },
+  { name: 'Microsoft Azure', category: 'Enterprise Cloud', icon: AzureIcon },
+  { name: 'Google Cloud Platform (GCP)', category: 'Cloud & AI Platform', icon: GcpIcon },
+  { name: 'Kubernetes & Docker', category: 'Container Orchestration', icon: KubernetesIcon },
+  { name: 'Artificial Intelligence & OpenAI', category: 'Intelligent Automation', icon: OpenAiIcon },
+  { name: 'PyTorch & TensorFlow', category: 'Machine Learning Models', icon: PyTorchIcon },
+  { name: 'Terraform & CI/CD Pipelines', category: 'Infrastructure as Code', icon: TerraformIcon },
+  { name: 'Redis & Apache Kafka', category: 'Caching & Event Streaming', icon: RedisIcon }
 ];
 
 const domainHighlights = [
-  { label: 'Cloud Transformation', desc: 'AWS, Azure, GCP & Kubernetes', icon: Cloud },
-  { label: 'AI & Machine Learning', desc: 'OpenAI, PyTorch, TensorFlow & LLMs', icon: Cpu },
-  { label: 'Modern Web & Mobile', desc: 'React, Next.js, TypeScript & Flutter', icon: Globe2 },
-  { label: 'Enterprise Systems', desc: 'PostgreSQL, Microservices & Docker', icon: Layers }
+  { label: 'Cloud Transformation', desc: 'AWS, Azure, GCP & Kubernetes', icon: AzureIcon },
+  { label: 'AI & Machine Learning', desc: 'OpenAI, PyTorch, TensorFlow & LLMs', icon: OpenAiIcon },
+  { label: 'Modern Web & Mobile', desc: 'React, Next.js, TypeScript & Flutter', icon: ReactIcon },
+  { label: 'Enterprise Systems', desc: 'PostgreSQL, Microservices & Docker', icon: KubernetesIcon }
 ];
 
 export default function BrandMarquee() {
   return (
     <section className="technologies-section" id="technologies">
-      <div className="section-ambient-glow tech-glow" aria-hidden="true" />
-
       <div className="container">
         {/* Section Title */}
         <div className="sec-title text-center" style={{ marginBottom: '28px' }}>
@@ -67,7 +68,7 @@ export default function BrandMarquee() {
             return (
               <div key={idx} className="tech-highlight-pill card-3d">
                 <div className="tech-highlight-icon">
-                  <Icon size={18} />
+                  <Icon />
                 </div>
                 <div>
                   <strong>{dh.label}</strong>
@@ -88,7 +89,7 @@ export default function BrandMarquee() {
               return (
                 <div key={`tech-a-${i}`} className="tech-card-item">
                   <div className="tech-icon-box">
-                    <Icon size={18} />
+                    <Icon />
                   </div>
                   <div className="tech-info">
                     <span className="tech-name">{t.name}</span>
@@ -105,7 +106,7 @@ export default function BrandMarquee() {
               return (
                 <div key={`tech-b-${i}`} className="tech-card-item">
                   <div className="tech-icon-box">
-                    <Icon size={18} />
+                    <Icon />
                   </div>
                   <div className="tech-info">
                     <span className="tech-name">{t.name}</span>
