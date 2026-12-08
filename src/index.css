@@ -3839,3 +3839,86 @@ footer[id] {
     color: #7c8526;
   }
 }
+
+/* Dark Theme: White Contrast "Get In Touch" Card */
+[data-theme="dark"] .footer-quote-box {
+  background: #ffffff;
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="dark"] .footer-quote-box .footer-pill-badge {
+  background: rgba(124, 133, 38, 0.12);
+  border-color: rgba(124, 133, 38, 0.35);
+  color: #6b731e;
+}
+
+[data-theme="dark"] .footer-quote-box .footer-availability-badge {
+  background: #f2f3f5;
+  border-color: #e2e5ea;
+  color: #4b525c;
+}
+
+[data-theme="dark"] .footer-quote-box .quote-box-text h2 {
+  color: #121212;
+}
+
+[data-theme="dark"] .footer-quote-box .text-glow-accent {
+  color: #7c8526;
+  text-shadow: none;
+}
+
+[data-theme="dark"] .footer-quote-box .quote-box-text p {
+  color: #4b525c;
+}
+
+[data-theme="dark"] .footer-quote-box .topic-chip {
+  background: #f2f3f5;
+  border-color: #e2e5ea;
+  color: #4b525c;
+}
+
+[data-theme="dark"] .footer-quote-box .topic-chip:hover {
+  border-color: #7c8526;
+  color: #121212;
+}
+
+[data-theme="dark"] .footer-quote-box .topic-chip.active {
+  background: #121212;
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 6px 16px rgba(18, 18, 18, 0.22);
+}
+
+[data-theme="dark"] .footer-quote-box .quote-form-panel {
+  background: #f4f5f7;
+  border-color: #e2e5ea;
+}
+
+[data-theme="dark"] .footer-quote-box .quote-form-label {
+  color: #4b525c;
+}
+
+[data-theme="dark"] .footer-quote-box .quote-form-label strong {
+  color: #6b731e;
+}
+
+[data-theme="dark"] .footer-quote-box .quote-input {
+  background: #ffffff;
+  border-color: #d8dce3;
+  color: #121212;
+}
+
+[data-theme="dark"] .footer-quote-box .quote-input::placeholder {
+  color: #7c828d;
+}
+
+[data-theme="dark"] .footer-quote-box .quote-form-note {
+  color: #6e7681;
+}
+
+[data-theme="dark"] .footer-quote-box .thm-btn {
+  background: linear-gradient(135deg, #252716 0%, #121212 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(18, 18, 18, 0.24);
+}

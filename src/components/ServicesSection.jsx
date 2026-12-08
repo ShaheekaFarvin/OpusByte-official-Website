@@ -127,7 +127,7 @@ function ServiceFlowCard({ item, onSelect }) {
 }
 
 export default function ServicesSection({ onSelectDetail }) {
-  const [openMobileId, setOpenMobileId] = useState(1);
+  const [openMobileId, setOpenMobileId] = useState(null);
 
   const handleSelect = (item) => {
     onSelectDetail?.({
