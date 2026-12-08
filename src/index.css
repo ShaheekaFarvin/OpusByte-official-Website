@@ -109,7 +109,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   font-size: 16px;
 }
 
@@ -836,12 +836,12 @@ textarea {
   padding: 20px 12px 28px;
 }
 
-.parallax-back-glow {
+.parallax-back-frame {
   position: absolute;
-  inset: 10px 20px 20px;
-  border-radius: 26px;
-  background: radial-gradient(circle at 60% 35%, rgba(var(--thm-accent-rgb), 0.28), transparent 70%);
-  border: 1px solid rgba(var(--thm-accent-rgb), 0.16);
+  inset: 12px 18px 20px;
+  border-radius: 24px;
+  background: var(--thm-gray-bg);
+  border: 1px solid var(--thm-border-subtle);
   pointer-events: none;
   transition: transform 0.16s ease-out;
 }
@@ -3573,4 +3573,103 @@ section {
 
 [data-theme="light"] .footer-three {
   background-color: #e8eaee;
+}
+
+/* ==========================================================================
+   SMOOTH SCROLL FLOW & REVEAL ANIMATIONS
+   ========================================================================== */
+
+section[id],
+footer[id] {
+  scroll-margin-top: 76px;
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Remove Green Ambient Light Glows ("Pachcha Light Velicham") */
+.section-ambient-glow,
+.hero-light-stage,
+.footer-horizon-glow,
+.footer-ambient-orb,
+.quote-box-glow-sweep,
+.cta-three-bg-overlay {
+  display: none !important;
+}
+
+/* Redesigned Lower Footer Background Color (Sleek Deep Charcoal in Both Themes) */
+.footer-three {
+  background-color: #090b09 !important;
+  color: #a6ada4;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="light"] .footer-three {
+  background-color: #141613 !important;
+  color: #b4bab1;
+  border-top: 1px solid rgba(18, 18, 18, 0.12);
+}
+
+.footer-three .footer-logo,
+.footer-three .footer-widget h3.widget-title,
+.footer-three .footer-bottom-bar strong {
+  color: #ffffff;
+}
+
+.footer-three .footer-about-text,
+.footer-three .footer-links-list li a,
+.footer-three .footer-contact-info li,
+.footer-three .footer-contact-info a,
+.footer-three .footer-bottom-bar,
+.footer-three .footer-legal-links a {
+  color: #a6ada4;
+}
+
+.footer-three .footer-links-list li a:hover,
+.footer-three .footer-contact-info a:hover,
+.footer-three .footer-legal-links a:hover {
+  color: #ccd933;
+}
+
+.footer-three .footer-social-links a {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.footer-three .footer-social-links a:hover {
+  background: #ccd933;
+  color: #121212;
+}
+
+.footer-three .contact-icon-chip {
+  background: rgba(204, 217, 51, 0.14);
+  color: #ccd933;
+}
+
+.footer-three .footer-bottom-bar {
+  border-top-color: rgba(255, 255, 255, 0.1);
 }

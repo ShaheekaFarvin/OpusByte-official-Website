@@ -34,6 +34,120 @@ export default function App() {
     localStorage.setItem('opusbyte-theme', theme);
   }, [theme]);
 
+  // Smooth Lenis-style inertia wheel & anchor scrolling
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let currentY = window.scrollY;
+    let targetY = window.scrollY;
+    let rafId = null;
+
+    const maxScroll = () =>
+      Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+    const tick = () => {
+      currentY += (targetY - currentY) * 0.085;
+      window.scrollTo(0, currentY);
+
+      if (Math.abs(targetY - currentY) > 0.4) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        currentY = targetY;
+        window.scrollTo(0, targetY);
+        rafId = null;
+      }
+    };
+
+    const startTick = () => {
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    };
+
+    const onWheel = (e) => {
+      if (e.ctrlKey || e.metaKey) return;
+      if (document.querySelector('.detail-modal-overlay, .search-modal-overlay.active, .video-modal-overlay')) {
+        return;
+      }
+      e.preventDefault();
+      if (!rafId) {
+        currentY = window.scrollY;
+        targetY = window.scrollY;
+      }
+      targetY = Math.max(0, Math.min(maxScroll(), targetY + e.deltaY * 0.95));
+      startTick();
+    };
+
+    const onAnchorClick = (e) => {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+      const hash = link.getAttribute('href');
+      if (!hash || hash === '#') {
+        e.preventDefault();
+        currentY = window.scrollY;
+        targetY = 0;
+        startTick();
+        return;
+      }
+      const targetEl = document.querySelector(hash);
+      if (targetEl) {
+        e.preventDefault();
+        currentY = window.scrollY;
+        const top = targetEl.getBoundingClientRect().top + window.scrollY - 72;
+        targetY = Math.max(0, Math.min(maxScroll(), top));
+        startTick();
+      }
+    };
+
+    const onNativeScroll = () => {
+      if (!rafId) {
+        currentY = window.scrollY;
+        targetY = window.scrollY;
+      }
+    };
+
+    window.addEventListener('wheel', onWheel, { passive: false });
+    window.addEventListener('scroll', onNativeScroll, { passive: true });
+    document.addEventListener('click', onAnchorClick);
+
+    return () => {
+      window.removeEventListener('wheel', onWheel);
+      window.removeEventListener('scroll', onNativeScroll);
+      document.removeEventListener('click', onAnchorClick);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  // Scroll-reveal section & card entrance animations
+  useEffect(() => {
+    const targets = document.querySelectorAll(
+      'main > section:not(#hero), footer, .sec-title, .process-card, .project-card, .team-card, .blog-card, .footer-quote-box'
+    );
+
+    targets.forEach((el, index) => {
+      el.classList.add('scroll-reveal');
+      el.style.setProperty('--reveal-delay', `${(index % 3) * 65}ms`);
+    });
+
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+    );
+
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
   const toggleTheme = () => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };

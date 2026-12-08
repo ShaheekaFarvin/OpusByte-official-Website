@@ -40,43 +40,6 @@ export default function HeroBanner({ onOpenVideo }) {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
-      {/* Ambient Light Rays ("Light Velicham") */}
-      <div className="hero-light-stage" aria-hidden="true">
-        <div className="light-beam light-beam-1" />
-        <div className="light-beam light-beam-2" />
-        <div className="light-orb light-orb-left" />
-        <div className="light-orb light-orb-right" />
-        <svg
-          className="hero-light-waves"
-          viewBox="0 0 1440 420"
-          fill="none"
-          preserveAspectRatio="none"
-        >
-          <path
-            d="M-80 350C240 210 520 400 840 260C1140 130 1320 260 1520 140"
-            stroke="url(#heroWaveGrad1)"
-            strokeWidth="2.5"
-          />
-          <path
-            d="M-80 385C280 260 560 420 880 295C1180 175 1340 300 1520 190"
-            stroke="url(#heroWaveGrad2)"
-            strokeWidth="1.5"
-          />
-          <defs>
-            <linearGradient id="heroWaveGrad1" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="var(--thm-accent)" stopOpacity="0" />
-              <stop offset="45%" stopColor="var(--thm-accent)" stopOpacity="0.55" />
-              <stop offset="100%" stopColor="var(--thm-accent)" stopOpacity="0" />
-            </linearGradient>
-            <linearGradient id="heroWaveGrad2" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="var(--thm-accent)" stopOpacity="0" />
-              <stop offset="60%" stopColor="var(--thm-accent)" stopOpacity="0.3" />
-              <stop offset="100%" stopColor="var(--thm-accent)" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
-
       <div className="container">
         <div className="banner-three-grid">
           {/* Left Content Column */}
@@ -119,9 +82,8 @@ export default function HeroBanner({ onOpenVideo }) {
 
           {/* Right Multi-Plane 3D Parallax Showcase */}
           <div className="hero-parallax-stage">
-            {/* Back Ambient Frame */}
             <div
-              className="parallax-back-glow"
+              className="parallax-back-frame"
               style={{
                 transform: `translate3d(${pointer.x * -14}px, ${pointer.y * -14 - scrollOffset * 0.4}px, 0)`
               }}
