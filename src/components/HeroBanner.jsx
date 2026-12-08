@@ -4,9 +4,7 @@ import {
   Play,
   CheckCircle2,
   Cpu,
-  Mouse,
-  ShieldCheck,
-  Activity
+  ShieldCheck
 } from 'lucide-react';
 
 export default function HeroBanner({ onOpenVideo }) {
@@ -73,28 +71,23 @@ export default function HeroBanner({ onOpenVideo }) {
                 </div>
               </div>
             </div>
-
-            <a href="#services" className="hero-scroll-hint">
-              <Mouse size={15} />
-              <span>Scroll Down</span>
-            </a>
           </div>
 
-          {/* Right Multi-Plane 3D Parallax Showcase */}
+          {/* Right Overlapping Dual-Image 3D Parallax Showcase */}
           <div className="hero-parallax-stage">
             <div
               className="parallax-back-frame"
               style={{
-                transform: `translate3d(${pointer.x * -14}px, ${pointer.y * -14 - scrollOffset * 0.4}px, 0)`
+                transform: `translate3d(${pointer.x * -12}px, ${pointer.y * -12 - scrollOffset * 0.35}px, 0)`
               }}
               aria-hidden="true"
             />
 
-            {/* Main Primary Photo Plane */}
+            {/* Primary Main Photo Plane */}
             <div
               className="parallax-main-frame card-3d"
               style={{
-                transform: `perspective(1200px) rotateY(${pointer.x * 8}deg) rotateX(${pointer.y * -8}deg) translateY(${-scrollOffset * 0.5}px)`
+                transform: `perspective(1200px) rotateY(${pointer.x * 7}deg) rotateX(${pointer.y * -7}deg) translateY(${-scrollOffset * 0.45}px)`
               }}
             >
               <img
@@ -105,27 +98,25 @@ export default function HeroBanner({ onOpenVideo }) {
               <div className="parallax-img-vignette" />
             </div>
 
-            {/* Mid-Layer Top-Right Architecture Card */}
+            {/* Secondary Overlapping Photo Plane */}
             <div
-              className="parallax-layer-card parallax-card-top"
+              className="parallax-secondary-frame card-3d"
               style={{
-                transform: `translate3d(${pointer.x * 22}px, ${pointer.y * 18 - scrollOffset * 0.9}px, 40px)`
+                transform: `translate3d(${pointer.x * 20}px, ${pointer.y * 16 - scrollOffset * 0.75}px, 45px)`
               }}
             >
-              <div className="p-card-icon">
-                <Activity size={17} />
-              </div>
-              <div>
-                <span className="p-card-kicker">Cloud &amp; AI Core</span>
-                <strong>Real-Time Delivery</strong>
-              </div>
+              <img
+                src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=800&q=85"
+                alt="Software Engineers Designing Scalable Systems"
+                className="parallax-secondary-img"
+              />
             </div>
 
             {/* Foreground Bottom-Left Metrics Plane */}
             <div
               className="parallax-layer-card parallax-card-bottom"
               style={{
-                transform: `translate3d(${pointer.x * 28}px, ${pointer.y * 24 + scrollOffset * 0.45}px, 60px)`
+                transform: `translate3d(${pointer.x * 26}px, ${pointer.y * 20 + scrollOffset * 0.4}px, 60px)`
               }}
             >
               <div className="parallax-stat-pair">

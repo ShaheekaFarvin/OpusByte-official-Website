@@ -1,8 +1,6 @@
 import React from 'react';
 import {
   CheckCircle,
-  Award,
-  Cpu,
   ArrowUpRight,
   ShieldCheck,
   TrendingUp
@@ -11,8 +9,6 @@ import {
 export default function AboutSection() {
   return (
     <section className="about-three" id="about">
-      <div className="section-ambient-glow about-glow" aria-hidden="true" />
-
       <div className="container">
         <div className="about-three-grid">
           {/* Left Collage Column */}
@@ -82,12 +78,9 @@ export default function AboutSection() {
               We partner with ambitious organizations to build scalable digital products, modernize core systems, and embed AI that drives measurable growth.
             </p>
 
-            {/* Stats Row */}
+            {/* Clean Stat Boxes (No decorative icon boxes) */}
             <div className="about-stats-row">
               <div className="about-stat-box card-3d">
-                <div className="about-stat-icon">
-                  <Award size={21} />
-                </div>
                 <div className="about-stat-text">
                   <h3>Enterprise Solutions</h3>
                   <p>Delivered with 100% Precision</p>
@@ -95,9 +88,6 @@ export default function AboutSection() {
               </div>
 
               <div className="about-stat-box card-3d">
-                <div className="about-stat-icon">
-                  <Cpu size={21} />
-                </div>
                 <div className="about-stat-text">
                   <h3>Cloud &amp; AI Focus</h3>
                   <p>Intelligent, Scalable Architectures</p>

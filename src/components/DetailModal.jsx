@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { X, ArrowUpRight, Sparkles, Calendar, Clock, Star } from 'lucide-react';
+import { X, ArrowUpRight, Calendar, Clock, Star } from 'lucide-react';
 
 export default function DetailModal({ item, onClose }) {
   useEffect(() => {
@@ -13,11 +13,12 @@ export default function DetailModal({ item, onClose }) {
 
   if (!item) return null;
 
-  const Icon = item.icon;
-
   return (
     <div className="detail-modal-overlay" onClick={onClose} role="dialog" aria-modal="true">
-      <div className="detail-modal-card card-3d" onClick={(e) => e.stopPropagation()}>
+      <div
+        className={`detail-modal-card card-3d ${item.isPortrait ? 'is-portrait-layout' : ''}`}
+        onClick={(e) => e.stopPropagation()}
+      >
         <button
           type="button"
           className="detail-modal-close"
@@ -35,16 +36,8 @@ export default function DetailModal({ item, onClose }) {
 
         <div className="detail-modal-body">
           <div className="detail-modal-meta">
-            {Icon && (
-              <span className="detail-modal-icon-chip">
-                <Icon size={18} />
-              </span>
-            )}
             {item.badge && (
-              <span className="detail-modal-badge">
-                <Sparkles size={12} />
-                {item.badge}
-              </span>
+              <span className="detail-modal-badge">{item.badge}</span>
             )}
             {item.date && (
               <span className="detail-meta-text">

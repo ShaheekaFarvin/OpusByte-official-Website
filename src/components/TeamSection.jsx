@@ -39,14 +39,13 @@ export default function TeamSection({ onSelectDetail }) {
       subtitle: member.role,
       description: member.bio,
       image: member.image,
+      isPortrait: true,
       highlights: member.skills
     });
   };
 
   return (
     <section className="team-two" id="team">
-      <div className="section-ambient-glow team-glow" aria-hidden="true" />
-
       <div className="container">
         <div className="sec-title text-center">
           <div className="sub-title">

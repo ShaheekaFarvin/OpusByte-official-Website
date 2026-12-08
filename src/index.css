@@ -3922,3 +3922,99 @@ footer[id] {
   color: #ffffff;
   box-shadow: 0 10px 24px rgba(18, 18, 18, 0.24);
 }
+
+/* Hero Secondary Overlapping Photo */
+.parallax-secondary-frame {
+  position: absolute;
+  top: -10px;
+  right: -6px;
+  z-index: 4;
+  width: 210px;
+  border-radius: 16px;
+  padding: 5px;
+  background: var(--thm-surface-elevated);
+  border: 1px solid var(--thm-border-hover);
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.16s ease-out;
+}
+
+.parallax-secondary-img {
+  width: 100%;
+  height: 138px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+@media (max-width: 575px) {
+  .parallax-secondary-frame {
+    width: 148px;
+    top: -4px;
+    right: 0;
+    padding: 4px;
+  }
+  .parallax-secondary-img {
+    height: 96px;
+  }
+}
+
+/* Services Inline Number + Title Row */
+.service-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.service-title-row .service-card-index {
+  font-family: var(--thm-font-heading);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--thm-accent);
+  opacity: 0.9;
+  line-height: 1.35;
+  flex-shrink: 0;
+}
+
+[data-theme="light"] .service-title-row .service-card-index {
+  color: #7c8526;
+}
+
+.service-title-row h3 {
+  margin-bottom: 0;
+}
+
+/* Full-Portrait Detail Modal Layout (Prevents Cutting on Nest Hub Max / Landscape Tablets) */
+.detail-modal-card.is-portrait-layout {
+  max-width: 720px;
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  overflow: hidden;
+}
+
+.detail-modal-card.is-portrait-layout .detail-modal-media {
+  height: 100%;
+  min-height: 320px;
+  max-height: 460px;
+  border-bottom: none;
+  border-right: 1px solid var(--thm-border-subtle);
+}
+
+.detail-modal-card.is-portrait-layout .detail-modal-media img {
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+@media (max-width: 720px) {
+  .detail-modal-card.is-portrait-layout {
+    grid-template-columns: 1fr;
+    max-width: 460px;
+  }
+
+  .detail-modal-card.is-portrait-layout .detail-modal-media {
+    min-height: 240px;
+    max-height: 300px;
+    border-right: none;
+    border-bottom: 1px solid var(--thm-border-subtle);
+  }
+}

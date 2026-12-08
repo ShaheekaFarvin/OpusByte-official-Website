@@ -1,17 +1,5 @@
 import React, { useState } from 'react';
-import {
-  Code2,
-  Globe,
-  Smartphone,
-  Monitor,
-  Bot,
-  Cloud,
-  RefreshCw,
-  Network,
-  LifeBuoy,
-  ArrowRight,
-  ChevronDown
-} from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 
 const row1Services = [
   {
@@ -19,40 +7,35 @@ const row1Services = [
     num: '01',
     title: 'Custom Software Development',
     desc: 'Bespoke enterprise applications and robust architectures engineered to solve complex operational challenges and align with strategic goals.',
-    tags: ['Microservices', 'Clean Code', 'Enterprise'],
-    icon: Code2
+    tags: ['Microservices', 'Clean Code', 'Enterprise']
   },
   {
     id: 2,
     num: '02',
     title: 'Web Application Development',
     desc: 'High-performance, secure, and modern web platforms built with reactive frameworks, optimized for rapid rendering and fluid user experiences.',
-    tags: ['React & Next.js', 'TypeScript', 'Edge Ready'],
-    icon: Globe
+    tags: ['React & Next.js', 'TypeScript', 'Edge Ready']
   },
   {
     id: 3,
     num: '03',
     title: 'Mobile Application Development',
     desc: 'Intuitive native and cross-platform iOS and Android applications crafted for high engagement, offline capabilities, and seamless sync.',
-    tags: ['iOS & Android', 'Flutter', 'Offline Sync'],
-    icon: Smartphone
+    tags: ['iOS & Android', 'Flutter', 'Offline Sync']
   },
   {
     id: 4,
     num: '04',
     title: 'Desktop Software Solutions',
     desc: 'Engineered desktop systems for Windows, macOS, and Linux that demand intensive data processing, hardware integration, and enterprise reliability.',
-    tags: ['Windows & Mac', 'Linux', 'High Speed'],
-    icon: Monitor
+    tags: ['Windows & Mac', 'Linux', 'High Speed']
   },
   {
     id: 5,
     num: '05',
     title: 'AI Integration & Automation',
     desc: 'Harnessing machine learning, predictive intelligence, and intelligent automation to eliminate repetitive workflows and unlock actionable insights.',
-    tags: ['LLM Pipelines', 'ML Models', 'Automation'],
-    icon: Bot
+    tags: ['LLM Pipelines', 'ML Models', 'Automation']
   }
 ];
 
@@ -62,39 +45,34 @@ const row2Services = [
     num: '06',
     title: 'Cloud Migration & Cloud-Native',
     desc: 'Modernizing IT estates through seamless migration to AWS, Azure, and GCP, architecting microservices with resilient containerization.',
-    tags: ['AWS & GCP', 'Kubernetes', 'Docker'],
-    icon: Cloud
+    tags: ['AWS & GCP', 'Kubernetes', 'Docker']
   },
   {
     id: 7,
     num: '07',
     title: 'Legacy System Modernization',
     desc: 'Transforming monolithic and outdated legacy systems into agile, maintainable, and cloud-ready architectures without disrupting active operations.',
-    tags: ['Zero Downtime', 'Cloud-Ready', 'Refactoring'],
-    icon: RefreshCw
+    tags: ['Zero Downtime', 'Cloud-Ready', 'Refactoring']
   },
   {
     id: 8,
     num: '08',
     title: 'API Development & Integration',
     desc: 'Designing secure, standards-compliant RESTful & GraphQL APIs that unify disparate software systems and foster seamless interoperability.',
-    tags: ['REST & GraphQL', 'OAuth 2.0', 'Webhooks'],
-    icon: Network
+    tags: ['REST & GraphQL', 'OAuth 2.0', 'Webhooks']
   },
   {
     id: 9,
     num: '09',
     title: 'Maintenance & Technical Support',
     desc: 'Continuous proactive monitoring, security patch management, performance tuning, and 24/7 technical support for mission-critical software.',
-    tags: ['24/7 SLA', 'Monitoring', 'Security'],
-    icon: LifeBuoy
+    tags: ['24/7 SLA', 'Monitoring', 'Security']
   }
 ];
 
 const allServices = [...row1Services, ...row2Services];
 
 function ServiceFlowCard({ item, onSelect }) {
-  const Icon = item.icon;
   return (
     <div
       className="service-flow-card card-3d"
@@ -108,14 +86,11 @@ function ServiceFlowCard({ item, onSelect }) {
         }
       }}
     >
-      <div className="service-card-top">
-        <div className="service-card-icon">
-          <Icon size={22} />
-        </div>
+      <div className="service-title-row">
         <span className="service-card-index">{item.num}</span>
+        <h3>{item.title}</h3>
       </div>
 
-      <h3>{item.title}</h3>
       <p>{item.desc}</p>
 
       <span className="service-card-link">
@@ -134,7 +109,6 @@ export default function ServicesSection({ onSelectDetail }) {
       badge: `Service ${item.num}`,
       title: item.title,
       description: item.desc,
-      icon: item.icon,
       highlights: item.tags
     });
   };
@@ -191,7 +165,6 @@ export default function ServicesSection({ onSelectDetail }) {
       {/* Mobile (<= 768px): Interactive Accordion Dropdown List */}
       <div className="container services-mobile-stack">
         {allServices.map((item) => {
-          const Icon = item.icon;
           const isOpen = openMobileId === item.id;
           return (
             <div
@@ -205,9 +178,6 @@ export default function ServicesSection({ onSelectDetail }) {
                 onClick={() => toggleMobileAccordion(item.id)}
               >
                 <span className="service-mobile-num">{item.num}</span>
-                <span className="service-mobile-icon-sm">
-                  <Icon size={18} />
-                </span>
                 <span className="service-mobile-title">{item.title}</span>
                 <span className="service-mobile-chevron">
                   <ChevronDown size={18} />
