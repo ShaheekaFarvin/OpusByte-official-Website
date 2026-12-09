@@ -63,12 +63,12 @@
   --thm-secondary-rgb: 204, 217, 51;
 
   --thm-body-background: #ffffff;
-  --thm-surface-alt: #f2f3f5;
+  --thm-surface-alt: #ffffff;
   --thm-surface-card: #ffffff;
   --thm-surface-card-hover: #ffffff;
   --thm-surface-elevated: #ffffff;
-  --thm-hero-bg: #f2f3f5;
-  --thm-team-bg: #f4f5f7;
+  --thm-hero-bg: #ffffff;
+  --thm-team-bg: #ffffff;
   --thm-gray-bg: #eef0f3;
 
   --thm-heading-font-color: #121212;
@@ -2035,43 +2035,32 @@ textarea {
 }
 
 /* ==========================================================================
-   WORKING PROCESS SECTION (Connecting Line + Circular Steps)
+   WORKING PROCESS SECTION (Original Our Methodology Design)
    ========================================================================== */
 
 .working-process-one {
   position: relative;
-  padding: 84px 0;
-  background-color: var(--thm-surface-alt);
-  border-top: 1px solid var(--thm-border-subtle);
-  overflow: hidden;
-}
-
-.process-glow {
-  width: 480px;
-  height: 240px;
-  top: 20%;
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--thm-glow-radial);
+  background-color: #151515;
+  padding: 140px 0 132px;
+  color: #ffffff;
 }
 
 .process-grid {
-  position: relative;
-  z-index: 2;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
+  gap: 40px;
+  position: relative;
 }
 
-/* Dashed Connective Line Behind Circles */
+/* Connective Line */
 .process-grid::before {
   content: '';
   position: absolute;
-  top: 43px;
-  left: 16%;
-  width: 68%;
+  top: 45px;
+  left: 15%;
+  width: 70%;
   height: 2px;
-  border-top: 2px dashed rgba(var(--thm-accent-rgb), 0.45);
+  border-top: 2px dashed rgba(204, 217, 51, 0.35);
   z-index: 1;
 }
 
@@ -2079,75 +2068,54 @@ textarea {
   position: relative;
   text-align: center;
   z-index: 2;
-  padding: 0 14px;
+  padding: 0 20px;
 }
 
 .process-step-indicator {
   position: relative;
-  width: 86px;
-  height: 86px;
+  width: 90px;
+  height: 90px;
   border-radius: 50%;
-  background: var(--thm-surface-elevated);
-  backdrop-filter: blur(14px);
-  border: 2px solid var(--thm-accent);
-  color: var(--thm-accent);
+  background-color: #1e1e1e;
+  border: 2px solid #ccd933;
+  color: #ccd933;
   font-family: var(--thm-font-heading);
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto 22px;
-  box-shadow: var(--shadow-md), 0 0 22px rgba(var(--thm-accent-rgb), 0.18);
+  margin: 0 auto 30px;
   transition: var(--transition-smooth);
 }
 
-[data-theme="light"] .process-step-indicator {
-  background: #ffffff;
-  color: #ccd933;
-  border-color: #82b814;
-}
-
 .process-card:hover .process-step-indicator {
-  background: var(--thm-btn-bg);
-  color: var(--thm-btn-text);
-  border-color: transparent;
-  transform: scale(1.08) translateY(-3px);
-  box-shadow: 0 0 32px rgba(var(--thm-accent-rgb), 0.45);
-}
-
-.process-step-label {
-  display: block;
-  color: var(--thm-accent);
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1.2px;
-  margin-bottom: 8px;
-}
-
-[data-theme="light"] .process-step-label {
-  color: #ccd933;
+  background-color: #ccd933;
+  color: #121212;
+  border-color: #ccd933;
+  transform: scale(1.1);
+  box-shadow: 0 0 25px rgba(204, 217, 51, 0.4);
 }
 
 .process-card h3 {
-  font-size: 19.5px;
-  font-weight: 700;
-  margin-bottom: 10px;
+  font-size: 22px;
+  color: #ffffff;
+  margin-bottom: 14px;
 }
 
 .process-card p {
-  font-size: 14.5px;
-  color: var(--thm-body-font-color);
-  line-height: 1.65;
+  color: #999999;
+  font-size: 15px;
+  line-height: 1.7;
   margin: 0;
 }
 
 @media (max-width: 991px) {
   .process-grid {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 50px;
   }
+
   .process-grid::before {
     display: none;
   }
@@ -3528,7 +3496,7 @@ section {
 
 /* Light Theme Section-Specific Backgrounds & Compact Tech Stack */
 [data-theme="light"] .service-three {
-  background-color: #e9ecf0;
+  background-color: #ffffff;
 }
 
 [data-theme="light"] .about-three {
@@ -3544,58 +3512,49 @@ section {
 }
 
 [data-theme="light"] .technologies-section {
-  background-color: #f2f3f5;
+  background-color: #ffffff;
 }
 
+[data-theme="light"] .working-process-one,
 .working-process-one {
-  background-color: #0e110d;
+  background-color: #151515;
   color: #ffffff;
 }
 
+[data-theme="light"] .working-process-one .sec-title h2,
 .working-process-one .sec-title h2 {
   color: #ffffff;
 }
 
-.working-process-one .sec-title .sec-subtitle {
-  color: #a3afa0;
-}
-
+[data-theme="light"] .working-process-one .sec-title .sub-title,
 .working-process-one .sec-title .sub-title {
   background: rgba(204, 217, 51, 0.14);
   border-color: rgba(204, 217, 51, 0.38);
 }
 
-.working-process-one .sec-title .sub-title h4,
-.working-process-one .text-glow-accent,
-.working-process-one .process-step-label {
+[data-theme="light"] .working-process-one .sec-title .sub-title h4,
+.working-process-one .sec-title .sub-title h4 {
   color: #ccd933;
 }
 
+[data-theme="light"] .working-process-one .process-step-indicator,
 .working-process-one .process-step-indicator {
-  background: #181d15;
+  background-color: #1e1e1e;
   color: #ccd933;
   border-color: #ccd933;
 }
 
-.working-process-one .process-card h3 {
-  color: #ffffff;
-}
-
-.working-process-one .process-card p {
-  color: #b4beb1;
-}
-
-.working-process-one .process-grid::before {
-  border-top-color: rgba(204, 217, 51, 0.42);
+[data-theme="light"] .working-process-one .process-card:hover .process-step-indicator,
+.working-process-one .process-card:hover .process-step-indicator {
+  background-color: #ccd933;
+  color: #121212;
+  border-color: #ccd933;
 }
 
 [data-theme="light"] .blog-three {
   background-color: #ffffff;
 }
 
-[data-theme="light"] .footer-three {
-  background-color: #e8eaee;
-}
 
 /* ==========================================================================
    SMOOTH SCROLL FLOW & REVEAL ANIMATIONS
