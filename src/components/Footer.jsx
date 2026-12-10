@@ -8,9 +8,7 @@ import {
   Github,
   Twitter,
   Youtube,
-  Sparkles,
-  CheckCircle2,
-  Clock
+  CheckCircle2
 } from 'lucide-react';
 
 const inquiryTopics = ['Web & Mobile', 'AI & Automation', 'Cloud & DevOps', 'Modernization'];
@@ -31,28 +29,10 @@ export default function Footer() {
 
   return (
     <footer className="footer-three" id="footer">
-      {/* Top Glowing Light Horizon */}
-      <div className="footer-horizon-glow" aria-hidden="true" />
-      <div className="footer-ambient-orb" aria-hidden="true" />
-
       <div className="container">
-        {/* Upgraded Attractive 3D "Get In Touch" Consultation Card */}
+        {/* Clean Enterprise Consultation Card */}
         <div className="footer-quote-box card-3d">
-          <div className="quote-box-glow-sweep" aria-hidden="true" />
-
           <div className="quote-box-text">
-            <div className="quote-badges-row">
-              <div className="footer-pill-badge">
-                <Sparkles size={13} />
-                <span>Get In Touch</span>
-              </div>
-              <div className="footer-availability-badge">
-                <span className="avail-dot" />
-                <Clock size={12} />
-                <span>Architects Online · Reply &lt; 2h</span>
-              </div>
-            </div>
-
             <h2>
               Let&apos;s Build Something <span className="text-glow-accent">Extraordinary</span> Together
             </h2>
@@ -60,14 +40,15 @@ export default function Footer() {
               Select your focus area and drop your business email—our solutions architects will send a tailored roadmap.
             </p>
 
-            {/* Interactive Topic Chips */}
-            <div className="quote-topic-chips">
+            {/* Formal Topic Selector Buttons */}
+            <div className="quote-topic-chips" role="group" aria-label="Project focus area">
               {inquiryTopics.map((topic) => (
                 <button
                   key={topic}
                   type="button"
                   onClick={() => setSelectedTopic(topic)}
                   className={`topic-chip ${selectedTopic === topic ? 'active' : ''}`}
+                  aria-pressed={selectedTopic === topic}
                 >
                   {topic}
                 </button>
@@ -172,10 +153,9 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom Copyright & Status Bar */}
+        {/* Bottom Copyright Bar */}
         <div className="footer-bottom-bar">
           <div className="footer-bottom-left">
-            <span className="footer-status-dot" />
             <p>
               © 2026 <strong>OpusByte</strong>. Driven by innovation, guided by quality.
             </p>

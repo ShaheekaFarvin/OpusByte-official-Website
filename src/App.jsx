@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Header from './components/Header';
 import MobileDrawer from './components/MobileDrawer';
-import SearchModal from './components/SearchModal';
 import VideoModal from './components/VideoModal';
 import DetailModal from './components/DetailModal';
 import HeroBanner from './components/HeroBanner';
@@ -18,7 +17,6 @@ import Footer from './components/Footer';
 import BackToTop from './components/BackToTop';
 
 export default function App() {
-  const [searchOpen, setSearchOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [videoModalOpen, setVideoModalOpen] = useState(false);
   const [selectedDetail, setSelectedDetail] = useState(null);
@@ -158,7 +156,6 @@ export default function App() {
       <Header
         theme={theme}
         onToggleTheme={toggleTheme}
-        onOpenSearch={() => setSearchOpen(true)}
         onOpenMobileMenu={() => setMobileMenuOpen(true)}
       />
 
@@ -180,10 +177,6 @@ export default function App() {
       <Footer />
 
       {/* Interactive Overlays & Modals */}
-      <SearchModal
-        isOpen={searchOpen}
-        onClose={() => setSearchOpen(false)}
-      />
       <MobileDrawer
         theme={theme}
         onToggleTheme={toggleTheme}

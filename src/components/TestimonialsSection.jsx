@@ -115,9 +115,6 @@ export default function TestimonialsSection({ onSelectDetail }) {
 
       <div className="container">
         <div className="sec-title text-center">
-          <div className="sub-title">
-            <h4>Client Testimonials</h4>
-          </div>
           <h2>
             Trusted by Fast-Growing Businesses &amp; <span className="text-glow-accent">Enterprise Leaders</span>
           </h2>

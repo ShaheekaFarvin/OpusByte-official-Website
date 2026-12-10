@@ -50,9 +50,6 @@ export default function BrandMarquee() {
       <div className="container">
         {/* Section Title */}
         <div className="sec-title text-center" style={{ marginBottom: '28px' }}>
-          <div className="sub-title">
-            <h4>Technologies We Use</h4>
-          </div>
           <h2>
             Our <span className="text-glow-accent">Technology Stack</span> &amp; Ecosystem
           </h2>

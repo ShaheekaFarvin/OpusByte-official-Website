@@ -1,9 +1,5 @@
 import React from 'react';
-import {
-  ArrowUpRight,
-  Play,
-  Cpu
-} from 'lucide-react';
+import { ArrowUpRight, Play } from 'lucide-react';
 
 export default function HeroBanner({ onOpenVideo }) {
   return (
@@ -12,11 +8,6 @@ export default function HeroBanner({ onOpenVideo }) {
         <div className="banner-three-grid">
           {/* Left Content Column */}
           <div className="banner-content">
-            <div className="hero-badge">
-              <Cpu size={14} className="badge-accent-icon" />
-              <span>Technology Solutions &amp; AI Innovation</span>
-            </div>
-
             <h1>
               Transform Ideas Into{' '}
               <span className="text-glow-accent">Impactful</span> Digital Products
@@ -43,35 +34,13 @@ export default function HeroBanner({ onOpenVideo }) {
             </div>
           </div>
 
-          {/* Right Overlapping Dual-Photo Showcase + Green-Border Stat Boxes */}
+          {/* Right Advanced 3D Cloud & AI Architecture Visual */}
           <div className="hero-visual-stack">
-            <div className="hero-overlap-gallery">
-              <div className="hero-overlap-primary card-3d">
-                <img
-                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=85"
-                  alt="OpusByte Engineering Team Collaborating"
-                />
-              </div>
-
-              <div className="hero-overlap-secondary card-3d">
-                <img
-                  src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=800&q=85"
-                  alt="Software Engineers Designing Scalable Systems"
-                />
-              </div>
-            </div>
-
-            {/* Stat Boxes Matching AboutSection's Green Left-Border Box Style */}
-            <div className="hero-stats-row">
-              <div className="hero-stat-box card-3d">
-                <h3>99.9%</h3>
-                <p>Enterprise Scalability &amp; SLA</p>
-              </div>
-
-              <div className="hero-stat-box card-3d">
-                <h3>100+</h3>
-                <p>Cloud &amp; AI Deployments</p>
-              </div>
+            <div className="hero-single-showcase card-3d">
+              <img
+                src="/hero-tech-architecture.jpg"
+                alt="Enterprise Cloud and AI Architecture Visualization"
+              />
             </div>
           </div>
         </div>

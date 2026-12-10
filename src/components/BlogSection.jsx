@@ -51,9 +51,6 @@ export default function BlogSection({ onSelectDetail }) {
     <section className="blog-three" id="blog">
       <div className="container">
         <div className="sec-title text-center">
-          <div className="sub-title">
-            <h4>Tech Insights</h4>
-          </div>
           <h2>Latest Engineering &amp; Cloud Perspectives</h2>
         </div>
 

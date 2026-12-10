@@ -76,9 +76,6 @@ export default function PortfolioSection({ onSelectDetail }) {
       <div className="container">
         {/* Centered Header Matching Other Sections */}
         <div className="sec-title text-center" style={{ marginBottom: '26px' }}>
-          <div className="sub-title">
-            <h4>Case Studies</h4>
-          </div>
           <h2>
             Impactful <span className="text-glow-accent">Digital Solutions</span> in Action
           </h2>

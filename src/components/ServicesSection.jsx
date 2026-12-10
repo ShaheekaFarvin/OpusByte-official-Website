@@ -121,9 +121,6 @@ export default function ServicesSection({ onSelectDetail }) {
     <section className="service-three" id="services">
       <div className="container">
         <div className="sec-title text-center">
-          <div className="sub-title">
-            <h4>Our Services</h4>
-          </div>
           <h2>
             Comprehensive <span className="text-glow-accent">Technology</span> Solutions
           </h2>

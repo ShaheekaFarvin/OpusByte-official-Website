@@ -26,9 +26,6 @@ export default function WorkingProcessSection() {
     <section className="working-process-one" id="process">
       <div className="container">
         <div className="sec-title text-center dark">
-          <div className="sub-title">
-            <h4>Our Methodology</h4>
-          </div>
           <h2>How OpusByte Delivers Measurable Impact</h2>
         </div>
 

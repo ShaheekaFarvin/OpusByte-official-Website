@@ -2,8 +2,7 @@ import React from 'react';
 import {
   CheckCircle,
   ArrowUpRight,
-  ShieldCheck,
-  TrendingUp
+  ShieldCheck
 } from 'lucide-react';
 
 export default function AboutSection() {
@@ -43,22 +42,11 @@ export default function AboutSection() {
               </div>
             </div>
 
-            {/* Dead-Center Floating Circular Badge Across All 4 Images */}
+            {/* Dead-Center Circular Badge Across All 4 Images */}
             <div className="about-exp-badge-center">
               <div className="about-exp-badge float-bob-y">
                 <span className="years">100%</span>
                 <span className="label">Future-Ready</span>
-              </div>
-            </div>
-
-            {/* Bottom-Right Projects Delivered Pill */}
-            <div className="about-projects-pill float-bob-x">
-              <div className="pill-icon">
-                <TrendingUp size={19} />
-              </div>
-              <div>
-                <strong>100+</strong>
-                <span>Projects Delivered</span>
               </div>
             </div>
           </div>
@@ -66,9 +54,6 @@ export default function AboutSection() {
           {/* Right Content Column */}
           <div className="about-content">
             <div className="sec-title">
-              <div className="sub-title">
-                <h4>About OpusByte</h4>
-              </div>
               <h2>
                 A Catalyst for <span className="text-glow-accent">Innovation &amp;</span> Business Transformation
               </h2>
@@ -78,7 +63,7 @@ export default function AboutSection() {
               We partner with ambitious organizations to build scalable digital products, modernize core systems, and embed AI that drives measurable growth.
             </p>
 
-            {/* Clean Stat Boxes (No decorative icon boxes) */}
+            {/* Sharp-Cornered Rectangular Stat Boxes */}
             <div className="about-stats-row">
               <div className="about-stat-box card-3d">
                 <div className="about-stat-text">

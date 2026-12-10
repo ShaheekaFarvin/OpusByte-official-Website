@@ -48,9 +48,6 @@ export default function TeamSection({ onSelectDetail }) {
     <section className="team-two" id="team">
       <div className="container">
         <div className="sec-title text-center">
-          <div className="sub-title">
-            <h4>Technology Leadership</h4>
-          </div>
           <h2>
             The <span className="text-glow-accent">Engineering Minds</span> at OpusByte
           </h2>
