@@ -1,7 +1,7 @@
 import React from 'react';
-import { X, Phone, Mail, Linkedin, Twitter, Github, Youtube, Sun, Moon } from 'lucide-react';
+import { X, Phone, Mail, Linkedin, Twitter, Github, Youtube } from 'lucide-react';
 
-export default function MobileDrawer({ theme, onToggleTheme, isOpen, onClose }) {
+export default function MobileDrawer({ isOpen, onClose }) {
   return (
     <>
       <div
@@ -15,22 +15,13 @@ export default function MobileDrawer({ theme, onToggleTheme, isOpen, onClose }) 
               <img src="/Logo.svg" alt="OpusByte Logo" className="header-logo-img" />
               <span>OpusByte</span>
             </a>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <button
-                className="theme-toggle-btn mobile-theme-btn"
-                onClick={onToggleTheme}
-                aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-              >
-                {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
-              </button>
-              <button
-                onClick={onClose}
-                style={{ color: '#fff', fontSize: '24px' }}
-                aria-label="Close Menu"
-              >
-                <X size={22} />
-              </button>
-            </div>
+            <button
+              onClick={onClose}
+              style={{ color: '#fff', fontSize: '24px' }}
+              aria-label="Close Menu"
+            >
+              <X size={22} />
+            </button>
           </div>
 
           <nav className="mobile-nav-list">

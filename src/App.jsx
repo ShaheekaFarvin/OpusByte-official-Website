@@ -20,17 +20,9 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [videoModalOpen, setVideoModalOpen] = useState(false);
   const [selectedDetail, setSelectedDetail] = useState(null);
-  const [theme, setTheme] = useState(() => {
-    if (typeof window !== 'undefined') {
-      return localStorage.getItem('opusbyte-theme') || 'dark';
-    }
-    return 'dark';
-  });
-
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('opusbyte-theme', theme);
-  }, [theme]);
+    document.documentElement.setAttribute('data-theme', 'light');
+  }, []);
 
   // Smooth Lenis-style inertia wheel & anchor scrolling
   useEffect(() => {
@@ -146,16 +138,22 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  };
-
   return (
     <div className="page-wrapper">
+      {/* Subtle Curved Olive-Green Background Design Lines */}
+      <div className="bg-olive-curves" aria-hidden="true">
+        <svg viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <path d="M-120 140 C 260 20, 520 340, 880 180 C 1160 55, 1340 260, 1560 120" stroke="#7c8526" strokeWidth="1.4" strokeOpacity="0.11" />
+          <path d="M-100 190 C 290 65, 550 385, 910 225 C 1190 100, 1370 305, 1580 165" stroke="#ccd933" strokeWidth="1" strokeOpacity="0.14" />
+          <path d="M-140 540 C 220 390, 610 690, 960 500 C 1220 360, 1380 560, 1580 430" stroke="#7c8526" strokeWidth="1.35" strokeOpacity="0.10" />
+          <path d="M-80 780 C 310 640, 640 880, 1020 710 C 1280 595, 1410 740, 1580 650" stroke="#7c8526" strokeWidth="1.15" strokeOpacity="0.09" />
+          <path d="M180 -60 C 420 220, 160 520, 440 860" stroke="#7c8526" strokeWidth="1.1" strokeOpacity="0.075" />
+          <path d="M1180 -40 C 980 260, 1260 540, 980 920" stroke="#7c8526" strokeWidth="1.1" strokeOpacity="0.08" />
+        </svg>
+      </div>
+
       {/* Header Navigation */}
       <Header
-        theme={theme}
-        onToggleTheme={toggleTheme}
         onOpenMobileMenu={() => setMobileMenuOpen(true)}
       />
 
@@ -178,8 +176,6 @@ export default function App() {
 
       {/* Interactive Overlays & Modals */}
       <MobileDrawer
-        theme={theme}
-        onToggleTheme={toggleTheme}
         isOpen={mobileMenuOpen}
         onClose={() => setMobileMenuOpen(false)}
       />

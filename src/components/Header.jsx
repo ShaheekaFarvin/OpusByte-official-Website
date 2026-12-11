@@ -4,8 +4,6 @@ import {
   Menu,
   ChevronDown,
   ArrowUpRight,
-  Sun,
-  Moon,
   X
 } from 'lucide-react';
 
@@ -24,7 +22,7 @@ const quickSearchItems = [
   { label: 'Contact & Consultation', target: '#footer', tag: 'Contact' }
 ];
 
-export default function Header({ theme, onToggleTheme, onOpenMobileMenu }) {
+export default function Header({ onOpenMobileMenu }) {
   const [isSticky, setIsSticky] = useState(false);
   const [activeNav, setActiveNav] = useState('home');
   const [searchOpen, setSearchOpen] = useState(false);
@@ -225,19 +223,7 @@ export default function Header({ theme, onToggleTheme, onOpenMobileMenu }) {
 
             {/* Right Side Actions */}
             <div className="header-right-actions">
-              <button
-                className="theme-toggle-btn"
-                onClick={onToggleTheme}
-                aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-                title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Theme`}
-              >
-                {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
-                <span className="theme-toggle-label">
-                  {theme === 'dark' ? 'Light' : 'Dark'}
-                </span>
-              </button>
-
-              {!searchOpen && (
+{!searchOpen && (
                 <button
                   className="search-toggler-btn"
                   onClick={() => setSearchOpen(true)}

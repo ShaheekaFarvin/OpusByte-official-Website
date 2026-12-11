@@ -34,11 +34,11 @@ export default function HeroBanner({ onOpenVideo }) {
             </div>
           </div>
 
-          {/* Right Advanced 3D Cloud & AI Architecture Visual */}
+          {/* Right Background-Removed 3D Cloud & AI Architecture Visual */}
           <div className="hero-visual-stack">
-            <div className="hero-single-showcase card-3d">
+            <div className="hero-single-showcase">
               <img
-                src="/hero-tech-architecture.jpg"
+                src="/hero-tech-architecture.png"
                 alt="Enterprise Cloud and AI Architecture Visualization"
               />
             </div>
