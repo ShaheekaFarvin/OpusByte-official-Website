@@ -3236,19 +3236,19 @@ section {
   }
 
   .banner-content {
-    text-align: center;
+    text-align: left;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
   }
 
   .banner-content p.hero-desc {
-    margin-left: auto;
+    margin-left: 0;
     margin-right: auto;
   }
 
   .banner-btn-group {
-    justify-content: center;
+    justify-content: flex-start;
   }
 
   .hero-scroll-hint {
