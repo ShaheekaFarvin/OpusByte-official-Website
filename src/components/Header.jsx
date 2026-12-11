@@ -43,15 +43,20 @@ export default function Header({ onOpenMobileMenu }) {
     const handleScroll = () => {
       setIsSticky(window.scrollY > 80);
 
+      // Pick the section whose top is closest above the viewport line.
+      // Order-independent, so a section further down the page (e.g. About)
+      // is never shadowed by an earlier-listed one (e.g. Services).
       const scrollPos = window.scrollY + 180;
+      let best = null;
+      let bestTop = -Infinity;
       for (const item of sectionMap) {
         const el = document.getElementById(item.id);
-        if (el && el.offsetTop <= scrollPos) {
-          setActiveNav(item.nav);
-          return;
+        if (el && el.offsetTop <= scrollPos && el.offsetTop > bestTop) {
+          best = item;
+          bestTop = el.offsetTop;
         }
       }
-      setActiveNav('home');
+      setActiveNav(best ? best.nav : 'home');
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
