@@ -734,6 +734,13 @@ textarea {
   align-items: center;
 }
 
+/* Nudge hero copy slightly inward from the left edge on desktop */
+@media (min-width: 992px) {
+  .banner-content {
+    padding-left: 40px;
+  }
+}
+
 .hero-badge {
   display: inline-flex;
   align-items: center;
