@@ -5,6 +5,7 @@ const row1Services = [
   {
     id: 1,
     num: '01',
+    short: 'Custom Software',
     title: 'Custom Software Development',
     desc: 'Bespoke enterprise applications and robust architectures engineered to solve complex operational challenges and align with strategic goals.',
     tags: ['Microservices', 'Clean Code', 'Enterprise']
@@ -12,6 +13,7 @@ const row1Services = [
   {
     id: 2,
     num: '02',
+    short: 'Web Apps',
     title: 'Web Application Development',
     desc: 'High-performance, secure, and modern web platforms built with reactive frameworks, optimized for rapid rendering and fluid user experiences.',
     tags: ['React & Next.js', 'TypeScript', 'Edge Ready']
@@ -19,6 +21,7 @@ const row1Services = [
   {
     id: 3,
     num: '03',
+    short: 'Mobile Apps',
     title: 'Mobile Application Development',
     desc: 'Intuitive native and cross-platform iOS and Android applications crafted for high engagement, offline capabilities, and seamless sync.',
     tags: ['iOS & Android', 'Flutter', 'Offline Sync']
@@ -26,6 +29,7 @@ const row1Services = [
   {
     id: 4,
     num: '04',
+    short: 'Desktop Software',
     title: 'Desktop Software Solutions',
     desc: 'Engineered desktop systems for Windows, macOS, and Linux that demand intensive data processing, hardware integration, and enterprise reliability.',
     tags: ['Windows & Mac', 'Linux', 'High Speed']
@@ -33,6 +37,7 @@ const row1Services = [
   {
     id: 5,
     num: '05',
+    short: 'AI & Automation',
     title: 'AI Integration & Automation',
     desc: 'Harnessing machine learning, predictive intelligence, and intelligent automation to eliminate repetitive workflows and unlock actionable insights.',
     tags: ['LLM Pipelines', 'ML Models', 'Automation']
@@ -43,6 +48,7 @@ const row2Services = [
   {
     id: 6,
     num: '06',
+    short: 'Cloud Migration',
     title: 'Cloud Migration & Cloud-Native',
     desc: 'Modernizing IT estates through seamless migration to AWS, Azure, and GCP, architecting microservices with resilient containerization.',
     tags: ['AWS & GCP', 'Kubernetes', 'Docker']
@@ -50,6 +56,7 @@ const row2Services = [
   {
     id: 7,
     num: '07',
+    short: 'Legacy Modernization',
     title: 'Legacy System Modernization',
     desc: 'Transforming monolithic and outdated legacy systems into agile, maintainable, and cloud-ready architectures without disrupting active operations.',
     tags: ['Zero Downtime', 'Cloud-Ready', 'Refactoring']
@@ -57,6 +64,7 @@ const row2Services = [
   {
     id: 8,
     num: '08',
+    short: 'API Integration',
     title: 'API Development & Integration',
     desc: 'Designing secure, standards-compliant RESTful & GraphQL APIs that unify disparate software systems and foster seamless interoperability.',
     tags: ['REST & GraphQL', 'OAuth 2.0', 'Webhooks']
@@ -64,13 +72,14 @@ const row2Services = [
   {
     id: 9,
     num: '09',
+    short: 'Maintenance & Support',
     title: 'Maintenance & Technical Support',
     desc: 'Continuous proactive monitoring, security patch management, performance tuning, and 24/7 technical support for mission-critical software.',
     tags: ['24/7 SLA', 'Monitoring', 'Security']
   }
 ];
 
-const allServices = [...row1Services, ...row2Services];
+export const allServices = [...row1Services, ...row2Services];
 
 function ServiceFlowCard({ item, onSelect }) {
   return (

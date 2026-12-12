@@ -159,7 +159,7 @@ export default function App() {
 
       {/* Main Content */}
       <main>
-        <HeroBanner onOpenVideo={() => setVideoModalOpen(true)} />
+        <HeroBanner onOpenVideo={() => setVideoModalOpen(true)} onSelectDetail={setSelectedDetail} />
         <ServicesSection onSelectDetail={setSelectedDetail} />
         <AboutSection />
         <BrandMarquee />

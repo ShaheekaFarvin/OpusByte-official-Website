@@ -1,13 +1,19 @@
 import React from 'react';
 import { ArrowUpRight, Play } from 'lucide-react';
+import HeroOrbit from './HeroOrbit';
+import { allServices } from './ServicesSection';
 
-export default function HeroBanner({ onOpenVideo }) {
+export default function HeroBanner({ onOpenVideo, onSelectDetail }) {
   return (
     <section className="banner-three" id="hero">
+      {/* Fixed olive-green background (see .hero3d-bg in index.css) */}
+      <div className="hero3d-bg" aria-hidden="true" />
+
       <div className="container">
         <div className="banner-three-grid">
           {/* Left Content Column */}
           <div className="banner-content">
+            <span className="hero-accent-bar" aria-hidden="true" />
             <h1>
               Transform Ideas Into{' '}
               <span className="text-glow-accent">Impactful</span> Digital Products
@@ -34,14 +40,13 @@ export default function HeroBanner({ onOpenVideo }) {
             </div>
           </div>
 
-          {/* Right Background-Removed 3D Cloud & AI Architecture Visual */}
+          {/* Right: 3D architecture core with services orbiting around it */}
           <div className="hero-visual-stack">
-            <div className="hero-single-showcase">
-              <img
-                src="/hero-tech-architecture.png"
-                alt="Enterprise Cloud and AI Architecture Visualization"
-              />
-            </div>
+            <HeroOrbit
+              services={allServices}
+              onSelectDetail={onSelectDetail}
+              imageSrc="/hero-stack.png"
+            />
           </div>
         </div>
       </div>

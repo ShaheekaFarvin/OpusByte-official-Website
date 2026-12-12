@@ -4441,3 +4441,352 @@ footer[id] {
   position: relative;
   z-index: 2;
 }
+
+/* ==========================================================================
+   HERO 3D ORBIT — services rotate around the architecture core
+   ========================================================================== */
+.banner-three { isolation: isolate; }
+.banner-three > .container { position: relative; z-index: 2; }
+
+.hero3d-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  /* Thin olive curves + soft glow; fixed to the viewport so it does not scroll with the hero */
+  background-color: transparent;
+  background-image:
+    radial-gradient(circle at 88% 8%, rgba(124, 133, 38, 0.16) 0%, transparent 42%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 600' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='gw' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop offset='0' stop-color='%237c8526' stop-opacity='.10'/%3E%3Cstop offset='1' stop-color='%23ccd933' stop-opacity='.22'/%3E%3C/linearGradient%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%237c8526' stop-opacity='0'/%3E%3Cstop offset='.5' stop-color='%237c8526' stop-opacity='.08'/%3E%3Cstop offset='1' stop-color='%23ccd933' stop-opacity='.06'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M-100 430 C 300 300, 600 560, 960 400 S 1380 300, 1560 380 L1560 600 L-100 600 Z' fill='url(%23g)'/%3E%3Cpath d='M-100 480 C 320 360, 640 600, 1000 450 S 1400 360, 1560 440' fill='none' stroke='%237c8526' stroke-opacity='.22' stroke-width='.6'/%3E%3Cpath d='M700 600 C 900 470, 1200 520, 1440 420 L1440 600 Z' fill='url(%23gw)'/%3E%3Cpath d='M-60 0 C 180 70, 330 40, 430 0 Z' fill='%237c8526' fill-opacity='.07'/%3E%3Cpath d='M-100 120 C 260 30, 560 250, 900 150 S 1340 40, 1560 130' fill='none' stroke='%237c8526' stroke-opacity='.16' stroke-width='.5'/%3E%3C/svg%3E");
+  background-size: 100% 100%, cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+.hero3d-bg svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero3d-glow {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  right: -6%;
+  top: -12%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124, 133, 38, 0.2) 0%, transparent 70%);
+  filter: blur(40px);
+}
+
+.hero-visual-stack { perspective: none; }
+
+.hero-orbit {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  user-select: none;
+  --tx: 0;
+  --ty: 0;
+}
+.hero-orbit-tilt {
+  position: absolute;
+  inset: 0;
+  transform: rotateX(calc(var(--ty) * 1deg)) rotateY(calc(var(--tx) * 1deg));
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-orbit-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+}
+.hero-orbit-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 84%;
+  z-index: 40;
+  transform: translate(-50%, -50%);
+  animation: heroCoreFloat 6s ease-in-out infinite;
+}
+.hero-orbit-core img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 24px 40px rgba(60, 70, 15, 0.22));
+}
+@keyframes heroCoreFloat {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+  50% { transform: translate(-50%, -50%) translateY(-10px); }
+}
+
+.orbit-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--card-w, 176px);
+  padding: 14px 16px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(124, 133, 38, 0.24);
+  box-shadow: 0 14px 30px rgba(60, 70, 15, 0.12);
+  transform-origin: center;
+  will-change: transform, opacity;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.orbit-card:hover,
+.orbit-card:focus-visible {
+  border-color: rgba(124, 133, 38, 0.65);
+  box-shadow: 0 18px 36px rgba(60, 70, 15, 0.2);
+  outline: none;
+}
+.orbit-card-num {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #7c8526;
+}
+.orbit-card-title {
+  font-family: var(--thm-font-heading);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--thm-heading-font-color);
+}
+.orbit-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #7c8526;
+}
+
+@media (max-width: 991px) {
+  .hero-orbit { max-width: 480px; margin-top: 8px; }
+}
+@media (max-width: 600px) {
+  .orbit-card { padding: 9px 10px; border-radius: 12px; gap: 3px; }
+  .orbit-card-title { font-size: 11.5px; }
+  .orbit-card-link { font-size: 10px; }
+  .orbit-card-num { font-size: 9.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-orbit-core { animation: none; }
+  .hero-orbit-tilt { transition: none; }
+}
+
+/* Compact hero pills: short service names only */
+.orbit-card {
+  width: auto;
+  padding: 8px 14px;
+  border-radius: 999px;
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+  white-space: nowrap;
+}
+.orbit-card-title { font-size: 12.5px; font-weight: 600; }
+@media (max-width: 600px) {
+  .orbit-card { padding: 8px 13px; }
+  .orbit-card-title { font-size: 11.5px; }
+}
+
+/* Hero fills the area below the navbar on desktop */
+@media (min-width: 992px) {
+  .banner-three { min-height: calc(100vh - 80px); min-height: calc(100svh - 80px); }
+}
+
+/* ==========================================================================
+   HERO — reference layout: glass icon tiles orbit the stack, accent bar,
+   soft olive swoosh background
+   ========================================================================== */
+.hero-accent-bar {
+  display: block;
+  width: 68px;
+  height: 6px;
+  border-radius: 6px;
+  margin-bottom: 22px;
+  background: linear-gradient(90deg, #7c8526 0%, #ccd933 100%);
+}
+
+.orbit-card {
+  width: 84px;
+  padding: 10px 6px 9px;
+  border-radius: 18px;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  text-align: center;
+  white-space: normal;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.85) 0%, rgba(240, 245, 225, 0.55) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 16px 34px rgba(60, 70, 15, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+.orbit-tile {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #5f6b1a;
+  background: linear-gradient(145deg, rgba(204, 217, 51, 0.28) 0%, rgba(124, 133, 38, 0.12) 100%);
+  border: 1px solid rgba(124, 133, 38, 0.18);
+}
+.orbit-card-title {
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: normal;
+}
+.orbit-card:hover .orbit-tile,
+.orbit-card:focus-visible .orbit-tile {
+  background: linear-gradient(145deg, rgba(204, 217, 51, 0.5) 0%, rgba(124, 133, 38, 0.22) 100%);
+}
+@media (max-width: 600px) {
+  .orbit-card { width: 76px; padding: 9px 5px 8px; border-radius: 14px; gap: 5px; }
+  .orbit-tile { width: 34px; height: 34px; border-radius: 11px; }
+  .orbit-tile svg { width: 17px; height: 17px; }
+  .orbit-card-title { font-size: 9.5px; }
+}
+
+/* ==========================================================================
+   HERO STACK — live CSS 3D architecture core (reference colours)
+   ========================================================================== */
+.hero-orbit-core {
+  height: auto;
+  aspect-ratio: 1 / 1;
+  perspective: 1000px;
+  filter: none;
+}
+.hs-core { position: absolute; inset: 0; }
+.hs-stack {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 56%;
+  aspect-ratio: 1 / 1;
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%) rotateX(58deg) rotateZ(-42deg);
+  animation: hsSpin 16s ease-in-out infinite alternate;
+}
+@keyframes hsSpin {
+  0% { transform: translate(-50%, -50%) rotateX(58deg) rotateZ(-46deg); }
+  100% { transform: translate(-50%, -50%) rotateX(58deg) rotateZ(-34deg); }
+}
+.hs-plate {
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+  border: 2px solid rgba(190, 242, 58, 0.9);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(140, 240, 220, 0.5) 45%, rgba(30, 150, 140, 0.42) 100%);
+  box-shadow: 0 0 26px rgba(90, 240, 220, 0.45), inset 0 0 24px rgba(255, 255, 255, 0.7);
+  transform-style: preserve-3d;
+}
+.hs-plate-0 { transform: translateZ(0); }
+.hs-plate-1 { transform: translateZ(90px); }
+.hs-plate-2 { transform: translateZ(180px); }
+.hs-circuit {
+  position: absolute;
+  inset: 12%;
+  border-radius: 16px;
+  background-image:
+    linear-gradient(rgba(8, 84, 76, 0.28) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(8, 84, 76, 0.28) 1px, transparent 1px);
+  background-size: 22px 22px;
+  opacity: 0.7;
+}
+.hs-chip {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 36%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%) translateZ(250px);
+  border-radius: 16px;
+  background: linear-gradient(145deg, #9ff9ea 0%, #1fb3a6 55%, #0b5f57 100%);
+  border: 2px solid rgba(190, 242, 58, 0.95);
+  box-shadow: 0 0 36px rgba(90, 240, 220, 0.95), 0 0 70px rgba(190, 242, 58, 0.45);
+  animation: hsChipPulse 3.2s ease-in-out infinite;
+}
+.hs-chip-core {
+  position: absolute;
+  inset: 22%;
+  border-radius: 8px;
+  background: radial-gradient(circle, #ffffff 0%, rgba(255, 255, 255, 0.2) 70%);
+  opacity: 0.85;
+}
+@keyframes hsChipPulse {
+  0%, 100% { box-shadow: 0 0 30px rgba(90, 240, 220, 0.8), 0 0 60px rgba(190, 242, 58, 0.35); }
+  50% { box-shadow: 0 0 50px rgba(90, 240, 220, 1), 0 0 90px rgba(190, 242, 58, 0.6); }
+}
+.hs-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  width: 46%;
+  height: 9%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(10, 70, 60, 0.28) 0%, transparent 70%);
+  filter: blur(6px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hs-stack, .hs-chip { animation: none; }
+}
+
+/* ==========================================================================
+   FINAL HERO — reference image as the core, services as icon-only colour tiles
+   ========================================================================== */
+.hero-core-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+  filter: drop-shadow(0 22px 34px rgba(20, 70, 60, 0.18));
+}
+.orbit-card {
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border-radius: 18px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 45%), var(--tile);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 12px 24px rgba(20, 60, 50, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.orbit-card:hover,
+.orbit-card:focus-visible {
+  filter: brightness(1.08);
+  box-shadow: 0 16px 30px rgba(20, 60, 50, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.orbit-tile {
+  width: 100%;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: none;
+  border: 0;
+}
+@media (max-width: 600px) {
+  .orbit-card { width: 44px; height: 44px; border-radius: 14px; }
+  .orbit-tile svg { width: 20px; height: 20px; }
+}
