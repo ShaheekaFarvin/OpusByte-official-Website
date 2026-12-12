@@ -4756,6 +4756,7 @@ footer[id] {
   display: block;
   -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
           mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+  transform: translateZ(0);
   filter: drop-shadow(0 22px 34px rgba(20, 70, 60, 0.18));
 }
 .orbit-card {
@@ -4789,4 +4790,37 @@ footer[id] {
 @media (max-width: 600px) {
   .orbit-card { width: 44px; height: 44px; border-radius: 14px; }
   .orbit-tile svg { width: 20px; height: 20px; }
+}
+
+/* ==========================================================================
+   PERFORMANCE + MOBILE SPACING
+   ========================================================================== */
+.orbit-card,
+.orbit-card:hover,
+.orbit-card:focus-visible {
+  -webkit-backdrop-filter: none;
+          backdrop-filter: none;
+  filter: none;
+}
+.hero-orbit-core { will-change: transform; }
+.hero-orbit-tilt { will-change: transform; }
+
+@media (max-width: 991px) {
+  /* Fixed backgrounds repaint on every scroll on mobile; let them scroll normally */
+  .hero3d-bg { background-attachment: scroll; }
+  /* Remove the empty space between the hero and the next section */
+  .banner-three { padding-top: 32px; padding-bottom: 8px; margin-bottom: 0; }
+  .hero-visual-stack, .hero-orbit { margin-bottom: 0; }
+  #hero + section { padding-top: 28px; }
+}
+
+/* ==========================================================================
+   MOBILE: smooth scrolling, no hero gap, lighter paint
+   ========================================================================== */
+.orbit-card { backdrop-filter: none; -webkit-backdrop-filter: none; }
+@media (max-width: 991px) {
+  .hero3d-bg { background-attachment: scroll; }
+  .hero-core-img { filter: none; }
+  .hero-orbit { aspect-ratio: 1 / 0.9; max-width: 420px; }
+  .banner-three { padding-bottom: 0; }
 }

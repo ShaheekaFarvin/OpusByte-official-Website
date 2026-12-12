@@ -78,23 +78,35 @@ export default function HeroOrbit({ services, onSelectDetail, imageSrc }) {
     const ro = new ResizeObserver(() => { measure(); layout(); });
     ro.observe(stage);
 
+    let visible = true;
+    const frame = (now) => {
+      if (!visible) { s.raf = 0; s.last = 0; return; }
+      if (!s.last) s.last = now;
+      const dt = now - s.last;
+      s.last = now;
+      if (!s.paused) s.angle += (dt / CYCLE_MS) * Math.PI * 2;
+      layout();
+      s.raf = requestAnimationFrame(frame);
+    };
+
     if (reduce) {
       layout();
     } else {
-      const frame = (now) => {
-        if (!s.last) s.last = now;
-        const dt = now - s.last;
-        s.last = now;
-        if (!s.paused) s.angle += (dt / CYCLE_MS) * Math.PI * 2;
-        layout();
-        s.raf = requestAnimationFrame(frame);
-      };
       s.raf = requestAnimationFrame(frame);
     }
 
+    // Only animate while the hero is on screen, so scrolling the rest of the page stays smooth
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible && !reduce && !s.raf) s.raf = requestAnimationFrame(frame);
+    }, { threshold: 0 });
+    io.observe(stage);
+
     return () => {
       cancelAnimationFrame(s.raf);
+      s.raf = 0;
       s.last = 0;
+      io.disconnect();
       ro.disconnect();
     };
   }, [services]);
