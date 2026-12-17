@@ -735,6 +735,7 @@ textarea {
 @media (min-width: 992px) {
   .banner-three-grid {
     --art-width: min(53vw, 820px);
+    left: -24px;
     /* Reserve space through the illustration's shadow, excluding its transparent edge. */
     min-height: calc(var(--art-width) * 0.75);
   }
