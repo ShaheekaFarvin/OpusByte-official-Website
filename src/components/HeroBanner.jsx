@@ -39,6 +39,15 @@ function HeroTagline() {
 export default function HeroBanner({ onOpenVideo, onSelectDetail }) {
   return (
     <section className="banner-three" id="hero">
+      <svg className="hero-honeycomb" aria-hidden="true">
+        <defs>
+          <pattern id="hero-hex-net" patternUnits="userSpaceOnUse" width="144" height="83.14">
+            <path d="M0 41.57H24L48 0H96L120 41.57H144 M24 41.57L48 83.14H96L120 41.57"
+              fill="none" stroke="#849445" strokeWidth="1.5" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#hero-hex-net)" />
+      </svg>
       <div className="container">
         <div className="banner-three-grid">
           {/* Left Content Column */}
