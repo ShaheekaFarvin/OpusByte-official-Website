@@ -849,7 +849,7 @@ textarea {
 .banner-btn-group {
   display: flex;
   align-items: center;
-  gap: 32px clamp(32px, 4vw, 48px);
+  gap: 44px clamp(44px, 6vw, 72px);
   flex-wrap: wrap;
 }
 
