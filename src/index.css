@@ -1159,22 +1159,27 @@ textarea {
 
 .services-marquee-track {
   display: flex;
+  animation: marqueeLeft 42s linear infinite;
+}
+
+.services-marquee-group {
+  display: flex;
   align-items: stretch;
   gap: 18px;
   padding-right: 18px;
-  animation: marqueeLeft 42s linear infinite;
 }
 
 .services-marquee-track.reverse {
   animation: marqueeRight 44s linear infinite;
 }
 
-.services-marquee-row:hover .services-marquee-track {
+.services-marquee-row:hover .services-marquee-track,
+.services-marquee-row:has(:focus-visible) .services-marquee-track {
   animation-play-state: paused;
 }
 
 .service-flow-card {
-  width: 340px;
+  width: max(340px, 16.67vw);
   flex-shrink: 0;
   border-radius: 16px;
   padding: 24px 22px;
@@ -1242,6 +1247,14 @@ textarea {
   line-height: 1.6;
   margin-bottom: 18px;
   flex-grow: 1;
+}
+
+.service-tagline {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--thm-heading-font-color);
+  font-family: var(--thm-font-heading);
+  line-height: 1.4;
 }
 
 .service-card-link {

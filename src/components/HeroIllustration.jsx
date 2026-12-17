@@ -1,6 +1,6 @@
 import React from 'react';
 import { BrainCircuit, CloudUpload, CodeXml } from 'lucide-react';
-import { allServices } from './ServicesSection';
+import { allServices, serviceDetail } from '../services';
 
 // The artwork, connectors and buttons share a 620 × 502 design space.
 const callouts = [
@@ -10,12 +10,12 @@ const callouts = [
     anchor: [183, 178], port: [110, 106]
   },
   {
-    id: 5, label: 'Artificial Intelligence', Icon: BrainCircuit,
+    id: 4, label: 'Artificial Intelligence', Icon: BrainCircuit,
     x: 525, y: 212, path: 'M460 212 H435 C414 212 410 201 390 201',
     anchor: [390, 201], port: [460, 212]
   },
   {
-    id: 6, label: 'Cloud Technologies', Icon: CloudUpload,
+    id: 5, label: 'Cloud Technologies', Icon: CloudUpload,
     x: 427, y: 379, path: 'M357 379 H334 A35 35 0 0 1 299 344 V330',
     anchor: [299, 330], port: [357, 379]
   }
@@ -84,12 +84,7 @@ export default function HeroIllustration({ onSelectDetail }) {
                 type="button"
                 className="hero-label"
                 style={{ '--x': `${x / 620 * 100}%`, top: `${y / 502 * 100}%` }}
-                onClick={() => onSelectDetail({
-                  badge: `Service ${service.num}`,
-                  title: service.title,
-                  description: service.desc,
-                  highlights: service.tags
-                })}
+                onClick={() => onSelectDetail(serviceDetail(service))}
               >
                 <span><Icon strokeWidth={2.6} aria-hidden="true" /></span>
                 {label.replace(' ', '\n')}
