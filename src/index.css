@@ -751,8 +751,7 @@ textarea {
   }
 
   .banner-content {
-    align-self: start;
-    padding: 24px 0 0 40px;
+    padding-left: 40px;
   }
 }
 
@@ -4599,23 +4598,31 @@ footer[id] {
   animation: hero-pulse 4.2s ease-in-out var(--delay) infinite;
 }
 
-.hero-label {
+/* Keep text on a stationary layer, independent of the artwork's 3D transforms. */
+.hero-annotations,
+.hero-callout {
   position: absolute;
-  left: var(--x);
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-label {
+  pointer-events: auto;
+  position: absolute;
+  left: clamp(60px, var(--x), 100% - 60px);
   transform: translate(-50%, -50%);
   display: flex;
   align-items: center;
   text-align: left;
-  gap: 1.25cqw;
+  gap: clamp(5px, 1.15cqw, 10px);
   width: max-content;
   padding: 1.15cqw 2cqw 1.15cqw 1.8cqw;
   border-radius: 2.15cqw;
-  background: linear-gradient(160deg, #ffffffdc, #f2f2efca);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 12px 24px #2327001a, inset 0 1px 1px #ffffff90;
-  color: #101010;
-  font: 700 max(10px, 1.96cqw)/1.14 var(--thm-font-heading);
-  letter-spacing: -0.025em;
+  background: #fff;
+  box-shadow: 0 8px 22px #2327001c, 0 0 0 1px #2026090d;
+  color: #10120b;
+  font: 800 clamp(11px, 2.25cqw, 17px)/1.22 var(--thm-font-heading);
+  letter-spacing: -0.01em;
   white-space: pre;
   transition: box-shadow 220ms, background-color 220ms;
 }
@@ -4623,17 +4630,16 @@ footer[id] {
 .hero-label span {
   display: grid;
   place-items: center;
-  width: 5.4cqw;
+  width: clamp(25px, 5.6cqw, 44px);
   aspect-ratio: 1;
-  border-radius: 1.35cqw;
-  background: #ffffff96;
-  color: #bed800;
+  border-radius: 28%;
+  background: #191c11;
+  color: #d9ef39;
 }
 
 .hero-label svg {
-  width: 80%;
-  height: 80%;
-  stroke-width: 1.9;
+  width: 68%;
+  height: 68%;
 }
 
 .hero-label:is(:hover, :focus-visible) {
@@ -4655,15 +4661,13 @@ footer[id] {
   }
   .hero-desc { --enter: 110ms; }
   .banner-btn-group { --enter: 220ms; }
-  .hero-callout { position: absolute; inset: 0; pointer-events: none; }
-  .hero-label { pointer-events: auto; }
   .hero-callout:focus-within,
   .banner-btn-group:focus-within { animation: none; }
 
   .hero-assembly {
     animation: hero-drift 10s ease-in-out infinite;
   }
-  .hero-assembly:focus-within { animation-play-state: paused; }
+  .hero-illustration:focus-within .hero-assembly { animation-play-state: paused; }
   .banner-three.is-offscreen :is(.hero-assembly, .hero-node, .hero-signal, .hero-reflection-sweep),
   .banner-three.is-offscreen .play-pulse-circle::after {
     animation-play-state: paused;
@@ -4732,7 +4736,6 @@ footer[id] {
 @media (max-width: 500px) {
   .hero-illustration { width: calc(100% + 28px); margin-left: -14px; }
   .hero-label { min-height: 34px; border-radius: 9px; }
-  .hero-label { left: clamp(46px, var(--x), 100% - 46px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
