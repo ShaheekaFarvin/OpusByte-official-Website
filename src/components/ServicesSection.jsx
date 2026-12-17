@@ -1,8 +1,6 @@
-import React, { useState } from 'react';
-import { ArrowRight, ChevronDown } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, ChevronDown } from 'lucide-react';
 import { allServices, serviceDetail } from '../services';
-
-const serviceRows = [allServices.slice(0, 3), allServices.slice(3)];
 
 function ServiceFlowCard({ item, onSelect, duplicate }) {
   return (
@@ -36,6 +34,134 @@ function ServiceFlowCard({ item, onSelect, duplicate }) {
   );
 }
 
+function ServicesCarousel({ onSelect }) {
+  const viewport = useRef(null);
+  const drag = useRef(null);
+  const hovered = useRef(false);
+
+  useEffect(() => {
+    const row = viewport.current;
+    const group = row.firstElementChild;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let width = 0;
+    let frame;
+    let last = 0;
+    let fraction = 0;
+    let settle;
+
+    // Keep a spare copy on either side for uninterrupted scrolling in both directions.
+    const resize = new ResizeObserver(() => {
+      const next = group.offsetWidth;
+      if (next && next !== width) {
+        row.scrollLeft = width ? row.scrollLeft * next / width : next;
+        width = next;
+      }
+    });
+    resize.observe(group);
+
+    const recenter = () => {
+      if (!width || drag.current) return;
+      if (row.scrollLeft < width * 0.5) row.scrollLeft += width;
+      else if (row.scrollLeft > width * 1.5) row.scrollLeft -= width;
+    };
+    const onScroll = () => {
+      if (hovered.current || reduced.matches) {
+        clearTimeout(settle);
+        settle = setTimeout(recenter, 180);
+      }
+    };
+    const tick = now => {
+      const elapsed = Math.min(50, now - last);
+      last = now;
+      if (width && !hovered.current) {
+        fraction += elapsed * width / 42000;
+        if (fraction >= 1) {
+          row.scrollLeft += Math.floor(fraction);
+          fraction %= 1;
+          recenter();
+        }
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    let visible = false;
+    const sync = () => {
+      cancelAnimationFrame(frame);
+      if (visible && !reduced.matches) frame = requestAnimationFrame(tick);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(row);
+    reduced.addEventListener('change', sync);
+    row.addEventListener('scroll', onScroll);
+    return () => {
+      observer.disconnect();
+      resize.disconnect();
+      clearTimeout(settle);
+      cancelAnimationFrame(frame);
+      reduced.removeEventListener('change', sync);
+      row.removeEventListener('scroll', onScroll);
+    };
+  }, []);
+
+  const step = direction => {
+    const row = viewport.current;
+    const stride = row.firstElementChild.offsetWidth / allServices.length;
+    row.scrollBy({
+      left: direction * stride,
+      behavior: hovered.current && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant'
+    });
+  };
+
+  const startDrag = e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    drag.current = { x: e.clientX, left: e.currentTarget.scrollLeft };
+  };
+  const moveDrag = e => {
+    if (!drag.current || !(e.buttons & 1)) return;
+    const dx = e.clientX - drag.current.x;
+    const row = e.currentTarget;
+    if (!row.hasPointerCapture(e.pointerId)) {
+      if (Math.abs(dx) < 6) return;
+      row.setPointerCapture(e.pointerId);
+      row.classList.add('is-dragging');
+    }
+    row.scrollLeft = drag.current.left - dx;
+  };
+  const stopDrag = () => {
+    drag.current = null;
+    viewport.current.classList.remove('is-dragging');
+  };
+
+  return (
+    <div className="services-marquee-wrapper" role="region" aria-label="Browse services"
+      onPointerEnter={e => { if (e.pointerType === 'mouse') hovered.current = true; }}
+      onPointerLeave={e => { if (e.pointerType === 'mouse') hovered.current = false; }}
+      onKeyDown={e => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        e.preventDefault();
+        step(e.key === 'ArrowLeft' ? -1 : 1);
+      }}>
+      <div className="services-marquee-row" ref={viewport}
+        onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={stopDrag}
+        onPointerCancel={stopDrag} onLostPointerCapture={stopDrag} onPointerLeave={stopDrag}>
+        {[-1, 0, 1].map(copy => (
+          <div className="services-marquee-group" key={copy} aria-hidden={copy !== 0}>
+            {allServices.map(item => (
+              <ServiceFlowCard key={item.id} item={item} onSelect={onSelect} duplicate={copy !== 0} />
+            ))}
+          </div>
+        ))}
+      </div>
+      <div className="services-controls">
+        <button type="button" aria-label="Previous service" onClick={() => step(-1)}><ArrowLeft size={20} /></button>
+        <button type="button" aria-label="Next service" onClick={() => step(1)}><ArrowRight size={20} /></button>
+      </div>
+    </div>
+  );
+}
+
 export default function ServicesSection({ onSelectDetail }) {
   const [openMobileId, setOpenMobileId] = useState(null);
 
@@ -60,22 +186,7 @@ export default function ServicesSection({ onSelectDetail }) {
         </div>
       </div>
 
-      <div className="services-marquee-wrapper">
-        {serviceRows.map((row, index) => (
-          <div className="services-marquee-row" key={row[0].id}>
-            {/* Two equal groups keep the half-width animation seamless. */}
-            <div className={`services-marquee-track${index ? ' reverse' : ''}`}>
-              {Array.from({ length: 12 / row.length }, (_, copy) => (
-                <div className="services-marquee-group" key={copy} aria-hidden={copy > 0}>
-                  {row.map(item => (
-                    <ServiceFlowCard key={item.id} item={item} onSelect={handleSelect} duplicate={copy > 0} />
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
+      <ServicesCarousel onSelect={handleSelect} />
 
       {/* Mobile (<= 768px): Interactive Accordion Dropdown List */}
       <div className="container services-mobile-stack">

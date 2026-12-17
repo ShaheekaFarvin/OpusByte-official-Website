@@ -1,8 +1,10 @@
 import React from 'react';
 import {
+  BriefcaseBusiness,
   CheckCircle,
   ArrowUpRight,
-  ShieldCheck
+  ShieldCheck,
+  TrendingUp
 } from 'lucide-react';
 
 export default function AboutSection() {
@@ -59,27 +61,32 @@ export default function AboutSection() {
           <div className="about-content">
             <div className="sec-title">
               <h2>
-                A Catalyst for <span className="text-glow-accent">Innovation &amp;</span> Business Transformation
+                Building Better Businesses with <span className="text-glow-accent">Technology</span>
               </h2>
             </div>
 
             <p className="about-desc secondary">
-              We partner with ambitious organizations to build scalable digital products, modernize core systems, and embed AI that drives measurable growth.
+              We help businesses build powerful digital solutions, improve existing systems, and use AI to work smarter, grow faster, and achieve better results.
             </p>
 
-            {/* Sharp-Cornered Rectangular Stat Boxes */}
             <div className="about-stats-row">
-              <div className="about-stat-box card-3d">
+              <div className="about-stat-box">
+                <span className="about-stat-icon" aria-hidden="true">
+                  <BriefcaseBusiness size={22} strokeWidth={1.9} />
+                </span>
                 <div className="about-stat-text">
-                  <h3>Enterprise Solutions</h3>
-                  <p>Delivered with 100% Precision</p>
+                  <h3>Built for Your Business</h3>
+                  <p>Custom solutions tailored to your needs.</p>
                 </div>
               </div>
 
-              <div className="about-stat-box card-3d">
+              <div className="about-stat-box">
+                <span className="about-stat-icon" aria-hidden="true">
+                  <TrendingUp size={22} strokeWidth={1.9} />
+                </span>
                 <div className="about-stat-text">
-                  <h3>Cloud &amp; AI Focus</h3>
-                  <p>Intelligent, Scalable Architectures</p>
+                  <h3>Ready for the Future</h3>
+                  <p>Modern technology that grows with you.</p>
                 </div>
               </div>
             </div>
@@ -88,15 +95,15 @@ export default function AboutSection() {
             <div className="about-feature-list">
               <div className="about-feature-item">
                 <CheckCircle size={19} />
-                <span>Full-Spectrum Expertise: Web, Mobile, Desktop, Cloud &amp; AI</span>
+                <span>Complete digital solutions - Software, Web, Mobile, Cloud &amp; AI</span>
               </div>
               <div className="about-feature-item">
                 <CheckCircle size={19} />
-                <span>Legacy Modernization Without Disrupting Business Continuity</span>
+                <span>Simplify operations and improve business efficiency</span>
               </div>
               <div className="about-feature-item">
                 <ShieldCheck size={19} />
-                <span>Enterprise-Grade Security, High Performance &amp; SLA Guarantees</span>
+                <span>Secure, reliable and flexible technology solutions</span>
               </div>
             </div>
 
