@@ -1,14 +1,10 @@
 import React from 'react';
 import { ArrowUpRight, Play } from 'lucide-react';
-import HeroOrbit from './HeroOrbit';
-import { allServices } from './ServicesSection';
+import HeroIllustration from './HeroIllustration';
 
 export default function HeroBanner({ onOpenVideo, onSelectDetail }) {
   return (
     <section className="banner-three" id="hero">
-      {/* Fixed olive-green background (see .hero3d-bg in index.css) */}
-      <div className="hero3d-bg" aria-hidden="true" />
-
       <div className="container">
         <div className="banner-three-grid">
           {/* Left Content Column */}
@@ -40,14 +36,7 @@ export default function HeroBanner({ onOpenVideo, onSelectDetail }) {
             </div>
           </div>
 
-          {/* Right: 3D architecture core with services orbiting around it */}
-          <div className="hero-visual-stack">
-            <HeroOrbit
-              services={allServices}
-              onSelectDetail={onSelectDetail}
-              imageSrc="/hero-stack.png"
-            />
-          </div>
+          <HeroIllustration onSelectDetail={onSelectDetail} />
         </div>
       </div>
     </section>
