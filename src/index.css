@@ -734,9 +734,11 @@ textarea {
   align-items: center;
 }
 
-/* Nudge hero copy slightly inward from the left edge on desktop */
+/* Position the hero copy independently of the illustration. */
 @media (min-width: 992px) {
   .banner-content {
+    position: relative;
+    top: -24px;
     padding-left: 40px;
   }
 }
@@ -4659,7 +4661,7 @@ footer[id] {
 }
 
 @media (max-width: 991px) {
-  .banner-three { padding: 32px 0 0; }
+  .banner-three { padding: 16px 0 0; }
   .hero-illustration { width: 100%; max-width: 620px; margin: 0 auto; }
   #hero + section { padding-top: 28px; }
 }
