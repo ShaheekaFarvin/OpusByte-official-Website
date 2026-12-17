@@ -756,45 +756,45 @@ textarea {
 }
 
 .hero-tagline {
+  position: relative;
+  top: clamp(-16px, -1.2vw, -8px);
   display: flex;
   align-items: center;
   gap: clamp(7px, 1vw, 12px);
-  margin: clamp(-58px, 156px - 14vw, 0px) 0 16px;
+  margin: clamp(-58px, 156px - 14vw, 0px) 0 82px;
   color: var(--thm-heading-font-color);
   font: 700 clamp(13px, 1.2vw, 17px)/1.35 var(--thm-font-heading);
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
-.tagline-hex {
-  width: clamp(14px, 1.4vw, 24px);
+.tagline-pass {
+  width: clamp(20px, 1.85vw, 30px);
+  height: auto;
   flex: none;
-  overflow: visible;
-  filter: drop-shadow(0 4px 3px #56631226);
-}
-
-.hex-light {
   fill: none;
-  stroke: #bcff08;
-  stroke-width: 2.7;
   stroke-linecap: round;
-  stroke-dasharray: 13 87;
-  filter: drop-shadow(0 0 2px #b2ee00);
+  stroke-linejoin: round;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .tagline-hex { animation: hex-float 4s ease-in-out infinite alternate; }
-  .hex-light { animation: hex-trace 2.8s linear infinite; }
-  .banner-three.is-offscreen :is(.tagline-hex, .hex-light) { animation-play-state: paused; }
+  .pass-ink {
+    stroke-dasharray: 100 120;
+    animation: pass-write 520ms 80ms ease-in-out backwards;
+  }
+  .pass-glint { animation: pass-polish 2.6s 700ms ease-in-out infinite; }
+  .banner-three.is-offscreen .pass-glint { animation-play-state: paused; }
 }
 
-@keyframes hex-float {
-  from { transform: perspective(180px) translateY(2px) rotateY(-18deg) rotate(-5deg); }
-  to { transform: perspective(180px) translateY(-3px) rotateY(18deg) rotate(6deg); }
+@keyframes pass-write {
+  0% { stroke-dashoffset: 115; }
+  40% { stroke-dashoffset: 68; }
+  100% { stroke-dashoffset: 0; }
 }
 
-@keyframes hex-trace {
-  to { stroke-dashoffset: -100; }
+@keyframes pass-polish {
+  0% { transform: translateX(0) skewX(-15deg); }
+  48%, 100% { transform: translateX(54px) skewX(-15deg); }
 }
 
 .hero-badge {
@@ -849,7 +849,7 @@ textarea {
 .banner-btn-group {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 32px clamp(32px, 4vw, 48px);
   flex-wrap: wrap;
 }
 

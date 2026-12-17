@@ -5,24 +5,31 @@ import HeroIllustration from './HeroIllustration';
 function HeroTagline() {
   return (
     <div className="hero-tagline">
-      <svg className="tagline-hex" viewBox="0 0 64 64" aria-hidden="true">
+      <svg className="tagline-pass" viewBox="0 0 36 28" aria-hidden="true">
         <defs>
-          <linearGradient id="hex-glass" x2=".7" y2="1">
-            <stop stopColor="#a5b712" />
-            <stop offset=".24" stopColor="#edfa92" />
-            <stop offset=".42" stopColor="#ffffff" stopOpacity=".88" />
-            <stop offset=".68" stopColor="#cbd931" stopOpacity=".78" />
-            <stop offset="1" stopColor="#89991c" />
+          <linearGradient id="pass-steel" x2=".4" y2="1">
+            <stop stopColor="#135b2a" />
+            <stop offset=".38" stopColor="#1b8335" />
+            <stop offset=".52" stopColor="#77ce91" />
+            <stop offset=".66" stopColor="#1b8335" />
+            <stop offset="1" stopColor="#104f26" />
           </linearGradient>
-          <path id="hex-face" d="M10 21 19 6H45L59 30 45 54H19L5 30 8 24H20L17 30 25 44H39L47 30 39 16H25L22 21Z" />
+          <clipPath id="pass-brush">
+            <path d="M1 14 C3 11 5 10 7 12 C9 14 10 17 11 19
+              C17 11 27 3 35 1 C27 6 19 15 13 25
+              C11 28 8 27 7 24 C5 19 4 15 1 14Z" />
+          </clipPath>
+          <linearGradient id="pass-sheen">
+            <stop stopColor="white" stopOpacity="0" />
+            <stop offset=".5" stopColor="white" stopOpacity=".72" />
+            <stop offset="1" stopColor="white" stopOpacity="0" />
+          </linearGradient>
         </defs>
-        <use href="#hex-face" y="4" fill="#74831e" />
-        <use href="#hex-face" y="2" fill="#d4e634" />
-        <use href="#hex-face" fill="url(#hex-glass)" stroke="#98a928" strokeWidth=".75" />
-        <path d="M19 6H45L39 16H25Z M5 30H17L25 44 19 54Z" fill="white" opacity=".42" />
-        <path d="M59 30H47L39 44 45 54Z" fill="#667719" opacity=".26" />
-        <path d="M11 20 19 7H44 M18 30 25 43H39L46 30" stroke="white" fill="none" />
-        <path className="hex-light" pathLength="100" d="M10 21 19 6H45L59 30 45 54H19L5 30 8 24" />
+        <g clipPath="url(#pass-brush)">
+          <path className="pass-ink" pathLength="100" stroke="url(#pass-steel)" strokeWidth="9"
+            d="M1 13 Q6 11 10 24 Q22 7 35 1" />
+          <rect className="pass-glint" x="-10" width="9" height="28" fill="url(#pass-sheen)" />
+        </g>
       </svg>
       <span>Your Technology Partner for Growth</span>
     </div>
