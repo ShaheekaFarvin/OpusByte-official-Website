@@ -50,7 +50,12 @@ function MetalReflection() {
       </defs>
       <g clipPath="url(#hero-metal-faces)">
         <g className="hero-reflection-sweep">
-          <rect width="320" height="1254" transform="skewX(18)" fill="url(#hero-brushed-light)" />
+          <rect width="260" height="1254" transform="skewX(27)" fill="url(#hero-brushed-light)" />
+        </g>
+        <g transform="translate(1254 0) scale(-1 1)" opacity=".7">
+          <g className="hero-reflection-sweep">
+            <rect width="210" height="1254" transform="skewX(27)" fill="url(#hero-brushed-light)" />
+          </g>
         </g>
       </g>
     </svg>

@@ -4560,12 +4560,12 @@ footer[id] {
 
 .hero-reflection-sweep {
   transform-box: view-box;
-  animation: hero-polish 5.8s ease-in-out infinite;
+  animation: hero-polish 2.6s cubic-bezier(.35, 0, .65, 1) infinite;
 }
 
 @keyframes hero-polish {
-  0% { transform: translateX(-52%); }
-  64%, 100% { transform: translateX(100%); }
+  0% { transform: translateX(-64%); }
+  82%, 100% { transform: translateX(100%); }
 }
 
 .hero-callout > svg {
