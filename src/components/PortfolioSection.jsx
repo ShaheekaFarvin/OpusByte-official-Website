@@ -115,7 +115,7 @@ export default function PortfolioSection({ onSelectDetail }) {
               }}
             >
               <div className="project-img-box">
-                <img src={p.image} alt={p.title} />
+                <img loading="lazy" decoding="async" src={p.image} alt={p.title} />
                 <div className="project-card-overlay">
                   <div className="overlay-content">
                     <span className="category">{p.category}</span>

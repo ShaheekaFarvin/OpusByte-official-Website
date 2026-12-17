@@ -86,7 +86,7 @@ function TestimonialCard({ item, onSelect }) {
 
       <div className="author-profile">
         <div className="author-avatar">
-          <img src={item.avatar} alt={item.author} />
+          <img loading="lazy" decoding="async" src={item.avatar} alt={item.author} />
         </div>
         <div className="author-meta">
           <h3>{item.author}</h3>

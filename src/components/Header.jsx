@@ -99,7 +99,7 @@ export default function Header({ onOpenMobileMenu }) {
     setSearchQuery('');
     const el = document.querySelector(target);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.scrollIntoView({ block: 'start' });
     }
   };
 

@@ -23,15 +23,15 @@ export default function HeroBanner({ onOpenVideo, onSelectDetail }) {
                 Explore Services <ArrowUpRight size={16} />
               </a>
 
-              <div className="video-trigger-btn" onClick={onOpenVideo}>
-                <div className="play-pulse-circle">
+              <button type="button" className="video-trigger-btn" onClick={onOpenVideo}>
+                <span className="play-pulse-circle">
                   <Play size={16} fill="currentColor" />
-                </div>
-                <div className="video-btn-text">
+                </span>
+                <span className="video-btn-text">
                   <span className="label">Watch Company</span>
                   <span className="title">Overview Video</span>
-                </div>
-              </div>
+                </span>
+              </button>
             </div>
           </div>
 

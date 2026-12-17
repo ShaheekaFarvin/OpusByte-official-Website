@@ -66,12 +66,12 @@ export default function HeroIllustration({ onSelectDetail }) {
   return (
     <div className="hero-illustration">
       <div className="hero-assembly">
-        <img src="/hero-stack.png" alt="" fetchPriority="high" draggable="false" />
+        <img src="/hero-stack.png" alt="" width="1254" height="1254" decoding="async" draggable="false" />
         <MetalReflection />
         {callouts.map(({ id, label, Icon, x, y, path, anchor, port }, index) => {
           const service = allServices.find(item => item.id === id);
           return (
-            <div className="hero-callout" key={id} style={{ '--delay': `-${index * 1.4}s` }}>
+            <div className="hero-callout" key={id} style={{ '--delay': `-${index * 1.4}s`, '--enter': `${380 + index * 180}ms` }}>
               <svg viewBox="0 0 620 502" aria-hidden="true">
                 <path d={path} className="hero-wire" />
                 <path d={path} className="hero-signal" pathLength="100" />

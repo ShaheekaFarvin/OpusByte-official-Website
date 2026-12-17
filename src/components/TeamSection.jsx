@@ -73,7 +73,7 @@ export default function TeamSection({ onSelectDetail }) {
             >
               {/* Full-Bleed Large Portrait Reaching Card Border */}
               <div className="team-box-stage">
-                <img src={member.image} alt={member.name} />
+                <img loading="lazy" decoding="async" src={member.image} alt={member.name} />
               </div>
 
               {/* Clean Name & Role Below Portrait */}

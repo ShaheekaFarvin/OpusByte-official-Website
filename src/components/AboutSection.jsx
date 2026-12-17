@@ -15,12 +15,14 @@ export default function AboutSection() {
             <div className="collage-col-left">
               <div className="collage-img-card card-3d" style={{ height: '225px' }}>
                 <img
+                  loading="lazy" decoding="async"
                   src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=700&q=80"
                   alt="Software Engineering Team Collaborating"
                 />
               </div>
               <div className="collage-img-card card-3d" style={{ height: '225px' }}>
                 <img
+                  loading="lazy" decoding="async"
                   src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80"
                   alt="Data Architecture and Real-Time Telemetry"
                 />
@@ -30,12 +32,14 @@ export default function AboutSection() {
             <div className="collage-col-right">
               <div className="collage-img-card card-3d" style={{ height: '225px' }}>
                 <img
+                  loading="lazy" decoding="async"
                   src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=700&q=80"
                   alt="Cloud Native Infrastructure Monitoring"
                 />
               </div>
               <div className="collage-img-card card-3d" style={{ height: '225px' }}>
                 <img
+                  loading="lazy" decoding="async"
                   src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=700&q=80"
                   alt="AI Product Architecture Strategy"
                 />

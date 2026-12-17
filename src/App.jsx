@@ -15,95 +15,15 @@ import TestimonialsSection from './components/TestimonialsSection';
 import BlogSection from './components/BlogSection';
 import Footer from './components/Footer';
 import BackToTop from './components/BackToTop';
+import usePageMotion from './usePageMotion';
 
 export default function App() {
+  usePageMotion();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [videoModalOpen, setVideoModalOpen] = useState(false);
   const [selectedDetail, setSelectedDetail] = useState(null);
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', 'light');
-  }, []);
-
-  // Smooth Lenis-style inertia wheel & anchor scrolling
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    let currentY = window.scrollY;
-    let targetY = window.scrollY;
-    let rafId = null;
-
-    const maxScroll = () =>
-      Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-
-    const tick = () => {
-      currentY += (targetY - currentY) * 0.085;
-      window.scrollTo(0, currentY);
-
-      if (Math.abs(targetY - currentY) > 0.4) {
-        rafId = requestAnimationFrame(tick);
-      } else {
-        currentY = targetY;
-        window.scrollTo(0, targetY);
-        rafId = null;
-      }
-    };
-
-    const startTick = () => {
-      if (!rafId) rafId = requestAnimationFrame(tick);
-    };
-
-    const onWheel = (e) => {
-      if (e.ctrlKey || e.metaKey) return;
-      if (document.querySelector('.detail-modal-overlay, .search-modal-overlay.active, .video-modal-overlay')) {
-        return;
-      }
-      e.preventDefault();
-      if (!rafId) {
-        currentY = window.scrollY;
-        targetY = window.scrollY;
-      }
-      targetY = Math.max(0, Math.min(maxScroll(), targetY + e.deltaY * 0.95));
-      startTick();
-    };
-
-    const onAnchorClick = (e) => {
-      const link = e.target.closest('a[href^="#"]');
-      if (!link) return;
-      const hash = link.getAttribute('href');
-      if (!hash || hash === '#') {
-        e.preventDefault();
-        currentY = window.scrollY;
-        targetY = 0;
-        startTick();
-        return;
-      }
-      const targetEl = document.querySelector(hash);
-      if (targetEl) {
-        e.preventDefault();
-        currentY = window.scrollY;
-        const top = targetEl.getBoundingClientRect().top + window.scrollY - 72;
-        targetY = Math.max(0, Math.min(maxScroll(), top));
-        startTick();
-      }
-    };
-
-    const onNativeScroll = () => {
-      if (!rafId) {
-        currentY = window.scrollY;
-        targetY = window.scrollY;
-      }
-    };
-
-    window.addEventListener('wheel', onWheel, { passive: false });
-    window.addEventListener('scroll', onNativeScroll, { passive: true });
-    document.addEventListener('click', onAnchorClick);
-
-    return () => {
-      window.removeEventListener('wheel', onWheel);
-      window.removeEventListener('scroll', onNativeScroll);
-      document.removeEventListener('click', onAnchorClick);
-      if (rafId) cancelAnimationFrame(rafId);
-    };
   }, []);
 
   // Scroll-reveal section & card entrance animations
