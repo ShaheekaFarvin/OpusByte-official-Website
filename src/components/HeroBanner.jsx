@@ -9,7 +9,6 @@ export default function HeroBanner({ onOpenVideo, onSelectDetail }) {
         <div className="banner-three-grid">
           {/* Left Content Column */}
           <div className="banner-content">
-            <span className="hero-accent-bar" aria-hidden="true" />
             <h1>
               Transform Ideas Into{' '}
               <span className="text-glow-accent">Impactful</span> Digital Products

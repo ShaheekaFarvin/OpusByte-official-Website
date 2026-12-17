@@ -4501,15 +4501,6 @@ footer[id] {
   .banner-three { min-height: calc(100vh - 80px); min-height: calc(100svh - 80px); }
 }
 
-.hero-accent-bar {
-  display: block;
-  width: 68px;
-  height: 6px;
-  border-radius: 6px;
-  margin-bottom: 22px;
-  background: linear-gradient(90deg, #7c8526, #ccd933);
-}
-
 .hero-illustration {
   position: relative;
   container-type: inline-size;
