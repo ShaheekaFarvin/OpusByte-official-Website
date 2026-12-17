@@ -659,12 +659,10 @@ textarea {
 
 .banner-three {
   position: relative;
-  padding: 68px 0 80px;
+  padding: clamp(20px, 3.5svh, 40px) 0 24px;
   background-color: var(--thm-hero-bg);
   overflow: hidden;
-  min-height: 580px;
-  display: flex;
-  align-items: center;
+  isolation: isolate;
 }
 
 .hero-light-stage {
@@ -734,12 +732,11 @@ textarea {
   align-items: center;
 }
 
-/* Position the hero copy independently of the illustration. */
+/* Align the headline with the top of the visible artwork. */
 @media (min-width: 992px) {
   .banner-content {
-    position: relative;
-    top: -24px;
-    padding-left: 40px;
+    align-self: start;
+    padding: 24px 0 0 40px;
   }
 }
 
@@ -1017,9 +1014,7 @@ textarea {
 }
 
 @media (max-width: 991px) {
-  .banner-three {
-    padding: 50px 0 60px;
-  }
+  .banner-three { padding: 16px 0 0; }
   .banner-three-grid {
     grid-template-columns: 1fr;
     gap: 36px;
@@ -3315,11 +3310,6 @@ section {
     height: 60px;
   }
 
-  .banner-three {
-    padding: 32px 0 44px;
-    min-height: auto;
-  }
-
   .banner-content h1 {
     font-size: 32px;
   }
@@ -4497,12 +4487,6 @@ footer[id] {
 }
 
 /* Hero illustration */
-.banner-three { isolation: isolate; }
-
-@media (min-width: 992px) {
-  .banner-three { min-height: calc(100vh - 80px); min-height: calc(100svh - 80px); }
-}
-
 .hero-illustration {
   position: relative;
   container-type: inline-size;
@@ -4661,7 +4645,6 @@ footer[id] {
 }
 
 @media (max-width: 991px) {
-  .banner-three { padding: 16px 0 0; }
   .hero-illustration { width: 100%; max-width: 620px; margin: 0 auto; }
   #hero + section { padding-top: 28px; }
 }
