@@ -2,6 +2,14 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ChevronDown } from 'lucide-react';
 import { allServices, serviceDetail } from '../services';
 
+function ServiceArtwork({ name }) {
+  return (
+    <svg className="service-artwork" viewBox="0 0 144 132" aria-hidden="true">
+      <use href={`/service-art.svg#${name}`} width="144" height="132" />
+    </svg>
+  );
+}
+
 function ServiceFlowCard({ item, onSelect, duplicate }) {
   return (
     <div
@@ -17,8 +25,11 @@ function ServiceFlowCard({ item, onSelect, duplicate }) {
       }}
     >
       <div className="service-title-row">
-        <span className="service-card-index">{item.num}</span>
-        <h3>{item.title}</h3>
+        <div>
+          <span className="service-card-index">{item.num}</span>
+          <h3>{item.title}</h3>
+        </div>
+        <ServiceArtwork name={item.artwork} />
       </div>
 
       <p>
@@ -205,6 +216,7 @@ export default function ServicesSection({ onSelectDetail }) {
               >
                 <span className="service-mobile-num">{item.num}</span>
                 <span className="service-mobile-title">{item.title}</span>
+                <ServiceArtwork name={item.artwork} />
                 <span className="service-mobile-chevron">
                   <ChevronDown size={18} />
                 </span>

@@ -54,7 +54,7 @@ export default function BrandMarquee() {
             Our <span className="text-glow-accent">Technology Stack</span> &amp; Ecosystem
           </h2>
           <p className="sec-subtitle">
-            We leverage industry-leading cloud platforms, modern frameworks, and artificial intelligence to engineer secure, scalable, and future-ready enterprise solutions.
+             We bring together trusted technologies and modern tools to create powerful digital solutions for your business
           </p>
         </div>
 

@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <linearGradient id="graphite" x2=".75" y2="1">
+      <stop stop-color="#6a7073"/><stop offset=".34" stop-color="#323639"/>
+      <stop offset=".78" stop-color="#101214"/><stop offset="1" stop-color="#343838"/>
+    </linearGradient>
+    <linearGradient id="metal">
+      <stop stop-color="#16181a"/><stop offset=".14" stop-color="#747878"/>
+      <stop offset=".46" stop-color="#252627"/><stop offset=".51" stop-color="#777b7a"/>
+      <stop offset=".59" stop-color="#303233"/><stop offset="1" stop-color="#111214"/>
+    </linearGradient>
+    <linearGradient id="ceramic" x2=".48" y2="1">
+      <stop stop-color="#fff"/><stop offset=".45" stop-color="#f5f6f1"/>
+      <stop offset="1" stop-color="#c4c9c4"/>
+    </linearGradient>
+    <linearGradient id="steel">
+      <stop stop-color="#a6aca8"/><stop offset=".1" stop-color="#fafbf9"/>
+      <stop offset=".46" stop-color="#a5aba7"/><stop offset=".52" stop-color="#e6e9e4"/>
+      <stop offset="1" stop-color="#858c86"/>
+    </linearGradient>
+    <linearGradient id="lime" x2=".72" y2="1">
+      <stop stop-color="#fcffb0"/><stop offset=".36" stop-color="#eaf94a"/>
+      <stop offset=".8" stop-color="#bfda08"/><stop offset="1" stop-color="#96ae06"/>
+    </linearGradient>
+    <linearGradient id="olive">
+      <stop stop-color="#677507"/><stop offset=".42" stop-color="#a7bb00"/>
+      <stop offset=".52" stop-color="#e5f625"/><stop offset="1" stop-color="#728004"/>
+    </linearGradient>
+    <radialGradient id="shade">
+      <stop stop-color="#252a11" stop-opacity=".34"/><stop offset="1" stop-color="#52592e" stop-opacity="0"/>
+    </radialGradient>
+    <ellipse id="floor" cx="73" cy="115" rx="63" ry="12" fill="url(#shade)"/>
+    <path id="slab" d="M19 62 65 40Q72 37 79 40L125 62Q133 66 125 70L79 92Q72 95 65 92L19 70Q11 66 19 62Z"/>
+    <path id="edge" d="M15 66V76Q15 78 19 80L65 102Q72 105 79 102L125 80Q129 78 129 76V66Z"/>
+    <g id="base">
+      <use xlink:href="#edge" fill="url(#metal)"/>
+      <use xlink:href="#slab" fill="url(#graphite)" stroke="#676b69"/>
+    </g>
+  </defs>
+
+  <symbol id="software" viewBox="0 0 144 132">
+    <use xlink:href="#floor"/>
+    <g transform="translate(25 13) skewY(12)">
+      <rect x="-7" y="5" width="96" height="78" rx="11" fill="url(#metal)"/>
+      <rect width="96" height="78" rx="11" fill="url(#graphite)" stroke="#797f78"/>
+      <path d="M1 19H95" stroke="#707670"/>
+      <g fill="#d9ef31"><circle cx="11" cy="10" r="2.6"/><circle cx="20" cy="10" r="2.6" opacity=".7"/><circle cx="29" cy="10" r="2.6" opacity=".45"/></g>
+      <path d="M12 31H49M12 41H31M20 51H65M12 61H43" stroke="#ecefe9" opacity=".65" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(56 61) skewY(-13)">
+      <rect x="-5" y="5" width="75" height="58" rx="12" fill="url(#olive)"/>
+      <rect width="75" height="58" rx="12" fill="url(#lime)" stroke="#faff98"/>
+      <path d="m24 19-11 10 11 10m27-20 11 10-11 10M42 14 33 44" stroke="#20240c" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </symbol>
+
+  <symbol id="website" viewBox="0 0 144 132">
+    <use xlink:href="#floor"/>
+    <g transform="translate(19 32) skewY(-10)">
+      <rect x="-6" y="5" width="108" height="82" rx="10" fill="url(#steel)"/>
+      <rect width="108" height="82" rx="10" fill="url(#ceramic)" stroke="#b3b9ae"/>
+      <path d="M0 19V10Q0 0 10 0H98Q108 0 108 10V19Z" fill="url(#graphite)"/>
+      <g fill="#e2f34a"><circle cx="11" cy="10" r="2.7"/><circle cx="20" cy="10" r="2.7"/><circle cx="29" cy="10" r="2.7"/></g>
+      <rect x="10" y="28" width="49" height="43" rx="5" fill="url(#lime)"/>
+      <path d="M11 65 26 45 36 56 44 49 59 65V70H11Z" fill="#677803" opacity=".68"/>
+      <circle cx="46" cy="38" r="5" fill="#fff"/>
+      <path d="M70 32H95M70 43H90M70 54H97" stroke="#6e746e" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <path d="M77 63 130 86 110 92 124 112 113 119 98 98 85 114Z" fill="url(#olive)" stroke="#8c9c16" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M81 60 134 83 114 89 128 109 117 116 102 95 89 111Z" fill="url(#graphite)" stroke="#fcfff8" stroke-width="2.5" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="mobile" viewBox="0 0 144 132">
+    <use xlink:href="#floor"/>
+    <g transform="translate(52 7) skewY(10) skewX(-14)">
+      <rect x="-6" y="4" width="64" height="101" rx="13" fill="url(#metal)"/>
+      <rect width="64" height="101" rx="13" fill="url(#graphite)" stroke="#878b87"/>
+      <rect x="4" y="4" width="56" height="93" rx="10" fill="url(#lime)"/>
+      <path d="M4 79Q26 28 60 31V85Q60 97 49 97H15Q4 97 4 86Z" fill="#82930a" opacity=".48"/>
+      <path d="M4 91Q26 55 60 64V86Q60 97 49 97H15Q7 97 4 91" fill="#e7fa62"/>
+      <path d="M25 10H39M23 92H41" stroke="#141617" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(73 35) skewY(-9)">
+      <path d="M-4 12Q-4 4 6 4H46Q54 4 54 14V36Q54 46 45 46H21L6 56V46Q-4 46-4 36Z" fill="url(#steel)"/>
+      <path d="M0 10Q0 0 10 0H49Q58 0 58 10V32Q58 42 49 42H25L10 52V42Q0 42 0 32Z" fill="url(#ceramic)" stroke="#fff"/>
+      <path d="M18 21 26 29 41 13" fill="none" stroke="#303617" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </symbol>
+
+  <symbol id="ai" viewBox="0 0 144 132">
+    <use xlink:href="#floor"/>
+    <use xlink:href="#base" y="10"/>
+    <path d="M26 90 13 97M38 96 25 103M50 102 37 109M118 90 131 97M106 96 119 103M94 102 107 109" fill="none" stroke="url(#steel)" stroke-width="5" stroke-linecap="round"/>
+    <use xlink:href="#edge" fill="url(#olive)" y="-3"/>
+    <use xlink:href="#slab" fill="url(#lime)" stroke="#f9ffa0" y="-3"/>
+    <g transform="translate(17 -5) scale(.76)">
+      <use xlink:href="#edge" fill="url(#metal)"/>
+      <use xlink:href="#slab" fill="url(#graphite)" stroke="#939994" stroke-width="2"/>
+    </g>
+    <path d="M71 14Q74 43 100 46Q76 50 71 73Q66 50 42 46Q67 42 71 14Z" fill="url(#olive)" transform="translate(-3 3)"/>
+    <path d="M71 14Q74 43 100 46Q76 50 71 73Q66 50 42 46Q67 42 71 14Z" fill="url(#lime)" stroke="#faffb0"/>
+    <path d="M102 12Q103 24 115 25Q103 27 102 38Q100 27 89 25Q101 24 102 12Z" fill="url(#graphite)"/>
+  </symbol>
+
+  <symbol id="cloud" viewBox="0 0 144 132">
+    <use xlink:href="#floor"/>
+    <use xlink:href="#base" y="12"/>
+    <use xlink:href="#edge" fill="url(#olive)"/>
+    <use xlink:href="#slab" fill="url(#lime)" stroke="#faffb3"/>
+    <ellipse cx="71" cy="65" rx="45" ry="16" fill="url(#shade)"/>
+    <g transform="translate(2 10) skewY(-6)">
+      <path id="service-cloud" d="M43 74C14 74 11 36 38 32C43 3 86-2 96 29C124 26 136 72 101 74Z" fill="url(#steel)" transform="translate(-6 4)"/>
+      <path d="M43 74C14 74 11 36 38 32C43 3 86-2 96 29C124 26 136 72 101 74Z" fill="url(#ceramic)" stroke="#d3d8cd"/>
+      <path d="M72 62V32M59 45 72 32 85 45" stroke="#73820b" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </symbol>
+</svg>
