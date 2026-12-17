@@ -732,8 +732,13 @@ textarea {
   align-items: center;
 }
 
-/* Align the headline with the top of the visible artwork. */
 @media (min-width: 992px) {
+  .banner-three-grid {
+    --art-width: min(53vw, 820px);
+    /* Reserve space through the illustration's shadow, excluding its transparent edge. */
+    min-height: calc(var(--art-width) * 0.75);
+  }
+
   .banner-content {
     align-self: start;
     padding: 24px 0 0 40px;
@@ -4488,11 +4493,12 @@ footer[id] {
 
 /* Hero illustration */
 .hero-illustration {
-  position: relative;
+  position: absolute;
+  top: -12px;
+  left: calc(50% - min(2.5vw, 38px));
+  width: var(--art-width);
   container-type: inline-size;
   aspect-ratio: 620 / 502;
-  width: 112%;
-  margin-left: -7%;
   user-select: none;
 }
 
@@ -4645,7 +4651,13 @@ footer[id] {
 }
 
 @media (max-width: 991px) {
-  .hero-illustration { width: 100%; max-width: 620px; margin: 0 auto; }
+  .hero-illustration {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+  }
   #hero + section { padding-top: 28px; }
 }
 
