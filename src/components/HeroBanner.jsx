@@ -41,8 +41,8 @@ export default function HeroBanner({ onOpenVideo, onSelectDetail }) {
     <section className="banner-three" id="hero">
       <svg className="hero-honeycomb" aria-hidden="true">
         <defs>
-          <pattern id="hero-hex-net" patternUnits="userSpaceOnUse" width="144" height="83.14">
-            <path d="M0 41.57H24L48 0H96L120 41.57H144 M24 41.57L48 83.14H96L120 41.57"
+          <pattern id="hero-hex-net" patternUnits="userSpaceOnUse" width="108" height="62.36">
+            <path d="M0 31.18H18L36 0H72L90 31.18H108 M18 31.18L36 62.36H72L90 31.18"
               fill="none" stroke="#849445" strokeWidth="1.5" />
           </pattern>
         </defs>

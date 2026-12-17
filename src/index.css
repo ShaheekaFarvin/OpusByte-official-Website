@@ -681,7 +681,7 @@ textarea {
   width: 52%;
   height: 100%;
   pointer-events: none;
-  opacity: .34;
+  opacity: .12;
   filter: drop-shadow(1px 3px 3px #52601f45);
   mask-image: radial-gradient(ellipse 100% 78% at left 45%, black 10%, #0008 43%, transparent 100%);
 }
@@ -689,7 +689,7 @@ textarea {
 @media (max-width: 991px) {
   .hero-honeycomb {
     width: 90%;
-    opacity: .22;
+    opacity: .08;
     mask-image: radial-gradient(ellipse 100% 58% at left 22%, black, transparent);
   }
 }
