@@ -4503,12 +4503,18 @@ footer[id] {
 }
 
 .hero-illustration::before {
+  --grid-line: rgba(93, 108, 56, 0.09);
+  --grid-step: clamp(26px, 6cqw, 44px);
   content: '';
   position: absolute;
   inset: -12%;
-  background:
-    radial-gradient(ellipse 37% 12% at 50% 77%, #9ca41645, transparent),
-    radial-gradient(ellipse 48% 50% at 52% 48%, #ecf59b80, #fbfcc450 57%, transparent);
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: var(--grid-step) var(--grid-step);
+  background-position: center;
+  mask-image: radial-gradient(ellipse closest-side, black 55%, transparent 100%);
 }
 
 .hero-assembly,
