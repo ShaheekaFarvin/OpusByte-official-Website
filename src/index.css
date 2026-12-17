@@ -775,12 +775,10 @@ textarea {
 }
 
 .hero-tagline {
-  position: relative;
-  top: clamp(-16px, -1.2vw, -8px);
   display: flex;
   align-items: center;
   gap: clamp(7px, 1vw, 12px);
-  margin: clamp(-58px, 156px - 14vw, 0px) 0 82px;
+  margin: clamp(-16px, 198px - 14vw, 42px) 0 40px;
   color: var(--thm-heading-font-color);
   font: 700 clamp(13px, 1.2vw, 17px)/1.35 var(--thm-font-heading);
   letter-spacing: -0.015em;
