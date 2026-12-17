@@ -675,7 +675,7 @@ textarea {
   isolation: isolate;
 }
 
-.hero-honeycomb {
+.hero-frames {
   position: absolute;
   inset: 0 auto 0 0;
   width: 52%;
@@ -687,7 +687,7 @@ textarea {
 }
 
 @media (max-width: 991px) {
-  .hero-honeycomb {
+  .hero-frames {
     width: 90%;
     opacity: .08;
     mask-image: radial-gradient(ellipse 100% 58% at left 22%, black, transparent);
