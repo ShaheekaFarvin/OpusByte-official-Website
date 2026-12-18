@@ -66,7 +66,7 @@ export default function HeroIllustration({ onSelectDetail }) {
   return (
     <div className="hero-illustration">
       <div className="hero-assembly">
-        <img src="/hero-stack.png" alt="" width="1254" height="1254" decoding="async" draggable="false" />
+        <img src={`${import.meta.env.BASE_URL}hero-stack.png`} alt="" width="1254" height="1254" decoding="async" draggable="false" />
         <MetalReflection />
       </div>
       <div className="hero-annotations">

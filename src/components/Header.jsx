@@ -115,7 +115,7 @@ export default function Header({ onOpenMobileMenu }) {
           <div className="main-header-bottom-inner" ref={searchBoxRef}>
             {/* Logo */}
             <a href="#" className="header-logo" onClick={() => setActiveNav('home')}>
-              <img src="/Logo.svg" alt="OpusByte Logo" className="header-logo-img" />
+              <img src={`${import.meta.env.BASE_URL}Logo.svg`} alt="OpusByte Logo" className="header-logo-img" />
               <span>OpusByte</span>
             </a>
 

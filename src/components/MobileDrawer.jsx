@@ -12,7 +12,7 @@ export default function MobileDrawer({ isOpen, onClose }) {
         <div>
           <div className="mobile-drawer-header">
             <a href="#" className="header-logo" style={{ color: '#fff' }}>
-              <img src="/Logo.svg" alt="OpusByte Logo" className="header-logo-img" />
+              <img src={`${import.meta.env.BASE_URL}Logo.svg`} alt="OpusByte Logo" className="header-logo-img" />
               <span>OpusByte</span>
             </a>
             <button

@@ -96,7 +96,7 @@ export default function Footer() {
           {/* Col 1: Brand & Mission */}
           <div className="footer-widget footer-brand-col">
             <a href="#" className="header-logo footer-logo">
-              <img src="/Logo.svg" alt="OpusByte Logo" className="header-logo-img" />
+              <img src={`${import.meta.env.BASE_URL}Logo.svg`} alt="OpusByte Logo" className="header-logo-img" />
               <span>OpusByte</span>
             </a>
             <p className="footer-about-text">
