@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { allServices } from '../services';
 import {
   Search,
   Menu,
@@ -8,11 +9,7 @@ import {
 } from 'lucide-react';
 
 const quickSearchItems = [
-  { label: 'Custom Software Development', target: '#services', tag: 'Service' },
-  { label: 'Web Application Development', target: '#services', tag: 'Service' },
-  { label: 'Mobile Application Development', target: '#services', tag: 'Service' },
-  { label: 'AI Integration & Automation', target: '#services', tag: 'Service' },
-  { label: 'Cloud Migration & Cloud-Native', target: '#services', tag: 'Service' },
+  ...allServices.map(({ title }) => ({ label: title, target: '#services', tag: 'Service' })),
   { label: 'About OpusByte', target: '#about', tag: 'Company' },
   { label: 'Our Methodology', target: '#process', tag: 'Process' },
   { label: 'Technology Stack', target: '#technologies', tag: 'Tech' },
@@ -99,7 +96,7 @@ export default function Header({ onOpenMobileMenu }) {
     setSearchQuery('');
     const el = document.querySelector(target);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.scrollIntoView({ block: 'start' });
     }
   };
 
@@ -145,12 +142,9 @@ export default function Header({ onOpenMobileMenu }) {
                     Services <ChevronDown size={13} />
                   </a>
                   <ul className="nav-dropdown">
-                    <li><a href="#services" onClick={() => setActiveNav('services')}>Custom Software Development</a></li>
-                    <li><a href="#services" onClick={() => setActiveNav('services')}>Web &amp; Mobile Applications</a></li>
-                    <li><a href="#services" onClick={() => setActiveNav('services')}>AI &amp; Intelligent Automation</a></li>
-                    <li><a href="#services" onClick={() => setActiveNav('services')}>Cloud Transformation</a></li>
-                    <li><a href="#services" onClick={() => setActiveNav('services')}>Legacy Modernization</a></li>
-                    <li><a href="#services" onClick={() => setActiveNav('services')}>API &amp; System Integration</a></li>
+                    {allServices.map(({ id, title }) => (
+                      <li key={id}><a href="#services" onClick={() => setActiveNav('services')}>{title}</a></li>
+                    ))}
                   </ul>
                 </div>
 

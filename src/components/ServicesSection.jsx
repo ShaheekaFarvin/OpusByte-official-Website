@@ -1,92 +1,21 @@
-import React, { useState } from 'react';
-import { ArrowRight, ChevronDown } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, ChevronDown } from 'lucide-react';
+import { allServices, serviceDetail } from '../services';
 
-const row1Services = [
-  {
-    id: 1,
-    num: '01',
-    short: 'Custom Software',
-    title: 'Custom Software Development',
-    desc: 'Bespoke enterprise applications and robust architectures engineered to solve complex operational challenges and align with strategic goals.',
-    tags: ['Microservices', 'Clean Code', 'Enterprise']
-  },
-  {
-    id: 2,
-    num: '02',
-    short: 'Web Apps',
-    title: 'Web Application Development',
-    desc: 'High-performance, secure, and modern web platforms built with reactive frameworks, optimized for rapid rendering and fluid user experiences.',
-    tags: ['React & Next.js', 'TypeScript', 'Edge Ready']
-  },
-  {
-    id: 3,
-    num: '03',
-    short: 'Mobile Apps',
-    title: 'Mobile Application Development',
-    desc: 'Intuitive native and cross-platform iOS and Android applications crafted for high engagement, offline capabilities, and seamless sync.',
-    tags: ['iOS & Android', 'Flutter', 'Offline Sync']
-  },
-  {
-    id: 4,
-    num: '04',
-    short: 'Desktop Software',
-    title: 'Desktop Software Solutions',
-    desc: 'Engineered desktop systems for Windows, macOS, and Linux that demand intensive data processing, hardware integration, and enterprise reliability.',
-    tags: ['Windows & Mac', 'Linux', 'High Speed']
-  },
-  {
-    id: 5,
-    num: '05',
-    short: 'AI & Automation',
-    title: 'AI Integration & Automation',
-    desc: 'Harnessing machine learning, predictive intelligence, and intelligent automation to eliminate repetitive workflows and unlock actionable insights.',
-    tags: ['LLM Pipelines', 'ML Models', 'Automation']
-  }
-];
+function ServiceArtwork({ name }) {
+  return (
+    <svg className="service-artwork" viewBox="0 0 144 132" aria-hidden="true">
+      <use href={`/service-art.svg#${name}`} width="144" height="132" />
+    </svg>
+  );
+}
 
-const row2Services = [
-  {
-    id: 6,
-    num: '06',
-    short: 'Cloud Migration',
-    title: 'Cloud Migration & Cloud-Native',
-    desc: 'Modernizing IT estates through seamless migration to AWS, Azure, and GCP, architecting microservices with resilient containerization.',
-    tags: ['AWS & GCP', 'Kubernetes', 'Docker']
-  },
-  {
-    id: 7,
-    num: '07',
-    short: 'Legacy Modernization',
-    title: 'Legacy System Modernization',
-    desc: 'Transforming monolithic and outdated legacy systems into agile, maintainable, and cloud-ready architectures without disrupting active operations.',
-    tags: ['Zero Downtime', 'Cloud-Ready', 'Refactoring']
-  },
-  {
-    id: 8,
-    num: '08',
-    short: 'API Integration',
-    title: 'API Development & Integration',
-    desc: 'Designing secure, standards-compliant RESTful & GraphQL APIs that unify disparate software systems and foster seamless interoperability.',
-    tags: ['REST & GraphQL', 'OAuth 2.0', 'Webhooks']
-  },
-  {
-    id: 9,
-    num: '09',
-    short: 'Maintenance & Support',
-    title: 'Maintenance & Technical Support',
-    desc: 'Continuous proactive monitoring, security patch management, performance tuning, and 24/7 technical support for mission-critical software.',
-    tags: ['24/7 SLA', 'Monitoring', 'Security']
-  }
-];
-
-export const allServices = [...row1Services, ...row2Services];
-
-function ServiceFlowCard({ item, onSelect }) {
+function ServiceFlowCard({ item, onSelect, duplicate }) {
   return (
     <div
       className="service-flow-card card-3d"
       role="button"
-      tabIndex={0}
+      tabIndex={duplicate ? -1 : 0}
       onClick={() => onSelect(item)}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -96,11 +25,17 @@ function ServiceFlowCard({ item, onSelect }) {
       }}
     >
       <div className="service-title-row">
-        <span className="service-card-index">{item.num}</span>
-        <h3>{item.title}</h3>
+        <div>
+          <span className="service-card-index">{item.num}</span>
+          <h3>{item.title}</h3>
+        </div>
+        <ServiceArtwork name={item.artwork} />
       </div>
 
-      <p>{item.desc}</p>
+      <p>
+        <strong className="service-tagline">{item.subtitle}</strong>
+        {item.description}
+      </p>
 
       <span className="service-card-link">
         <span>View Details</span>
@@ -110,16 +45,139 @@ function ServiceFlowCard({ item, onSelect }) {
   );
 }
 
+function ServicesCarousel({ onSelect }) {
+  const viewport = useRef(null);
+  const drag = useRef(null);
+  const hovered = useRef(false);
+
+  useEffect(() => {
+    const row = viewport.current;
+    const group = row.firstElementChild;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let width = 0;
+    let frame;
+    let last = 0;
+    let fraction = 0;
+    let settle;
+
+    // Keep a spare copy on either side for uninterrupted scrolling in both directions.
+    const resize = new ResizeObserver(() => {
+      const next = group.offsetWidth;
+      if (next && next !== width) {
+        row.scrollLeft = width ? row.scrollLeft * next / width : next;
+        width = next;
+      }
+    });
+    resize.observe(group);
+
+    const recenter = () => {
+      if (!width || drag.current) return;
+      if (row.scrollLeft < width * 0.5) row.scrollLeft += width;
+      else if (row.scrollLeft > width * 1.5) row.scrollLeft -= width;
+    };
+    const onScroll = () => {
+      if (hovered.current || reduced.matches) {
+        clearTimeout(settle);
+        settle = setTimeout(recenter, 180);
+      }
+    };
+    const tick = now => {
+      const elapsed = Math.min(50, now - last);
+      last = now;
+      if (width && !hovered.current) {
+        fraction += elapsed * width / 42000;
+        if (fraction >= 1) {
+          row.scrollLeft += Math.floor(fraction);
+          fraction %= 1;
+          recenter();
+        }
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    let visible = false;
+    const sync = () => {
+      cancelAnimationFrame(frame);
+      if (visible && !reduced.matches) frame = requestAnimationFrame(tick);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(row);
+    reduced.addEventListener('change', sync);
+    row.addEventListener('scroll', onScroll);
+    return () => {
+      observer.disconnect();
+      resize.disconnect();
+      clearTimeout(settle);
+      cancelAnimationFrame(frame);
+      reduced.removeEventListener('change', sync);
+      row.removeEventListener('scroll', onScroll);
+    };
+  }, []);
+
+  const step = direction => {
+    const row = viewport.current;
+    const stride = row.firstElementChild.offsetWidth / allServices.length;
+    row.scrollBy({
+      left: direction * stride,
+      behavior: hovered.current && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant'
+    });
+  };
+
+  const startDrag = e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    drag.current = { x: e.clientX, left: e.currentTarget.scrollLeft };
+  };
+  const moveDrag = e => {
+    if (!drag.current || !(e.buttons & 1)) return;
+    const dx = e.clientX - drag.current.x;
+    const row = e.currentTarget;
+    if (!row.hasPointerCapture(e.pointerId)) {
+      if (Math.abs(dx) < 6) return;
+      row.setPointerCapture(e.pointerId);
+      row.classList.add('is-dragging');
+    }
+    row.scrollLeft = drag.current.left - dx;
+  };
+  const stopDrag = () => {
+    drag.current = null;
+    viewport.current.classList.remove('is-dragging');
+  };
+
+  return (
+    <div className="services-marquee-wrapper" role="region" aria-label="Browse services"
+      onPointerEnter={e => { if (e.pointerType === 'mouse') hovered.current = true; }}
+      onPointerLeave={e => { if (e.pointerType === 'mouse') hovered.current = false; }}
+      onKeyDown={e => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        e.preventDefault();
+        step(e.key === 'ArrowLeft' ? -1 : 1);
+      }}>
+      <div className="services-marquee-row" ref={viewport}
+        onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={stopDrag}
+        onPointerCancel={stopDrag} onLostPointerCapture={stopDrag} onPointerLeave={stopDrag}>
+        {[-1, 0, 1].map(copy => (
+          <div className="services-marquee-group" key={copy} aria-hidden={copy !== 0}>
+            {allServices.map(item => (
+              <ServiceFlowCard key={item.id} item={item} onSelect={onSelect} duplicate={copy !== 0} />
+            ))}
+          </div>
+        ))}
+      </div>
+      <div className="services-controls">
+        <button type="button" aria-label="Previous service" onClick={() => step(-1)}><ArrowLeft size={20} /></button>
+        <button type="button" aria-label="Next service" onClick={() => step(1)}><ArrowRight size={20} /></button>
+      </div>
+    </div>
+  );
+}
+
 export default function ServicesSection({ onSelectDetail }) {
   const [openMobileId, setOpenMobileId] = useState(null);
 
   const handleSelect = (item) => {
-    onSelectDetail?.({
-      badge: `Service ${item.num}`,
-      title: item.title,
-      description: item.desc,
-      highlights: item.tags
-    });
+    onSelectDetail?.(serviceDetail(item));
   };
 
   const toggleMobileAccordion = (id) => {
@@ -139,34 +197,7 @@ export default function ServicesSection({ onSelectDetail }) {
         </div>
       </div>
 
-      {/* Desktop / Tablet: Two Opposite-Flowing Horizontal Rows */}
-      <div className="services-marquee-wrapper">
-        <div className="services-marquee-row">
-          <div className="services-marquee-track">
-            {row1Services.map((item) => (
-              <ServiceFlowCard key={`s1-a-${item.id}`} item={item} onSelect={handleSelect} />
-            ))}
-          </div>
-          <div className="services-marquee-track" aria-hidden="true">
-            {row1Services.map((item) => (
-              <ServiceFlowCard key={`s1-b-${item.id}`} item={item} onSelect={handleSelect} />
-            ))}
-          </div>
-        </div>
-
-        <div className="services-marquee-row">
-          <div className="services-marquee-track reverse">
-            {row2Services.map((item) => (
-              <ServiceFlowCard key={`s2-a-${item.id}`} item={item} onSelect={handleSelect} />
-            ))}
-          </div>
-          <div className="services-marquee-track reverse" aria-hidden="true">
-            {row2Services.map((item) => (
-              <ServiceFlowCard key={`s2-b-${item.id}`} item={item} onSelect={handleSelect} />
-            ))}
-          </div>
-        </div>
-      </div>
+      <ServicesCarousel onSelect={handleSelect} />
 
       {/* Mobile (<= 768px): Interactive Accordion Dropdown List */}
       <div className="container services-mobile-stack">
@@ -185,6 +216,7 @@ export default function ServicesSection({ onSelectDetail }) {
               >
                 <span className="service-mobile-num">{item.num}</span>
                 <span className="service-mobile-title">{item.title}</span>
+                <ServiceArtwork name={item.artwork} />
                 <span className="service-mobile-chevron">
                   <ChevronDown size={18} />
                 </span>
@@ -192,10 +224,13 @@ export default function ServicesSection({ onSelectDetail }) {
 
               <div className="service-mobile-panel">
                 <div className="service-mobile-panel-inner">
-                  <p>{item.desc}</p>
+                  <p>
+                    <strong className="service-tagline">{item.subtitle}</strong>
+                    {item.description}
+                  </p>
 
                   <div className="service-mobile-tags">
-                    {item.tags.map((tag) => (
+                    {item.highlights.map((tag) => (
                       <span key={tag} className="service-mobile-tag-pill">
                         {tag}
                       </span>
@@ -205,6 +240,7 @@ export default function ServicesSection({ onSelectDetail }) {
                   <button
                     type="button"
                     className="service-mobile-detail-link"
+                    tabIndex={isOpen ? 0 : -1}
                     onClick={() => handleSelect(item)}
                   >
                     <span>View Full Details</span>

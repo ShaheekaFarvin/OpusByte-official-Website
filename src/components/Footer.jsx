@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { allServices } from '../services';
 import {
   ArrowUpRight,
   MapPin,
@@ -113,22 +114,19 @@ export default function Footer() {
           <div className="footer-widget">
             <h3 className="widget-title">Core Services</h3>
             <ul className="footer-links-list">
-              <li><a href="#services">Custom Software Development</a></li>
-              <li><a href="#services">Web Application Development</a></li>
-              <li><a href="#services">Mobile Application Development</a></li>
-              <li><a href="#services">Desktop Software Solutions</a></li>
-              <li><a href="#services">AI Integration &amp; Automation</a></li>
+              {allServices.slice(0, 3).map(({ id, title }) => (
+                <li key={id}><a href="#services">{title}</a></li>
+              ))}
             </ul>
           </div>
 
-          {/* Col 3: Cloud & Systems */}
+          {/* Col 3: AI & Cloud */}
           <div className="footer-widget">
-            <h3 className="widget-title">Cloud &amp; Systems</h3>
+            <h3 className="widget-title">AI &amp; Cloud</h3>
             <ul className="footer-links-list">
-              <li><a href="#services">Cloud Migration &amp; Cloud-Native</a></li>
-              <li><a href="#services">Legacy System Modernization</a></li>
-              <li><a href="#services">API &amp; System Integration</a></li>
-              <li><a href="#services">Maintenance &amp; Support</a></li>
+              {allServices.slice(3).map(({ id, title }) => (
+                <li key={id}><a href="#services">{title}</a></li>
+              ))}
               <li><a href="#portfolio">Case Studies &amp; Deliverables</a></li>
             </ul>
           </div>

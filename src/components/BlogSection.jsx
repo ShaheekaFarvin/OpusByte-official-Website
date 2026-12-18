@@ -71,7 +71,7 @@ export default function BlogSection({ onSelectDetail }) {
               }}
             >
               <div className="blog-img-box">
-                <img src={b.image} alt={b.title} />
+                <img loading="lazy" decoding="async" src={b.image} alt={b.title} />
               </div>
 
               <div className="blog-card-content">
