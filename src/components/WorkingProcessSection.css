@@ -1,0 +1,326 @@
+.working-process-one {
+  --lime: #d4f53a;
+  --marker: 112px;
+  --gap: clamp(32px, 4vw, 64px);
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(76px, 8vw, 124px) 0;
+  background: linear-gradient(120deg, #111210, #171a12 55%, #111210);
+  color: white;
+}
+
+.working-process-one::before,
+.working-process-one::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 75%;
+  height: 120%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #39451a 10%, transparent 70%);
+  filter: blur(54px);
+  opacity: .12;
+  pointer-events: none;
+}
+
+.working-process-one::before { left: -14%; top: -40%; }
+.working-process-one::after { right: -12%; bottom: -46%; }
+
+.process-heading {
+  margin-bottom: clamp(48px, 5vw, 76px);
+  color: white;
+  font-size: clamp(30px, 3.4vw, 42px);
+  font-weight: 800;
+  letter-spacing: -.025em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.process-card {
+  position: relative;
+  text-align: center;
+}
+
+.process-marker {
+  position: relative;
+  width: var(--marker);
+  height: var(--marker);
+  margin: 0 auto 30px;
+}
+
+.process-glass {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 32% 0%, #ffffff26, transparent 53%),
+    linear-gradient(145deg, transparent 48%, #d4f53a0c),
+    rgb(255 255 255 / 4%);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 15%),
+    inset 0 2px 2px #ffffff47,
+    0 0 32px rgb(212 245 58 / 18%);
+  font: 600 36px/1 var(--thm-font-heading);
+  font-variant-numeric: tabular-nums;
+  color: var(--lime);
+}
+
+.process-glass svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-dasharray: 1 1;
+}
+
+.process-glass::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border-top: 1px solid #ffffff9e;
+  mask-image: linear-gradient(black, transparent 28%);
+}
+
+.process-label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--lime);
+  font: 700 12px/1.5 var(--thm-font-body);
+  letter-spacing: .1em;
+}
+
+.process-copy h3 {
+  margin-bottom: 14px;
+  color: white;
+  font-size: clamp(20px, 1.6vw, 23px);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.process-copy p {
+  color: #b5b8b0;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Each track spans the distance between two glass rims, including the grid gap. */
+.process-line {
+  --from: translateX(-100%);
+  --direction: to right;
+  position: absolute;
+  top: calc(var(--marker) / 2 - 10px);
+  left: calc(50% + var(--marker) / 2);
+  width: calc(100% + var(--gap) - var(--marker));
+  height: 20px;
+  display: grid;
+  align-items: center;
+  background: radial-gradient(circle, #dde6b673 1px, transparent 1.4px) center / 7px 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.process-beam {
+  position: relative;
+  width: 100%;
+  height: 1px;
+  background: rgb(212 245 58 / 42%);
+  box-shadow: 0 0 6px #d4f53a52;
+}
+
+.process-beam::before,
+.process-beam::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  opacity: 0;
+}
+
+.process-beam::before {
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(var(--direction), transparent, var(--lime));
+}
+
+.process-beam::after {
+  width: 6px;
+  height: 6px;
+  transform: translate(50%, 50%);
+  border-radius: 50%;
+  background: #f4ffbd;
+  box-shadow: 0 0 6px 2px var(--lime), 0 0 12px #d4f53a99;
+}
+
+@media (max-width: 991px) {
+  .working-process-one {
+    --marker: clamp(60px, 16vw, 84px);
+    --gap: 44px;
+    padding: 64px 0;
+  }
+
+  .process-grid {
+    grid-template-columns: 1fr;
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  .process-card {
+    display: grid;
+    grid-template-columns: var(--marker) 1fr;
+    gap: clamp(16px, 4vw, 28px);
+    text-align: left;
+  }
+
+  .process-marker { margin: 0; }
+  .process-glass { font-size: clamp(22px, 5vw, 29px); }
+  .process-label { font-size: 11px; margin-bottom: 6px; }
+  .process-copy h3 { margin-bottom: 10px; }
+  .process-copy p { font-size: 14px; }
+
+  .process-line {
+    --from: translateY(-100%);
+    --direction: to bottom;
+    top: var(--marker);
+    left: calc(var(--marker) / 2 - 10px);
+    width: 20px;
+    height: calc(100% + var(--gap) - var(--marker));
+    justify-items: center;
+    background-size: 100% 7px;
+  }
+
+  .process-beam { width: 1px; height: 100%; }
+  .process-beam::before { width: 100%; height: 40%; }
+}
+
+/* The static, fully readable timeline is the default and reduced-motion state. */
+@media (prefers-reduced-motion: no-preference) {
+  .working-process-one::before,
+  .working-process-one::after {
+    animation: process-drift 12s ease-in-out infinite alternate;
+  }
+
+  .working-process-one::after { animation-direction: alternate-reverse; }
+
+  .has-motion .process-heading:not(.is-active),
+  .has-motion .process-card:not(.is-active) .process-marker,
+  .has-motion .process-card:not(.is-active) .process-copy,
+  .has-motion .process-line:not(.is-linked) .process-beam {
+    opacity: 0;
+  }
+
+  .has-motion .process-heading.is-active {
+    animation: process-rise 800ms ease-out backwards;
+  }
+
+  .has-motion .is-active .process-marker {
+    animation: process-appear 600ms cubic-bezier(.2, .8, .3, 1) var(--arrival) backwards;
+  }
+
+  .has-motion .is-active .process-glass circle {
+    animation: process-draw 600ms ease-out var(--arrival) backwards;
+  }
+
+  .has-motion .is-active .process-glass span {
+    animation: process-light 500ms ease-out var(--arrival) backwards;
+  }
+
+  .has-motion .is-active .process-glass::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 32%, #ffffff40 50%, transparent 68%);
+    animation: process-reflection 900ms ease-in-out var(--arrival) both;
+  }
+
+  .has-motion .is-active .process-copy > * {
+    animation: process-rise 600ms ease-out calc(var(--arrival) + 100ms) backwards;
+  }
+
+  .has-motion .is-active .process-copy h3 { animation-delay: calc(var(--arrival) + 180ms); }
+  .has-motion .is-active .process-copy p { animation-delay: calc(var(--arrival) + 280ms); }
+
+  .has-motion .is-linked .process-beam {
+    animation: process-travel var(--travel) ease-in-out var(--departure) backwards;
+  }
+
+  .has-motion .is-linked .process-beam::before,
+  .has-motion .is-linked .process-beam::after {
+    animation: process-particle var(--travel) linear var(--departure);
+  }
+}
+
+@media (min-width: 992px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .process-glass {
+    transition: transform 300ms ease-out, color 300ms ease;
+  }
+
+  .process-marker::before {
+    content: '';
+    position: absolute;
+    inset: -55%;
+    background: radial-gradient(circle, #d4f53a33, transparent 70%);
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+
+  .process-card:hover .process-marker::before { opacity: 1; }
+
+  .process-card:hover .process-glass {
+    transform: perspective(500px) translate(var(--magnet-x, 0px), calc(var(--magnet-y, 0px) - 6px))
+      rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) scale(1.06);
+    color: #efffa0;
+  }
+
+  .process-copy h3, .process-copy p { transition: color 300ms ease; }
+  .process-card:hover h3 { color: #e6fa8d; }
+  .process-card:hover p { color: #e1e4da; }
+
+  .process-card:hover .process-line,
+  .process-card:has(+ .process-card:hover) .process-line {
+    animation: process-pulse 750ms ease;
+  }
+}
+
+@keyframes process-drift {
+  from { transform: translate(-8%, -5%); }
+  to { transform: translate(15%, 12%); }
+}
+
+@keyframes process-rise {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+@keyframes process-appear {
+  from { opacity: 0; transform: scale(.86); }
+  70% { opacity: 1; transform: scale(1.025); }
+}
+
+@keyframes process-draw { from { stroke-dashoffset: 1; } }
+@keyframes process-light { from { color: #b5b8b0; opacity: .35; } }
+
+@keyframes process-reflection {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+@keyframes process-travel { from { transform: var(--from); } }
+@keyframes process-particle { 5%, 97% { opacity: 1; } }
+@keyframes process-pulse { 50% { filter: brightness(1.7); } }

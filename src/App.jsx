@@ -26,7 +26,7 @@ export default function App() {
   // Scroll-reveal section & card entrance animations
   useEffect(() => {
     const targets = document.querySelectorAll(
-      'main > section:not(#hero), footer, .sec-title, .process-card, .project-card, .team-card, .footer-quote-box'
+      'main > section:not(#hero, #process), footer, .sec-title, .project-card, .team-card, .footer-quote-box'
     );
 
     targets.forEach((el, index) => {
