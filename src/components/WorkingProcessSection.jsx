@@ -3,21 +3,21 @@ import React from 'react';
 const steps = [
   {
     num: '01',
-    label: 'Strategic Alignment',
-    title: 'Discovery & Architecture Blueprint',
-    desc: 'We analyze your strategic objectives, assess existing legacy infrastructure, and architect a future-ready technical roadmap tailored for rapid scale.'
+    label: 'DISCOVERY & PLANNING',
+    title: 'Understand Your Business',
+    desc: 'We learn about your business, understand your challenges, and review your existing systems to create a clear technology plan that supports your goals and future growth.'
   },
   {
     num: '02',
-    label: 'Modern Engineering',
-    title: 'Agile Build, Cloud & AI Integration',
-    desc: 'High-velocity iterative sprints combining software engineering best practices, cloud-native deployments, and intelligent AI automation.'
+    label: 'DESIGN & DEVELOPMENT',
+    title: 'Build the Right Solution',
+    desc: 'We design and develop software tailored to your needs, using modern technologies, and cloud services to simplify operations and improve efficiency.'
   },
   {
     num: '03',
-    label: 'Delivery & Scale',
+    label: 'LAUNCH & SUPPORT',
     title: 'Verification, Launch & Proactive Support',
-    desc: 'Rigorous automated QA, security compliance validation, zero-downtime release, and continuous 24/7 technical monitoring and maintenance.'
+    desc: 'We test your software for quality, security, and performance, ensure a smooth launch, and provide ongoing support as your business grows'
   }
 ];
 
@@ -26,7 +26,7 @@ export default function WorkingProcessSection() {
     <section className="working-process-one" id="process">
       <div className="container">
         <div className="sec-title text-center dark">
-          <h2>How OpusByte Delivers Measurable Impact</h2>
+          <h2>How OpusByte Brings Your Ideas to Life</h2>
         </div>
 
         <div className="process-grid">

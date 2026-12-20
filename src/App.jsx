@@ -12,7 +12,6 @@ import CtaBanner from './components/CtaBanner';
 import TeamSection from './components/TeamSection';
 import WorkingProcessSection from './components/WorkingProcessSection';
 import TestimonialsSection from './components/TestimonialsSection';
-import BlogSection from './components/BlogSection';
 import Footer from './components/Footer';
 import BackToTop from './components/BackToTop';
 import usePageMotion from './usePageMotion';
@@ -29,7 +28,7 @@ export default function App() {
   // Scroll-reveal section & card entrance animations
   useEffect(() => {
     const targets = document.querySelectorAll(
-      'main > section:not(#hero), footer, .sec-title, .process-card, .project-card, .team-card, .blog-card, .footer-quote-box'
+      'main > section:not(#hero), footer, .sec-title, .process-card, .project-card, .team-card, .footer-quote-box'
     );
 
     targets.forEach((el, index) => {
@@ -76,7 +75,6 @@ export default function App() {
         <TeamSection onSelectDetail={setSelectedDetail} />
         <WorkingProcessSection />
         <TestimonialsSection onSelectDetail={setSelectedDetail} />
-        <BlogSection onSelectDetail={setSelectedDetail} />
       </main>
 
       {/* Redesigned Footer */}

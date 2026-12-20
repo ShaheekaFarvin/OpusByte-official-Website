@@ -28,11 +28,9 @@ export default function MobileDrawer({ isOpen, onClose }) {
             <a href="#hero" onClick={onClose}>Home</a>
             <a href="#about" onClick={onClose}>About Us</a>
             <a href="#services" onClick={onClose}>Services & Solutions</a>
-            <a href="#portfolio" onClick={onClose}>Case Studies</a>
             <a href="#process" onClick={onClose}>Methodology</a>
             <a href="#team" onClick={onClose}>Leadership</a>
             <a href="#testimonials" onClick={onClose}>Client Reviews</a>
-            <a href="#blog" onClick={onClose}>Tech Insights</a>
             <a href="#footer" onClick={onClose}>Contact</a>
           </nav>
         </div>

@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { X, ArrowUpRight, Calendar, Clock, Star } from 'lucide-react';
+import { X, ArrowUpRight, Star } from 'lucide-react';
 
 export default function DetailModal({ item, onClose }) {
   useEffect(() => {
@@ -38,16 +38,6 @@ export default function DetailModal({ item, onClose }) {
           <div className="detail-modal-meta">
             {item.badge && (
               <span className="detail-modal-badge">{item.badge}</span>
-            )}
-            {item.date && (
-              <span className="detail-meta-text">
-                <Calendar size={13} /> {item.date}
-              </span>
-            )}
-            {item.readTime && (
-              <span className="detail-meta-text">
-                <Clock size={13} /> {item.readTime}
-              </span>
             )}
           </div>
 

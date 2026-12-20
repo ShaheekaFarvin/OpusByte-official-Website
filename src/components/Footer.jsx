@@ -2,94 +2,97 @@ import React, { useState } from 'react';
 import { allServices } from '../services';
 import {
   ArrowUpRight,
+  Check,
+  UserRound,
   MapPin,
   Phone,
   Mail,
   Linkedin,
   Github,
   Twitter,
-  Youtube,
-  CheckCircle2
+  Youtube
 } from 'lucide-react';
 
 const inquiryTopics = ['Web & Mobile', 'AI & Automation', 'Cloud & DevOps', 'Modernization'];
 
 export default function Footer() {
-  const [email, setEmail] = useState('');
   const [selectedTopic, setSelectedTopic] = useState('Web & Mobile');
-  const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (email) {
-      setSubmitted(true);
-      setTimeout(() => setSubmitted(false), 4000);
-      setEmail('');
-    }
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const subject = 'Proposal request: ' + selectedTopic;
+    const body = [
+      'Name: ' + data.get('fullName').trim(),
+      'Email: ' + data.get('email').trim(),
+      'Focus: ' + selectedTopic,
+      '',
+      data.get('message').trim()
+    ].join('\r\n');
+
+    window.location.href = `mailto:contact@opusbyte.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   return (
     <footer className="footer-three" id="footer">
       <div className="container">
-        {/* Clean Enterprise Consultation Card */}
-        <div className="footer-quote-box card-3d">
+        <form className="footer-quote-box" onSubmit={handleSubmit} aria-labelledby="proposal-title">
           <div className="quote-box-text">
-            <h2>
-              Let&apos;s Build Something <span className="text-glow-accent">Extraordinary</span> Together
-            </h2>
-            <p>
-              Select your focus area and drop your business email—our solutions architects will send a tailored roadmap.
-            </p>
-
-            {/* Formal Topic Selector Buttons */}
-            <div className="quote-topic-chips" role="group" aria-label="Project focus area">
-              {inquiryTopics.map((topic) => (
-                <button
-                  key={topic}
-                  type="button"
-                  onClick={() => setSelectedTopic(topic)}
-                  className={`topic-chip ${selectedTopic === topic ? 'active' : ''}`}
-                  aria-pressed={selectedTopic === topic}
-                >
-                  {topic}
-                </button>
-              ))}
-            </div>
+            <h2 id="proposal-title">Let&apos;s build something <span>extraordinary.</span></h2>
+            <p>Tell us what you have in mind so we can tailor a proposal to your goals.</p>
+            <fieldset className="quote-topics">
+              <legend>Project focus</legend>
+              <div className="quote-topic-chips">
+                {inquiryTopics.map((topic) => (
+                  <label key={topic} className="topic-chip">
+                    <input
+                      type="radio"
+                      name="focus"
+                      value={topic}
+                      checked={selectedTopic === topic}
+                      onChange={() => setSelectedTopic(topic)}
+                    />
+                    <span><Check size={14} aria-hidden="true" />{topic}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
           </div>
 
-          <form onSubmit={handleSubmit} className="quote-form-panel">
-            <div className="quote-form-label">
-              Selected Focus: <strong>{selectedTopic}</strong>
+          <div className="quote-form-panel">
+            <div className="quote-contact-row">
+              <label className="quote-field">
+                <span>Full name <b aria-hidden="true">*</b></span>
+                <span className="quote-control">
+                  <UserRound size={17} aria-hidden="true" />
+                  <input name="fullName" autoComplete="name" placeholder="Your name" required />
+                </span>
+              </label>
+              <label className="quote-field">
+                <span>Email address <b aria-hidden="true">*</b></span>
+                <span className="quote-control">
+                  <Mail size={17} aria-hidden="true" />
+                  <input type="email" name="email" autoComplete="email" placeholder="you@company.com" required />
+                </span>
+              </label>
             </div>
-            <div className="quote-form-flex">
-              <div className="quote-input-group">
-                <Mail size={17} className="quote-input-icon" />
-                <input
-                  type="email"
-                  placeholder="Enter your business email..."
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="quote-input"
-                />
-              </div>
-              <button type="submit" className="thm-btn quote-submit-btn">
-                {submitted ? (
-                  <>
-                    Inquiry Sent <CheckCircle2 size={16} />
-                  </>
-                ) : (
-                  <>
-                    Get A Proposal <ArrowUpRight size={16} />
-                  </>
-                )}
+            <label className="quote-field">
+              <span>Project details <b aria-hidden="true">*</b></span>
+              <textarea
+                name="message"
+                rows={5}
+                placeholder="What would you like to build? Share your goals, timeline or any questions."
+                required
+              />
+            </label>
+            <div className="quote-actions">
+              <button type="submit" className="thm-btn quote-submit-btn" aria-describedby="proposal-note">
+                Get a proposal <ArrowUpRight size={19} aria-hidden="true" />
               </button>
+              <p id="proposal-note">Review and send your request in your email app.</p>
             </div>
-            <span className="quote-form-note">
-              Free 30-min architecture consultation · NDA-protected
-            </span>
-          </form>
-        </div>
+          </div>
+        </form>
 
         {/* 4-Column Main Footer Grid */}
         <div className="footer-main-grid">
@@ -100,7 +103,7 @@ export default function Footer() {
               <span>OpusByte</span>
             </a>
             <p className="footer-about-text">
-              A technology solutions company dedicated to transforming ambitious ideas into scalable digital products, cloud platforms, and intelligent AI systems.
+              We combine software engineering excellence, cloud technologies, and artificial intelligence to deliver innovative solutions that drive growth, efficiency, and long-term success.
             </p>
             <div className="footer-social-links">
               <a href="#" aria-label="LinkedIn"><Linkedin size={16} /></a>
@@ -127,7 +130,7 @@ export default function Footer() {
               {allServices.slice(3).map(({ id, title }) => (
                 <li key={id}><a href="#services">{title}</a></li>
               ))}
-              <li><a href="#portfolio">Case Studies &amp; Deliverables</a></li>
+              
             </ul>
           </div>
 
