@@ -1627,57 +1627,6 @@ textarea {
 }
 
 /* ==========================================================================
-   CALL TO ACTION (CTA Three)
-   ========================================================================== */
-
-.cta-three {
-  position: relative;
-  padding: 64px 0;
-  background: linear-gradient(135deg, #0b1409 0%, #050904 100%);
-  border-top: 1px solid var(--thm-border-color);
-  border-bottom: 1px solid var(--thm-border-color);
-  overflow: hidden;
-}
-
-[data-theme="light"] .cta-three {
-  background: linear-gradient(135deg, #1b2418 0%, #11160f 100%);
-}
-
-.cta-three-bg-overlay {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 75% 50%, rgba(204, 217, 51, 0.2), transparent 55%);
-  pointer-events: none;
-}
-
-.cta-three-inner {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 24px;
-}
-
-.cta-content .sub {
-  display: inline-block;
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1.2px;
-  color: var(--thm-secondary);
-  margin-bottom: 8px;
-}
-
-.cta-content h2 {
-  font-size: clamp(24px, 2.8vw, 34px);
-  color: #ffffff;
-  font-weight: 800;
-  line-height: 1.2;
-}
-
-/* ==========================================================================
    TEAM SECTION (Circular Portraits + Hover Reveal Details)
    ========================================================================== */
 
@@ -3244,11 +3193,6 @@ section {
     width: 24px;
   }
 
-  .cta-three-inner {
-    flex-direction: column;
-    text-align: center;
-  }
-
   .footer-quote-box {
     border-radius: 16px;
   }
@@ -3374,8 +3318,7 @@ footer[id] {
 .section-ambient-glow,
 .hero-light-stage,
 .footer-horizon-glow,
-.footer-ambient-orb,
-.cta-three-bg-overlay {
+.footer-ambient-orb {
   display: none !important;
 }
 
@@ -3887,7 +3830,6 @@ footer[id] {
 }
 
 .working-process-one,
-.cta-three,
 .footer-three {
   position: relative;
   z-index: 2;

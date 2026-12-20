@@ -1,0 +1,206 @@
+.cta-section {
+  --cta-accent: #d4fc32;
+  padding: 72px 4%;
+}
+
+.cta-banner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  max-width: 1600px;
+  min-height: clamp(340px, 31vw, 490px);
+  margin: 0 auto;
+  border-radius: 22px;
+  background: linear-gradient(110deg, #292f16, #343d1b 55%, #465124);
+}
+
+.cta-pattern {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+  filter: blur(1.6px);
+  mask-image: radial-gradient(ellipse 38% 72% at 77% 53%, black 28%, transparent 100%);
+}
+
+.cta-content {
+  position: relative;
+  z-index: 1;
+  width: 65%;
+  padding: clamp(42px, 4vw, 64px) 0 clamp(42px, 4vw, 64px) 4%;
+  font-family: var(--thm-font-heading);
+}
+
+.cta-eyebrow {
+  margin-bottom: 18px;
+  color: var(--cta-accent);
+  font-size: clamp(14px, 1.2vw, 18px);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.cta-content h2 {
+  color: #fff;
+  font-size: clamp(32px, 3.35vw, 58px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+
+.cta-content h2 span {
+  display: block;
+}
+
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  max-width: 100%;
+  margin-top: clamp(28px, 3vw, 46px);
+  padding: 18px 30px;
+  border-radius: 12px;
+  background: var(--cta-accent);
+  color: #101308;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  transition: background-color 250ms ease, transform 250ms ease;
+}
+
+.cta-button svg {
+  flex: none;
+  transition: transform 250ms ease;
+}
+
+.cta-button:hover {
+  background: #e0ff58;
+}
+
+.cta-button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 5px;
+}
+
+.cta-portrait {
+  position: absolute;
+  right: .5%;
+  bottom: 0;
+  width: min(37.5%, 540px);
+  max-height: calc(100% + 50px);
+  height: auto;
+  object-fit: contain;
+  object-position: bottom right;
+  pointer-events: none;
+}
+
+@media (max-width: 991px) {
+  .cta-section {
+    padding-block: 56px;
+  }
+
+  .cta-content {
+    width: 59%;
+  }
+
+  .cta-content h2 span {
+    display: inline;
+  }
+
+  .cta-content h2 {
+    text-wrap: balance;
+  }
+
+  .cta-portrait {
+    width: 41%;
+  }
+
+  .cta-button {
+    font-size: 16px;
+    padding: 16px 24px;
+  }
+}
+
+@media (max-width: 720px) {
+  .cta-section {
+    padding-block: 36px;
+  }
+
+  .cta-banner {
+    flex-direction: column;
+    border-radius: 18px;
+  }
+
+  .cta-pattern {
+    mask-image: radial-gradient(ellipse 85% 48% at 55% 83%, black 30%, transparent);
+  }
+
+  .cta-content {
+    width: 100%;
+    padding: 36px 6% 24px;
+  }
+
+  .cta-eyebrow {
+    margin-bottom: 14px;
+    letter-spacing: 1.2px;
+  }
+
+  .cta-content h2 {
+    font-size: clamp(28px, 7.6vw, 34px);
+  }
+
+  .cta-button {
+    gap: 10px;
+    padding: 15px 18px;
+    margin-top: 24px;
+  }
+
+  .cta-portrait {
+    position: static;
+    z-index: 1;
+    width: min(90%, 360px);
+    max-height: none;
+  }
+}
+
+/* Use the page's scroll observer to reveal the copy and portrait independently. */
+.cta-section.scroll-reveal {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cta-section.is-visible .cta-content {
+    animation: cta-rise 600ms ease-out;
+  }
+
+  .cta-section.is-visible .cta-portrait {
+    animation: cta-fade 750ms ease-out;
+  }
+
+  .cta-section.is-visible .cta-pulse {
+    animation: cta-fade 4s ease-in-out alternate 3;
+  }
+
+  .cta-button:hover {
+    transform: translateY(-2px);
+  }
+
+  .cta-button:hover svg {
+    transform: translate(3px, -3px);
+  }
+}
+
+@keyframes cta-rise {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+@keyframes cta-fade {
+  from { opacity: 0; }
+}
