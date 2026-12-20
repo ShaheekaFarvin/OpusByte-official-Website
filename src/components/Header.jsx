@@ -183,6 +183,12 @@ export default function Header() {
   }, [open]);
 
   const closeMenu = () => setOpen(false);
+  const contactButton = (
+    <a className="nav-cta" href="#footer" onClick={closeMenu}>
+      Get in Touch
+      <span><ArrowUpRight size={17} strokeWidth={2.2} aria-hidden="true" /></span>
+    </a>
+  );
 
   return (
     <header className={`main-header${open ? ' menu-open' : ''}`} ref={header}>
@@ -190,7 +196,7 @@ export default function Header() {
       <div className="nav-bar">
         <a className="nav-brand" href="#hero" onClick={closeMenu} aria-label="OpusByte home">
           <span className="nav-mark">
-            <img src={`${import.meta.env.BASE_URL}Logo.svg`} alt="" width="40" height="40" />
+            <img src={`${import.meta.env.BASE_URL}Logo.svg`} alt="" width="32" height="32" />
           </span>
           OpusByte
         </a>
@@ -219,15 +225,13 @@ export default function Header() {
               <span>{label}</span>
             </a>
           ))}
+          {contactButton}
           <div className="nav-contacts nav-mobile-only">
             <a href="tel:18005550198" onClick={closeMenu}><Phone size={15} />+1 (800) 555-0198</a>
             <a href={`mailto:${contactEmail}`} onClick={closeMenu}><Mail size={15} />{contactEmail}</a>
           </div>
         </nav>
-        <a className="nav-cta" href="#footer" onClick={closeMenu}>
-          Get in Touch
-          <span><ArrowUpRight size={19} strokeWidth={2.2} aria-hidden="true" /></span>
-        </a>
+        {contactButton}
       </div>
     </header>
   );
