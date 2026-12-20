@@ -198,7 +198,10 @@ export default function Header() {
           <span className="nav-mark">
             <img src={`${import.meta.env.BASE_URL}Logo.svg`} alt="" width="32" height="32" />
           </span>
-          OpusByte
+          <span>
+            OpusByte
+            <span className="nav-tagline">Transform Ideas Into Impactful Digital Products</span>
+          </span>
         </a>
         <button
           className="nav-toggle"

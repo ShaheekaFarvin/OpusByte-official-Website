@@ -83,7 +83,12 @@
   line-height: 1;
 }
 
+.nav-tagline {
+  display: none;
+}
+
 .nav-mark {
+  flex-shrink: 0;
   width: clamp(30px, 2.3vw, 34px);
   aspect-ratio: 1;
   background: #121212;
@@ -270,7 +275,17 @@
     margin-right: auto;
   }
 
+  .nav-tagline {
+    display: block;
+    margin-top: 4px;
+    color: #57634b;
+    font: 500 clamp(10px, 2.65vw, 12px)/1.25 var(--thm-font-body);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
   .nav-toggle {
+    flex-shrink: 0;
     order: 1;
     width: 42px;
     height: 42px;
