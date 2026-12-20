@@ -1,4 +1,5 @@
 import React from 'react';
+import { contactEmail } from '../contact';
 import { X, Phone, Mail, Linkedin, Twitter, Github, Youtube } from 'lucide-react';
 
 export default function MobileDrawer({ isOpen, onClose }) {
@@ -28,9 +29,10 @@ export default function MobileDrawer({ isOpen, onClose }) {
             <a href="#hero" onClick={onClose}>Home</a>
             <a href="#about" onClick={onClose}>About Us</a>
             <a href="#services" onClick={onClose}>Services & Solutions</a>
+            <a href="#portfolio" onClick={onClose}>Success Stories</a>
+            <a href="#team" onClick={onClose}>Meet the Team</a>
+            <a href="#testimonials" onClick={onClose}>Our Clients</a>
             <a href="#process" onClick={onClose}>Methodology</a>
-            <a href="#team" onClick={onClose}>Leadership</a>
-            <a href="#testimonials" onClick={onClose}>Client Reviews</a>
             <a href="#footer" onClick={onClose}>Contact</a>
           </nav>
         </div>
@@ -43,7 +45,7 @@ export default function MobileDrawer({ isOpen, onClose }) {
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <Mail size={14} color="var(--thm-accent)" />
-              <a href="mailto:contact@opusbyte.com" style={{ color: '#fff' }}>contact@opusbyte.com</a>
+              <a href={`mailto:${contactEmail}`} style={{ color: '#fff' }}>{contactEmail}</a>
             </div>
           </div>
 

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { contactEmail } from '../contact';
 import { allServices } from '../services';
 import {
   ArrowUpRight,
@@ -16,7 +17,7 @@ import {
 const inquiryTopics = ['Web & Mobile', 'AI & Automation', 'Cloud & DevOps', 'Modernization'];
 
 export default function Footer() {
-  const [selectedTopic, setSelectedTopic] = useState('Web & Mobile');
+  const [selectedTopic, setSelectedTopic] = useState(inquiryTopics[0]);
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -25,12 +26,12 @@ export default function Footer() {
     const body = [
       'Name: ' + data.get('fullName').trim(),
       'Email: ' + data.get('email').trim(),
-      'Focus: ' + selectedTopic,
+      'Project focus: ' + selectedTopic,
       '',
       data.get('message').trim()
     ].join('\r\n');
 
-    window.location.href = `mailto:contact@opusbyte.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   return (
@@ -60,19 +61,26 @@ export default function Footer() {
           </div>
 
           <div className="quote-form-panel">
+            <div className="quote-focus-summary">
+              <span id="proposal-focus-label">Project focus</span>
+              <output aria-labelledby="proposal-focus-label">
+                <Check size={15} aria-hidden="true" />
+                {selectedTopic}
+              </output>
+            </div>
             <div className="quote-contact-row">
               <label className="quote-field">
                 <span>Full name <b aria-hidden="true">*</b></span>
                 <span className="quote-control">
                   <UserRound size={17} aria-hidden="true" />
-                  <input name="fullName" autoComplete="name" placeholder="Your name" required />
+                  <input name="fullName" autoComplete="name" placeholder="Your name" maxLength={120} required />
                 </span>
               </label>
               <label className="quote-field">
                 <span>Email address <b aria-hidden="true">*</b></span>
                 <span className="quote-control">
                   <Mail size={17} aria-hidden="true" />
-                  <input type="email" name="email" autoComplete="email" placeholder="you@company.com" required />
+                  <input type="email" name="email" autoComplete="email" placeholder="you@company.com" maxLength={254} required />
                 </span>
               </label>
             </div>
@@ -80,6 +88,7 @@ export default function Footer() {
               <span>Project details <b aria-hidden="true">*</b></span>
               <textarea
                 name="message"
+                maxLength={5000}
                 rows={5}
                 placeholder="What would you like to build? Share your goals, timeline or any questions."
                 required
@@ -148,7 +157,7 @@ export default function Footer() {
               </li>
               <li>
                 <span className="contact-icon-chip"><Mail size={15} /></span>
-                <a href="mailto:contact@opusbyte.com">contact@opusbyte.com</a>
+                <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
               </li>
             </ul>
           </div>

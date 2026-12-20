@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import Header from './components/Header';
-import MobileDrawer from './components/MobileDrawer';
 import VideoModal from './components/VideoModal';
 import DetailModal from './components/DetailModal';
 import HeroBanner from './components/HeroBanner';
@@ -18,7 +17,6 @@ import usePageMotion from './usePageMotion';
 
 export default function App() {
   usePageMotion();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [videoModalOpen, setVideoModalOpen] = useState(false);
   const [selectedDetail, setSelectedDetail] = useState(null);
   useEffect(() => {
@@ -60,9 +58,7 @@ export default function App() {
   return (
     <div className="page-wrapper">
       {/* Header Navigation */}
-      <Header
-        onOpenMobileMenu={() => setMobileMenuOpen(true)}
-      />
+      <Header />
 
       {/* Main Content */}
       <main>
@@ -72,7 +68,7 @@ export default function App() {
         <BrandMarquee />
         <PortfolioSection onSelectDetail={setSelectedDetail} />
         <CtaBanner />
-        <TeamSection onSelectDetail={setSelectedDetail} />
+        <TeamSection />
         <WorkingProcessSection />
         <TestimonialsSection onSelectDetail={setSelectedDetail} />
       </main>
@@ -81,10 +77,6 @@ export default function App() {
       <Footer />
 
       {/* Interactive Overlays & Modals */}
-      <MobileDrawer
-        isOpen={mobileMenuOpen}
-        onClose={() => setMobileMenuOpen(false)}
-      />
       <VideoModal
         isOpen={videoModalOpen}
         onClose={() => setVideoModalOpen(false)}

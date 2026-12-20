@@ -1,5 +1,5 @@
-import React from 'react';
-import { Star, Quote } from 'lucide-react';
+import React, { useLayoutEffect, useRef } from 'react';
+import { ArrowLeft, ArrowRight, Star, Quote } from 'lucide-react';
 
 const testimonials = [
   {
@@ -28,43 +28,15 @@ const testimonials = [
     role: 'Founder & CEO, CloudPulse Platforms',
     avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=80',
     rating: 5
-  },
-  {
-    id: 4,
-    quote:
-      'Their cloud migration blueprint moved 40+ production services to Kubernetes with zero downtime. OpusByte feels less like a vendor and more like an elite internal engineering team.',
-    author: 'Sophia Lindqvist',
-    role: 'Head of Platform, NordikPay',
-    avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80',
-    rating: 5
-  },
-  {
-    id: 5,
-    quote:
-      'We partnered with OpusByte to build an AI-powered analytics portal for 120k daily active users. Performance, telemetry, and reliability have exceeded every benchmark.',
-    author: 'Daniel Okonkwo',
-    role: 'Director of Product, StrataHealth',
-    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80',
-    rating: 5
-  },
-  {
-    id: 6,
-    quote:
-      'OpusByte modernized our 12-year-old desktop and API stack into a unified real-time ecosystem. Our support tickets fell by half within the very first quarter after launch.',
-    author: 'Maya Krishnan',
-    role: 'COO, Veloce Commerce',
-    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80',
-    rating: 5
   }
 ];
 
-function TestimonialCard({ item, onSelect }) {
+function TestimonialCard({ item, onSelect, duplicate }) {
   return (
     <div
       className="testimonial-flow-card card-3d"
       role="button"
-      tabIndex={0}
-      style={{ cursor: 'pointer' }}
+      tabIndex={duplicate ? -1 : 0}
       onClick={() => onSelect(item)}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -86,7 +58,7 @@ function TestimonialCard({ item, onSelect }) {
 
       <div className="author-profile">
         <div className="author-avatar">
-          <img loading="lazy" decoding="async" src={item.avatar} alt={item.author} />
+          <img loading="lazy" decoding="async" draggable={false} src={item.avatar} alt={item.author} />
         </div>
         <div className="author-meta">
           <h3>{item.author}</h3>
@@ -98,6 +70,80 @@ function TestimonialCard({ item, onSelect }) {
 }
 
 export default function TestimonialsSection({ onSelectDetail }) {
+  const viewport = useRef(null);
+  const drag = useRef(null);
+  const dragged = useRef(false);
+
+  useLayoutEffect(() => {
+    const row = viewport.current;
+    const track = row.firstElementChild;
+    let width = 0;
+    let timer;
+
+    // Leave two full copies to the left for native scrolling in either direction.
+    const measure = () => {
+      const next = track.offsetWidth;
+      if (!next || next === width) return;
+      row.scrollLeft = width ? row.scrollLeft * next / width : next * 2;
+      width = next;
+    };
+    const settle = () => {
+      if (!width || drag.current) return;
+      const offset = row.scrollLeft - width * 2;
+      const cycles = Math.round(offset / width);
+      if (cycles) row.scrollLeft -= cycles * width;
+      row.classList.remove('is-scrolling');
+    };
+    const pause = () => {
+      row.classList.add('is-scrolling');
+      clearTimeout(timer);
+      timer = setTimeout(settle, 500);
+    };
+    measure();
+    const resize = new ResizeObserver(measure);
+    resize.observe(track);
+    row.addEventListener('scroll', pause);
+    row.addEventListener('lostpointercapture', pause);
+    return () => {
+      clearTimeout(timer);
+      resize.disconnect();
+      row.removeEventListener('scroll', pause);
+      row.removeEventListener('lostpointercapture', pause);
+    };
+  }, []);
+
+  const step = direction => {
+    const row = viewport.current;
+    const stride = row.firstElementChild.offsetWidth / testimonials.length;
+    row.scrollBy({
+      left: direction * stride,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    });
+  };
+
+  const startDrag = event => {
+    dragged.current = false;
+    if (event.pointerType === 'mouse' && event.button === 0) {
+      drag.current = { x: event.clientX, left: event.currentTarget.scrollLeft };
+    }
+  };
+  const moveDrag = event => {
+    if (!drag.current || !(event.buttons & 1)) return;
+    const distance = event.clientX - drag.current.x;
+    if (!dragged.current && Math.abs(distance) < 5) return;
+    const row = event.currentTarget;
+    if (!dragged.current) {
+      dragged.current = true;
+      row.setPointerCapture(event.pointerId);
+      row.classList.add('is-dragging');
+    }
+    row.scrollLeft = drag.current.left - distance;
+  };
+  const stopDrag = event => {
+    drag.current = null;
+    event.currentTarget.classList.remove('is-dragging');
+  };
+
   const openTestimonial = (item) => {
     onSelectDetail?.({
       badge: 'Verified Client Review',
@@ -116,27 +162,52 @@ export default function TestimonialsSection({ onSelectDetail }) {
       <div className="container">
         <div className="sec-title text-center">
           <h2>
-            Trusted by Fast-Growing Businesses &amp; <span className="text-glow-accent">Enterprise Leaders</span>
+            What Our <span className="text-glow-accent">Clients Say</span>
           </h2>
           <p className="sec-subtitle">
-            Real outcomes from CTOs, founders, and engineering leaders who build with OpusByte.
+            Hear from the people we've worked with and discover how our solutions have made a difference to their businesses.
           </p>
         </div>
       </div>
 
-      {/* Horizontal Infinite Flowing Cards */}
-      <div className="testimonials-marquee-wrapper">
-        <div className="testimonials-marquee-row">
-          <div className="testimonials-marquee-track">
-            {testimonials.map((item) => (
-              <TestimonialCard key={`t-a-${item.id}`} item={item} onSelect={openTestimonial} />
-            ))}
-          </div>
-          <div className="testimonials-marquee-track" aria-hidden="true">
-            {testimonials.map((item) => (
-              <TestimonialCard key={`t-b-${item.id}`} item={item} onSelect={openTestimonial} />
-            ))}
-          </div>
+      <div
+        className="testimonials-marquee-wrapper"
+        role="region"
+        aria-label="Browse testimonials"
+        onKeyDown={event => {
+          if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+          event.preventDefault();
+          step(event.key === 'ArrowLeft' ? -1 : 1);
+        }}
+      >
+        <div
+          className="testimonials-marquee-row"
+          ref={viewport}
+          onPointerDown={startDrag}
+          onPointerMove={moveDrag}
+          onPointerUp={stopDrag}
+          onPointerCancel={stopDrag}
+          onLostPointerCapture={stopDrag}
+          onPointerLeave={stopDrag}
+          onClickCapture={event => {
+            if (dragged.current && event.detail) event.stopPropagation();
+          }}
+        >
+          {[-2, -1, 0, 1, 2, 3].map(copy => (
+            <div className="testimonials-marquee-track" key={copy} aria-hidden={copy !== 0}>
+              {testimonials.map(item => (
+                <TestimonialCard key={item.id} item={item} onSelect={openTestimonial} duplicate={copy !== 0} />
+              ))}
+            </div>
+          ))}
+        </div>
+        <div className="services-controls">
+          <button type="button" aria-label="Previous testimonial" onClick={() => step(-1)}>
+            <ArrowLeft size={20} />
+          </button>
+          <button type="button" aria-label="Next testimonial" onClick={() => step(1)}>
+            <ArrowRight size={20} />
+          </button>
         </div>
       </div>
     </section>

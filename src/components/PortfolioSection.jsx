@@ -77,10 +77,10 @@ export default function PortfolioSection({ onSelectDetail }) {
         {/* Centered Header Matching Other Sections */}
         <div className="sec-title text-center" style={{ marginBottom: '26px' }}>
           <h2>
-            Impactful <span className="text-glow-accent">Digital Solutions</span> in Action
+            Our Impactful <span className="text-glow-accent">Digital Solutions</span> 
           </h2>
           <p className="sec-subtitle">
-            Explore real-world enterprise platforms, AI engines, and cloud transformations delivered by OpusByte.
+            Explore how we’ve helped businesses solve real challenges through custom software, AI, automation, and cloud solutions.
           </p>
         </div>
 
