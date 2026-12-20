@@ -1,6 +1,6 @@
 .cta-section {
   --cta-accent: #d4fc32;
-  padding: 72px 4%;
+  padding: 56px 4% 40px;
 }
 
 .cta-banner {
@@ -9,7 +9,7 @@
   display: flex;
   align-items: center;
   max-width: 1600px;
-  min-height: clamp(340px, 31vw, 490px);
+  min-height: clamp(280px, 23.5vw, 375px);
   margin: 0 auto;
   border-radius: 22px;
   background: linear-gradient(110deg, #292f16, #343d1b 55%, #465124);
@@ -30,12 +30,12 @@
   position: relative;
   z-index: 1;
   width: 65%;
-  padding: clamp(42px, 4vw, 64px) 0 clamp(42px, 4vw, 64px) 4%;
+  padding: 32px 0 32px 4%;
   font-family: var(--thm-font-heading);
 }
 
 .cta-eyebrow {
-  margin-bottom: 18px;
+  margin-bottom: 14px;
   color: var(--cta-accent);
   font-size: clamp(14px, 1.2vw, 18px);
   font-weight: 700;
@@ -62,7 +62,7 @@
   justify-content: center;
   gap: 14px;
   max-width: 100%;
-  margin-top: clamp(28px, 3vw, 46px);
+  margin-top: clamp(22px, 2vw, 32px);
   padding: 18px 30px;
   border-radius: 12px;
   background: var(--cta-accent);
@@ -89,10 +89,10 @@
 
 .cta-portrait {
   position: absolute;
-  right: .5%;
+  right: 3%;
   bottom: 0;
-  width: min(37.5%, 540px);
-  max-height: calc(100% + 50px);
+  width: 34%;
+  max-height: calc(100% + 44px);
   height: auto;
   object-fit: contain;
   object-position: bottom right;
@@ -101,7 +101,7 @@
 
 @media (max-width: 991px) {
   .cta-section {
-    padding-block: 56px;
+    padding-block: 48px 32px;
   }
 
   .cta-content {
@@ -117,6 +117,7 @@
   }
 
   .cta-portrait {
+    right: .5%;
     width: 41%;
   }
 
@@ -128,7 +129,7 @@
 
 @media (max-width: 720px) {
   .cta-section {
-    padding-block: 36px;
+    padding-block: 24px;
   }
 
   .cta-banner {
@@ -142,11 +143,11 @@
 
   .cta-content {
     width: 100%;
-    padding: 36px 6% 24px;
+    padding: 26px 6% 16px;
   }
 
   .cta-eyebrow {
-    margin-bottom: 14px;
+    margin-bottom: 10px;
     letter-spacing: 1.2px;
   }
 
@@ -157,13 +158,13 @@
   .cta-button {
     gap: 10px;
     padding: 15px 18px;
-    margin-top: 24px;
+    margin-top: 18px;
   }
 
   .cta-portrait {
     position: static;
     z-index: 1;
-    width: min(90%, 360px);
+    width: min(68%, 255px);
     max-height: none;
   }
 }

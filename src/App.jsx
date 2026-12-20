@@ -7,8 +7,8 @@ import ServicesSection from './components/ServicesSection';
 import AboutSection from './components/AboutSection';
 import BrandMarquee from './components/BrandMarquee';
 import PortfolioSection from './components/PortfolioSection';
-import TeamSection from './components/TeamSection';
 import CtaBanner from './components/CtaBanner';
+import TeamSection from './components/TeamSection';
 import WorkingProcessSection from './components/WorkingProcessSection';
 import TestimonialsSection from './components/TestimonialsSection';
 import Footer from './components/Footer';
@@ -67,8 +67,8 @@ export default function App() {
         <AboutSection />
         <BrandMarquee />
         <PortfolioSection onSelectDetail={setSelectedDetail} />
-        <TeamSection />
         <CtaBanner />
+        <TeamSection />
         <WorkingProcessSection />
         <TestimonialsSection onSelectDetail={setSelectedDetail} />
       </main>
