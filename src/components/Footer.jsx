@@ -14,7 +14,7 @@ import {
   Youtube
 } from 'lucide-react';
 
-const inquiryTopics = ['Web & Mobile', 'AI & Automation', 'Cloud & DevOps', 'Modernization'];
+const inquiryTopics = allServices.map((service) => service.title);
 
 export default function Footer() {
   const [selectedTopic, setSelectedTopic] = useState(inquiryTopics[0]);
@@ -53,7 +53,7 @@ export default function Footer() {
                       checked={selectedTopic === topic}
                       onChange={() => setSelectedTopic(topic)}
                     />
-                    <span><Check size={14} aria-hidden="true" />{topic}</span>
+                    <span>{topic}<Check size={15} aria-hidden="true" /></span>
                   </label>
                 ))}
               </div>

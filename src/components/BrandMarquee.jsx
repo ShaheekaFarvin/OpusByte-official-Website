@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import {
   ReactIcon,
   TypeScriptIcon,
@@ -45,6 +45,116 @@ const domainHighlights = [
 ];
 
 export default function BrandMarquee() {
+  const viewport = useRef(null);
+  const drag = useRef(null);
+  const hovered = useRef(false);
+
+  useEffect(() => {
+    const row = viewport.current;
+    const track = row.firstElementChild;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let width = 0;
+    let frame;
+    let last = 0;
+    let fraction = 0;
+    let settle;
+
+    // Keep a spare track on either side for uninterrupted left/right scrolling.
+    const resize = new ResizeObserver(() => {
+      const next = track.offsetWidth;
+      if (next && next !== width) {
+        row.scrollLeft = width ? (row.scrollLeft * next) / width : next;
+        width = next;
+      }
+    });
+    resize.observe(track);
+
+    const recenter = () => {
+      if (!width || drag.current) return;
+      if (row.scrollLeft < width * 0.5) row.scrollLeft += width;
+      else if (row.scrollLeft > width * 1.5) row.scrollLeft -= width;
+    };
+
+    const onScroll = () => {
+      if (hovered.current || drag.current || reduced.matches) {
+        clearTimeout(settle);
+        settle = setTimeout(recenter, 180);
+      }
+    };
+
+    const tick = (now) => {
+      const elapsed = last ? Math.min(50, now - last) : 0;
+      last = now;
+      if (width && !hovered.current && !drag.current) {
+        // Match the original 40s linear marquee speed.
+        fraction += (elapsed * width) / 40000;
+        if (fraction >= 1) {
+          row.scrollLeft += Math.floor(fraction);
+          fraction %= 1;
+          recenter();
+        }
+      }
+      frame = requestAnimationFrame(tick);
+    };
+
+    let visible = false;
+    const sync = () => {
+      cancelAnimationFrame(frame);
+      last = 0;
+      if (visible && !reduced.matches) frame = requestAnimationFrame(tick);
+    };
+
+    const onWheel = (e) => {
+      if (!hovered.current) return;
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (!delta) return;
+      e.preventDefault();
+      row.scrollLeft += delta;
+      clearTimeout(settle);
+      settle = setTimeout(recenter, 180);
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(row);
+    reduced.addEventListener('change', sync);
+    row.addEventListener('scroll', onScroll, { passive: true });
+    row.addEventListener('wheel', onWheel, { passive: false });
+    return () => {
+      observer.disconnect();
+      resize.disconnect();
+      clearTimeout(settle);
+      cancelAnimationFrame(frame);
+      reduced.removeEventListener('change', sync);
+      row.removeEventListener('scroll', onScroll);
+      row.removeEventListener('wheel', onWheel);
+    };
+  }, []);
+
+  const startDrag = (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    drag.current = { x: e.clientX, left: e.currentTarget.scrollLeft };
+  };
+
+  const moveDrag = (e) => {
+    if (!drag.current || !(e.buttons & 1)) return;
+    const dx = e.clientX - drag.current.x;
+    const row = e.currentTarget;
+    if (!row.hasPointerCapture(e.pointerId)) {
+      if (Math.abs(dx) < 6) return;
+      row.setPointerCapture(e.pointerId);
+      row.classList.add('is-dragging');
+    }
+    row.scrollLeft = drag.current.left - dx;
+  };
+
+  const stopDrag = () => {
+    drag.current = null;
+    viewport.current?.classList.remove('is-dragging');
+  };
+
   return (
     <section className="technologies-section" id="technologies">
       <div className="container">
@@ -77,42 +187,46 @@ export default function BrandMarquee() {
         </div>
       </div>
 
-      {/* Single Combined Horizontal Infinite Marquee Row */}
-      <div className="tech-marquee-wrapper">
-        <div className="tech-marquee-row">
-          <div className="tech-marquee-track">
-            {allTechnologies.map((t, i) => {
-              const Icon = t.icon;
-              return (
-                <div key={`tech-a-${i}`} className="tech-card-item">
-                  <div className="tech-icon-box">
-                    <Icon />
+      {/* Single Combined Horizontal Infinite Marquee Row (supports left/right scrolling) */}
+      <div
+        className="tech-marquee-wrapper"
+        role="region"
+        aria-label="Technology stack"
+        onMouseEnter={() => {
+          hovered.current = true;
+        }}
+        onMouseLeave={() => {
+          hovered.current = false;
+        }}
+      >
+        <div
+          className="tech-marquee-row"
+          ref={viewport}
+          onPointerDown={startDrag}
+          onPointerMove={moveDrag}
+          onPointerUp={stopDrag}
+          onPointerCancel={stopDrag}
+          onLostPointerCapture={stopDrag}
+          onPointerLeave={stopDrag}
+        >
+          {[-1, 0, 1].map((copy) => (
+            <div className="tech-marquee-track" key={copy} aria-hidden={copy !== 0}>
+              {allTechnologies.map((t, i) => {
+                const Icon = t.icon;
+                return (
+                  <div key={`tech-${copy}-${i}`} className="tech-card-item">
+                    <div className="tech-icon-box">
+                      <Icon />
+                    </div>
+                    <div className="tech-info">
+                      <span className="tech-name">{t.name}</span>
+                      <span className="tech-category">{t.category}</span>
+                    </div>
                   </div>
-                  <div className="tech-info">
-                    <span className="tech-name">{t.name}</span>
-                    <span className="tech-category">{t.category}</span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="tech-marquee-track" aria-hidden="true">
-            {allTechnologies.map((t, i) => {
-              const Icon = t.icon;
-              return (
-                <div key={`tech-b-${i}`} className="tech-card-item">
-                  <div className="tech-icon-box">
-                    <Icon />
-                  </div>
-                  <div className="tech-info">
-                    <span className="tech-name">{t.name}</span>
-                    <span className="tech-category">{t.category}</span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </div>
+          ))}
         </div>
       </div>
     </section>

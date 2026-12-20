@@ -77,19 +77,50 @@ export default function TestimonialsSection({ onSelectDetail }) {
   useLayoutEffect(() => {
     const row = viewport.current;
     const track = row.firstElementChild;
+    const mobileOrTablet = window.matchMedia('(max-width: 1024px)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let width = 0;
     let timer;
+    let autoTimer;
+
+    const getBaseScroll = () => {
+      const card = track.firstElementChild;
+      if (mobileOrTablet.matches && card) {
+        return width * 2 - (row.clientWidth - card.offsetWidth) / 2;
+      }
+      return width * 2;
+    };
+
+    const advance = () => {
+      if (!width || drag.current) return;
+      const stride = width / testimonials.length;
+      row.scrollBy({
+        left: stride,
+        behavior: reducedMotion.matches ? 'instant' : 'smooth'
+      });
+    };
+
+    const restartAutoSlide = () => {
+      clearInterval(autoTimer);
+      if (mobileOrTablet.matches && !reducedMotion.matches) {
+        autoTimer = setInterval(advance, 3000);
+      }
+    };
 
     // Leave two full copies to the left for native scrolling in either direction.
     const measure = () => {
       const next = track.offsetWidth;
-      if (!next || next === width) return;
-      row.scrollLeft = width ? row.scrollLeft * next / width : next * 2;
+      if (!next) return;
+      const changed = next !== width;
       width = next;
+      if (changed) {
+        row.scrollLeft = getBaseScroll();
+      }
+      restartAutoSlide();
     };
     const settle = () => {
       if (!width || drag.current) return;
-      const offset = row.scrollLeft - width * 2;
+      const offset = row.scrollLeft - getBaseScroll();
       const cycles = Math.round(offset / width);
       if (cycles) row.scrollLeft -= cycles * width;
       row.classList.remove('is-scrolling');
@@ -98,16 +129,25 @@ export default function TestimonialsSection({ onSelectDetail }) {
       row.classList.add('is-scrolling');
       clearTimeout(timer);
       timer = setTimeout(settle, 500);
+      restartAutoSlide();
     };
     measure();
     const resize = new ResizeObserver(measure);
     resize.observe(track);
-    row.addEventListener('scroll', pause);
+    resize.observe(row);
+    mobileOrTablet.addEventListener('change', measure);
+    reducedMotion.addEventListener('change', restartAutoSlide);
+    row.addEventListener('scroll', pause, { passive: true });
+    row.addEventListener('pointerdown', restartAutoSlide, { passive: true });
     row.addEventListener('lostpointercapture', pause);
     return () => {
       clearTimeout(timer);
+      clearInterval(autoTimer);
       resize.disconnect();
+      mobileOrTablet.removeEventListener('change', measure);
+      reducedMotion.removeEventListener('change', restartAutoSlide);
       row.removeEventListener('scroll', pause);
+      row.removeEventListener('pointerdown', restartAutoSlide);
       row.removeEventListener('lostpointercapture', pause);
     };
   }, []);

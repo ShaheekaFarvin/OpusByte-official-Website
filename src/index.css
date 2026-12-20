@@ -953,8 +953,8 @@ textarea {
   --service-accent: #495a0c;
   border-color: rgb(76 83 59 / 12%);
   background:
-    linear-gradient(118deg, transparent 30%, rgb(113 121 100 / 9%) 46%, rgb(255 255 255 / 52%) 51%, rgb(128 136 113 / 12%) 55%, transparent 71%),
-    linear-gradient(28deg, transparent 38%, rgb(255 255 255 / 34%) 49%, rgb(126 134 109 / 13%) 52%, transparent 63%),
+    linear-gradient(118deg, transparent 30%, rgb(240 255 240 / 8%) 45%, rgb(240 255 240 / 18%) 50%, rgb(240 255 240 / 8%) 55%, transparent 70%),
+    linear-gradient(28deg, transparent 38%, rgb(240 255 240 / 4%) 48%, rgb(240 255 240 / 10%) 52%, transparent 64%),
     radial-gradient(ellipse 60% 85% at 6% 4%, #fff 8%, transparent 100%),
     radial-gradient(ellipse 57% 82% at 95% 98%, #fff 12%, transparent 100%),
     #fafbf7;
@@ -1039,8 +1039,8 @@ textarea {
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   [data-theme="light"] .service-glass {
-    background-size: 240% 240%, 260% 260%, auto, auto, auto;
-    animation: service-steel-drift 4.5s linear infinite;
+    background-size: 220% 220%, 250% 250%, auto, auto;
+    animation: service-steel-drift 5s linear infinite;
   }
 
   .service-photo img, .service-card-link svg {
@@ -1055,8 +1055,8 @@ textarea {
 }
 
 @keyframes service-steel-drift {
-  from { background-position: 100% 0, 0% 100%, 0% 0%, 100% 100%, center; }
-  to { background-position: 0% 100%, 100% 0, 100% 100%, 0% 0%, center; }
+  from { background-position: 100% 0, 0 100%, 0% 0%, 100% 100%; }
+  to { background-position: 0 100%, 100% 0, 0% 0%, 100% 100%; }
 }
 
 /* ==========================================================================
@@ -1411,24 +1411,30 @@ textarea {
 
 .tech-marquee-row {
   display: flex;
-  width: max-content;
-  overflow: hidden;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  user-select: none;
+  cursor: grab;
+}
+
+.tech-marquee-row::-webkit-scrollbar {
+  display: none;
+}
+
+.tech-marquee-row.is-dragging {
+  cursor: grabbing;
 }
 
 .tech-marquee-track {
   display: flex;
+  flex: none;
   align-items: center;
   gap: 14px;
   padding-right: 14px;
-  animation: marqueeLeft 40s linear infinite;
-}
-
-.tech-marquee-track.reverse {
-  animation: marqueeRight 44s linear infinite;
-}
-
-.tech-marquee-row:hover .tech-marquee-track {
-  animation-play-state: paused;
 }
 
 .tech-card-item {
@@ -2010,9 +2016,38 @@ textarea {
   justify-content: space-between;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 1024px) {
+  .testimonials-marquee-wrapper::before,
+  .testimonials-marquee-wrapper::after {
+    display: none;
+  }
+
+  .testimonials-marquee-row {
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .testimonials-marquee-track {
+    animation: none;
+    gap: 64px;
+    padding-right: 64px;
+  }
+
   .testimonial-flow-card {
-    width: 310px;
+    width: calc(100vw - 64px);
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+}
+
+@media (max-width: 600px) {
+  .testimonials-marquee-track {
+    gap: 32px;
+    padding-right: 32px;
+  }
+
+  .testimonial-flow-card {
+    width: calc(100vw - 32px);
     padding: 20px;
   }
 }
@@ -2207,9 +2242,9 @@ textarea {
 }
 
 .quote-topic-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
 }
 
 .topic-chip {
@@ -2228,16 +2263,21 @@ textarea {
 .topic-chip span {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 40px;
-  padding: 8px 14px;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 18px;
   background: #222c20;
   color: #f4f7f1;
   border: 1px solid #515b4a;
-  border-radius: 99px;
-  font: 600 13px/1.4 var(--thm-font-body);
+  border-radius: 12px;
+  font: 600 13.5px/1.4 var(--thm-font-body);
   transition: background 180ms, border-color 180ms;
+}
+
+.topic-chip span svg {
+  flex-shrink: 0;
 }
 
 .topic-chip:hover span {
@@ -2408,8 +2448,8 @@ textarea {
   }
 
   .topic-chip span {
-    padding: 8px 10px;
-    font-size: 12px;
+    padding: 10px 14px;
+    font-size: 13px;
   }
 }
 
@@ -2950,7 +2990,6 @@ section {
   }
 
   .testimonial-flow-card {
-    width: 330px;
     padding: 20px;
   }
 
@@ -3096,8 +3135,7 @@ section {
   }
 
   .testimonial-flow-card {
-    width: 255px;
-    padding: 16px;
+    padding: 18px;
     border-radius: 14px;
   }
 
