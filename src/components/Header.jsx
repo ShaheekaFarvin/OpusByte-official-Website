@@ -16,18 +16,19 @@ const links = [
 
 function useSectionNavigation(header) {
   const [active, setActive] = useState('hero');
-  const pending = useRef(null);
 
   useEffect(() => {
     const bar = header.current;
     const sections = links.map(([id]) => document.getElementById(id)).filter(Boolean);
+    let navigating = false;
+    let lastScrollY = window.scrollY;
     let observer;
     let timer;
     let line;
 
     // Use document position, since About and Services appear in a different menu order.
     const syncActive = () => {
-      if (pending.current) return;
+      if (navigating) return;
       const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
       let current = 'hero';
       let nearest = -Infinity;
@@ -54,11 +55,20 @@ function useSectionNavigation(header) {
 
     const finish = () => {
       clearTimeout(timer);
-      pending.current = null;
+      navigating = false;
       syncActive();
     };
     const onScroll = () => {
-      bar.classList.toggle('is-compact', window.scrollY > 50);
+      const y = Math.max(0, window.scrollY);
+      bar.toggleAttribute('data-compact', y > 50);
+      // Ignore small trackpad movements so the bar doesn't flicker at rest.
+      if (y <= 50 || navigating || bar.classList.contains('menu-open')) {
+        bar.removeAttribute('data-hidden');
+        lastScrollY = y;
+      } else if (Math.abs(y - lastScrollY) >= 6) {
+        bar.toggleAttribute('data-hidden', y > lastScrollY);
+        lastScrollY = y;
+      }
       clearTimeout(timer);
       timer = setTimeout(finish, 140);
     };
@@ -71,7 +81,7 @@ function useSectionNavigation(header) {
       // Read layout coordinates so a section's entrance transform cannot shift its anchor.
       let top = 0;
       for (let node = section; node; node = node.offsetParent) top += node.offsetTop;
-      pending.current = section.id;
+      navigating = true;
       setActive(section.id);
       window.scrollTo({
         top: section.id === 'hero' ? 0 : Math.max(0, top - offset),
@@ -130,13 +140,13 @@ export default function Header() {
   const menu = useRef(null);
   const [open, setOpen] = useState(false);
   const active = useSectionNavigation(header);
-  const desktopActive = active === 'process' ? 'team' : active;
+  const currentLink = !open && active === 'process' ? 'team' : active;
 
   useLayoutEffect(() => {
     const nav = menu.current;
     const current = nav.querySelector('[aria-current]');
     const placePill = () => {
-      if (!current || !current.offsetWidth) return;
+      if (!current || !current.offsetWidth || toggle.current.offsetWidth) return;
       nav.style.setProperty('--pill-x', current.offsetLeft + 'px');
       nav.style.setProperty('--pill-width', current.offsetWidth + 'px');
     };
@@ -145,7 +155,7 @@ export default function Header() {
     observer.observe(nav);
     nav.querySelectorAll('.nav-link').forEach(link => observer.observe(link));
     return () => observer.disconnect();
-  }, [desktopActive, active]);
+  }, [currentLink]);
 
   useEffect(() => {
     if (!open) return;
@@ -202,7 +212,7 @@ export default function Header() {
               key={id}
               className={`nav-link${id === 'process' ? ' nav-mobile-only' : ''}`}
               href={`#${id}`}
-              aria-current={(open ? active : desktopActive) === id ? 'location' : undefined}
+              aria-current={currentLink === id ? 'location' : undefined}
               style={{ '--order': index }}
               onClick={closeMenu}
             >
