@@ -2,18 +2,31 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ChevronDown } from 'lucide-react';
 import { allServices, serviceDetail } from '../services';
 
-function ServiceArtwork({ name }) {
+function ServiceHeading({ item, mobile = false }) {
+  const Title = mobile ? 'span' : 'h3';
   return (
-    <svg className="service-artwork" viewBox="0 0 144 132" aria-hidden="true">
-      <use href={`/service-art.svg#${name}`} width="144" height="132" />
-    </svg>
+    <>
+      <span className="service-card-index">{item.num}</span>
+      <Title className="service-card-title">{item.title}</Title>
+      <span className="service-photo">
+        <img
+          src={`${import.meta.env.BASE_URL}services/${item.artwork}.webp`}
+          alt=""
+          width="800"
+          height="720"
+          loading="lazy"
+          decoding="async"
+          draggable="false"
+        />
+      </span>
+    </>
   );
 }
 
 function ServiceFlowCard({ item, onSelect, duplicate }) {
   return (
     <div
-      className="service-flow-card card-3d"
+      className="service-flow-card service-glass"
       role="button"
       tabIndex={duplicate ? -1 : 0}
       onClick={() => onSelect(item)}
@@ -25,11 +38,7 @@ function ServiceFlowCard({ item, onSelect, duplicate }) {
       }}
     >
       <div className="service-title-row">
-        <div>
-          <span className="service-card-index">{item.num}</span>
-          <h3>{item.title}</h3>
-        </div>
-        <ServiceArtwork name={item.artwork} />
+        <ServiceHeading item={item} />
       </div>
 
       <p>
@@ -39,7 +48,7 @@ function ServiceFlowCard({ item, onSelect, duplicate }) {
 
       <span className="service-card-link">
         <span>View Details</span>
-        <ArrowRight size={15} />
+        <ArrowRight size={18} aria-hidden="true" />
       </span>
     </div>
   );
@@ -174,7 +183,7 @@ function ServicesCarousel({ onSelect }) {
 }
 
 export default function ServicesSection({ onSelectDetail }) {
-  const [openMobileId, setOpenMobileId] = useState(null);
+  const [openMobileId, setOpenMobileId] = useState(allServices[0]?.id);
 
   const handleSelect = (item) => {
     onSelectDetail?.(serviceDetail(item));
@@ -206,23 +215,22 @@ export default function ServicesSection({ onSelectDetail }) {
           return (
             <div
               key={`mob-acc-${item.id}`}
-              className={`service-mobile-accordion-item card-3d ${isOpen ? 'is-open' : ''}`}
+              className={`service-mobile-accordion-item service-glass ${isOpen ? 'is-open' : ''}`}
             >
               <button
                 type="button"
-                className="service-mobile-trigger"
+                className="service-title-row service-mobile-trigger"
                 aria-expanded={isOpen}
+                aria-controls={`service-panel-${item.id}`}
                 onClick={() => toggleMobileAccordion(item.id)}
               >
-                <span className="service-mobile-num">{item.num}</span>
-                <span className="service-mobile-title">{item.title}</span>
-                <ServiceArtwork name={item.artwork} />
+                <ServiceHeading item={item} mobile />
                 <span className="service-mobile-chevron">
                   <ChevronDown size={18} />
                 </span>
               </button>
 
-              <div className="service-mobile-panel">
+              <div className="service-mobile-panel" id={`service-panel-${item.id}`} aria-hidden={!isOpen}>
                 <div className="service-mobile-panel-inner">
                   <p>
                     <strong className="service-tagline">{item.subtitle}</strong>
@@ -239,12 +247,12 @@ export default function ServicesSection({ onSelectDetail }) {
 
                   <button
                     type="button"
-                    className="service-mobile-detail-link"
+                    className="service-card-link"
                     tabIndex={isOpen ? 0 : -1}
                     onClick={() => handleSelect(item)}
                   >
-                    <span>View Full Details</span>
-                    <ArrowRight size={14} />
+                    <span>View Details</span>
+                    <ArrowRight size={18} aria-hidden="true" />
                   </button>
                 </div>
               </div>
