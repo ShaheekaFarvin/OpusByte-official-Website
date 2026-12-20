@@ -4,7 +4,7 @@ import { X, Phone, Mail, Linkedin, Twitter, Github, Youtube } from 'lucide-react
 export default function MobileDrawer({ isOpen, onClose }) {
   return (
     <>
-      <div 
+      <div
         className={`mobile-drawer-overlay ${isOpen ? 'active' : ''}`}
         onClick={onClose}
       />
@@ -12,15 +12,15 @@ export default function MobileDrawer({ isOpen, onClose }) {
         <div>
           <div className="mobile-drawer-header">
             <a href="#" className="header-logo" style={{ color: '#fff' }}>
-              <img src="/Logo.svg" alt="OpusByte Logo" className="header-logo-img" />
+              <img src={`${import.meta.env.BASE_URL}Logo.svg`} alt="OpusByte Logo" className="header-logo-img" />
               <span>OpusByte</span>
             </a>
-            <button 
+            <button
               onClick={onClose}
               style={{ color: '#fff', fontSize: '24px' }}
               aria-label="Close Menu"
             >
-              <X size={24} />
+              <X size={22} />
             </button>
           </div>
 
@@ -37,30 +37,30 @@ export default function MobileDrawer({ isOpen, onClose }) {
           </nav>
         </div>
 
-        <div style={{ marginTop: '40px', borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: '24px' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '24px', fontSize: '14px', color: '#bbb' }}>
+        <div style={{ marginTop: '32px', borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: '20px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '20px', fontSize: '13.5px', color: '#bbb' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <Phone size={15} color="var(--thm-secondary)" />
+              <Phone size={14} color="var(--thm-accent)" />
               <a href="tel:18005550198" style={{ color: '#fff' }}>+1 (800) 555-0198</a>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <Mail size={15} color="var(--thm-secondary)" />
+              <Mail size={14} color="var(--thm-accent)" />
               <a href="mailto:contact@opusbyte.com" style={{ color: '#fff' }}>contact@opusbyte.com</a>
             </div>
           </div>
 
-          <div style={{ display: 'flex', gap: '12px' }}>
-            <a href="#" style={{ color: '#fff', width: '36px', height: '36px', background: 'rgba(255,255,255,0.1)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <Linkedin size={16} />
+          <div style={{ display: 'flex', gap: '10px' }}>
+            <a href="#" className="mobile-social-icon" aria-label="LinkedIn">
+              <Linkedin size={15} />
             </a>
-            <a href="#" style={{ color: '#fff', width: '36px', height: '36px', background: 'rgba(255,255,255,0.1)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <Github size={16} />
+            <a href="#" className="mobile-social-icon" aria-label="GitHub">
+              <Github size={15} />
             </a>
-            <a href="#" style={{ color: '#fff', width: '36px', height: '36px', background: 'rgba(255,255,255,0.1)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <Twitter size={16} />
+            <a href="#" className="mobile-social-icon" aria-label="Twitter">
+              <Twitter size={15} />
             </a>
-            <a href="#" style={{ color: '#fff', width: '36px', height: '36px', background: 'rgba(255,255,255,0.1)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <Youtube size={16} />
+            <a href="#" className="mobile-social-icon" aria-label="YouTube">
+              <Youtube size={15} />
             </a>
           </div>
         </div>

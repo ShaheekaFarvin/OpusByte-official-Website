@@ -1,138 +1,256 @@
-import React from 'react';
-import { 
-  Code2, 
-  Globe, 
-  Smartphone, 
-  Monitor, 
-  Bot, 
-  Cloud, 
-  RefreshCw, 
-  Network, 
-  LifeBuoy, 
-  ArrowRight 
-} from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, ChevronDown } from 'lucide-react';
+import { allServices, serviceDetail } from '../services';
 
-const servicesData = [
-  {
-    id: 1,
-    num: "01",
-    title: "Custom Software Development",
-    desc: "Bespoke enterprise applications and robust architectures engineered to solve complex operational challenges and align with strategic goals.",
-    icon: Code2
-  },
-  {
-    id: 2,
-    num: "02",
-    title: "Web Application Development",
-    desc: "High-performance, secure, and modern web platforms built with reactive frameworks, optimized for rapid rendering and fluid user experiences.",
-    icon: Globe
-  },
-  {
-    id: 3,
-    num: "03",
-    title: "Mobile Application Development",
-    desc: "Intuitive native and cross-platform iOS and Android applications crafted for high engagement, offline capabilities, and seamless sync.",
-    icon: Smartphone
-  },
-  {
-    id: 4,
-    num: "04",
-    title: "Desktop Software Solutions",
-    desc: "Engineered desktop systems for Windows, macOS, and Linux that demand intensive data processing, hardware integration, and enterprise reliability.",
-    icon: Monitor
-  },
-  {
-    id: 5,
-    num: "05",
-    title: "AI Integration & Automation",
-    desc: "Harnessing machine learning, predictive intelligence, and intelligent automation to eliminate repetitive workflows and unlock actionable insights.",
-    icon: Bot
-  },
-  {
-    id: 6,
-    num: "06",
-    title: "Cloud Migration & Cloud-Native",
-    desc: "Modernizing IT estates through seamless migration to AWS, Azure, and GCP, architecting microservices with resilient containerization.",
-    icon: Cloud
-  },
-  {
-    id: 7,
-    num: "07",
-    title: "Legacy System Modernization",
-    desc: "Transforming monolithic and outdated legacy systems into agile, maintainable, and cloud-ready architectures without disrupting active operations.",
-    icon: RefreshCw
-  },
-  {
-    id: 8,
-    num: "08",
-    title: "API Development & Integration",
-    desc: "Designing secure, standards-compliant RESTful & GraphQL APIs that unify disparate software systems and foster seamless interoperability.",
-    icon: Network
-  },
-  {
-    id: 9,
-    num: "09",
-    title: "Maintenance & Technical Support",
-    desc: "Continuous proactive monitoring, security patch management, performance tuning, and 24/7 technical support for mission-critical software.",
-    icon: LifeBuoy
-  }
-];
+function ServiceArtwork({ name }) {
+  return (
+    <svg className="service-artwork" viewBox="0 0 144 132" aria-hidden="true">
+      <use href={`/service-art.svg#${name}`} width="144" height="132" />
+    </svg>
+  );
+}
 
-export default function ServicesSection() {
+function ServiceFlowCard({ item, onSelect, duplicate }) {
+  return (
+    <div
+      className="service-flow-card card-3d"
+      role="button"
+      tabIndex={duplicate ? -1 : 0}
+      onClick={() => onSelect(item)}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onSelect(item);
+        }
+      }}
+    >
+      <div className="service-title-row">
+        <div>
+          <span className="service-card-index">{item.num}</span>
+          <h3>{item.title}</h3>
+        </div>
+        <ServiceArtwork name={item.artwork} />
+      </div>
+
+      <p>
+        <strong className="service-tagline">{item.subtitle}</strong>
+        {item.description}
+      </p>
+
+      <span className="service-card-link">
+        <span>View Details</span>
+        <ArrowRight size={15} />
+      </span>
+    </div>
+  );
+}
+
+function ServicesCarousel({ onSelect }) {
+  const viewport = useRef(null);
+  const drag = useRef(null);
+  const hovered = useRef(false);
+
+  useEffect(() => {
+    const row = viewport.current;
+    const group = row.firstElementChild;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let width = 0;
+    let frame;
+    let last = 0;
+    let fraction = 0;
+    let settle;
+
+    // Keep a spare copy on either side for uninterrupted scrolling in both directions.
+    const resize = new ResizeObserver(() => {
+      const next = group.offsetWidth;
+      if (next && next !== width) {
+        row.scrollLeft = width ? row.scrollLeft * next / width : next;
+        width = next;
+      }
+    });
+    resize.observe(group);
+
+    const recenter = () => {
+      if (!width || drag.current) return;
+      if (row.scrollLeft < width * 0.5) row.scrollLeft += width;
+      else if (row.scrollLeft > width * 1.5) row.scrollLeft -= width;
+    };
+    const onScroll = () => {
+      if (hovered.current || reduced.matches) {
+        clearTimeout(settle);
+        settle = setTimeout(recenter, 180);
+      }
+    };
+    const tick = now => {
+      const elapsed = Math.min(50, now - last);
+      last = now;
+      if (width && !hovered.current) {
+        fraction += elapsed * width / 42000;
+        if (fraction >= 1) {
+          row.scrollLeft += Math.floor(fraction);
+          fraction %= 1;
+          recenter();
+        }
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    let visible = false;
+    const sync = () => {
+      cancelAnimationFrame(frame);
+      if (visible && !reduced.matches) frame = requestAnimationFrame(tick);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(row);
+    reduced.addEventListener('change', sync);
+    row.addEventListener('scroll', onScroll);
+    return () => {
+      observer.disconnect();
+      resize.disconnect();
+      clearTimeout(settle);
+      cancelAnimationFrame(frame);
+      reduced.removeEventListener('change', sync);
+      row.removeEventListener('scroll', onScroll);
+    };
+  }, []);
+
+  const step = direction => {
+    const row = viewport.current;
+    const stride = row.firstElementChild.offsetWidth / allServices.length;
+    row.scrollBy({
+      left: direction * stride,
+      behavior: hovered.current && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant'
+    });
+  };
+
+  const startDrag = e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    drag.current = { x: e.clientX, left: e.currentTarget.scrollLeft };
+  };
+  const moveDrag = e => {
+    if (!drag.current || !(e.buttons & 1)) return;
+    const dx = e.clientX - drag.current.x;
+    const row = e.currentTarget;
+    if (!row.hasPointerCapture(e.pointerId)) {
+      if (Math.abs(dx) < 6) return;
+      row.setPointerCapture(e.pointerId);
+      row.classList.add('is-dragging');
+    }
+    row.scrollLeft = drag.current.left - dx;
+  };
+  const stopDrag = () => {
+    drag.current = null;
+    viewport.current.classList.remove('is-dragging');
+  };
+
+  return (
+    <div className="services-marquee-wrapper" role="region" aria-label="Browse services"
+      onPointerEnter={e => { if (e.pointerType === 'mouse') hovered.current = true; }}
+      onPointerLeave={e => { if (e.pointerType === 'mouse') hovered.current = false; }}
+      onKeyDown={e => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        e.preventDefault();
+        step(e.key === 'ArrowLeft' ? -1 : 1);
+      }}>
+      <div className="services-marquee-row" ref={viewport}
+        onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={stopDrag}
+        onPointerCancel={stopDrag} onLostPointerCapture={stopDrag} onPointerLeave={stopDrag}>
+        {[-1, 0, 1].map(copy => (
+          <div className="services-marquee-group" key={copy} aria-hidden={copy !== 0}>
+            {allServices.map(item => (
+              <ServiceFlowCard key={item.id} item={item} onSelect={onSelect} duplicate={copy !== 0} />
+            ))}
+          </div>
+        ))}
+      </div>
+      <div className="services-controls">
+        <button type="button" aria-label="Previous service" onClick={() => step(-1)}><ArrowLeft size={20} /></button>
+        <button type="button" aria-label="Next service" onClick={() => step(1)}><ArrowRight size={20} /></button>
+      </div>
+    </div>
+  );
+}
+
+export default function ServicesSection({ onSelectDetail }) {
+  const [openMobileId, setOpenMobileId] = useState(null);
+
+  const handleSelect = (item) => {
+    onSelectDetail?.(serviceDetail(item));
+  };
+
+  const toggleMobileAccordion = (id) => {
+    setOpenMobileId((prev) => (prev === id ? null : id));
+  };
+
   return (
     <section className="service-three" id="services">
-      {/* Decorative vectors */}
-      <div 
-        className="deco-shape float-bob-x" 
-        style={{ top: '100px', left: '80px', opacity: 0.15 }}
-      >
-        <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
-          <circle cx="40" cy="40" r="38" stroke="var(--thm-secondary)" strokeWidth="3" strokeDasharray="8 8" />
-        </svg>
-      </div>
-
-      <div 
-        className="deco-shape float-bob-y" 
-        style={{ bottom: '80px', right: '100px', opacity: 0.2 }}
-      >
-        <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
-          <polygon points="30,5 55,55 5,55" stroke="var(--thm-primary)" strokeWidth="2" fill="none" />
-        </svg>
-      </div>
-
       <div className="container">
-        {/* Section Title */}
-        <div className="sec-title text-center dark">
-          <div className="sub-title">
-            <h4>Our Services</h4>
-          </div>
-          <h2>Comprehensive Technology Solutions</h2>
+        <div className="sec-title text-center">
+          <h2>
+            Comprehensive <span className="text-glow-accent">Technology</span> Solutions
+          </h2>
+          <p className="sec-subtitle">
+            From concept to deployment, we provide end-to-end solutions for your digital journey.
+          </p>
         </div>
+      </div>
 
-        {/* Services 3x3 Grid */}
-        <div className="services-grid">
-          {servicesData.map((item) => {
-            const IconComponent = item.icon;
-            return (
-              <div key={item.id} className="service-card">
-                <div className="service-card-top">
-                  <div className="service-card-icon">
-                    <IconComponent size={28} />
+      <ServicesCarousel onSelect={handleSelect} />
+
+      {/* Mobile (<= 768px): Interactive Accordion Dropdown List */}
+      <div className="container services-mobile-stack">
+        {allServices.map((item) => {
+          const isOpen = openMobileId === item.id;
+          return (
+            <div
+              key={`mob-acc-${item.id}`}
+              className={`service-mobile-accordion-item card-3d ${isOpen ? 'is-open' : ''}`}
+            >
+              <button
+                type="button"
+                className="service-mobile-trigger"
+                aria-expanded={isOpen}
+                onClick={() => toggleMobileAccordion(item.id)}
+              >
+                <span className="service-mobile-num">{item.num}</span>
+                <span className="service-mobile-title">{item.title}</span>
+                <ServiceArtwork name={item.artwork} />
+                <span className="service-mobile-chevron">
+                  <ChevronDown size={18} />
+                </span>
+              </button>
+
+              <div className="service-mobile-panel">
+                <div className="service-mobile-panel-inner">
+                  <p>
+                    <strong className="service-tagline">{item.subtitle}</strong>
+                    {item.description}
+                  </p>
+
+                  <div className="service-mobile-tags">
+                    {item.highlights.map((tag) => (
+                      <span key={tag} className="service-mobile-tag-pill">
+                        {tag}
+                      </span>
+                    ))}
                   </div>
-                  <span className="service-card-index">{item.num}</span>
+
+                  <button
+                    type="button"
+                    className="service-mobile-detail-link"
+                    tabIndex={isOpen ? 0 : -1}
+                    onClick={() => handleSelect(item)}
+                  >
+                    <span>View Full Details</span>
+                    <ArrowRight size={14} />
+                  </button>
                 </div>
-
-                <h3>{item.title}</h3>
-                <p>{item.desc}</p>
-
-                <a href="#footer" className="service-card-link">
-                  <span>Learn More</span>
-                  <ArrowRight size={16} />
-                </a>
               </div>
-            );
-          })}
-        </div>
+            </div>
+          );
+        })}
       </div>
     </section>
   );

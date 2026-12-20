@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Header from './components/Header';
 import MobileDrawer from './components/MobileDrawer';
-import SearchModal from './components/SearchModal';
 import VideoModal from './components/VideoModal';
+import DetailModal from './components/DetailModal';
 import HeroBanner from './components/HeroBanner';
 import ServicesSection from './components/ServicesSection';
 import AboutSection from './components/AboutSection';
@@ -15,52 +15,87 @@ import TestimonialsSection from './components/TestimonialsSection';
 import BlogSection from './components/BlogSection';
 import Footer from './components/Footer';
 import BackToTop from './components/BackToTop';
+import usePageMotion from './usePageMotion';
 
 export default function App() {
-  const [searchOpen, setSearchOpen] = useState(false);
+  usePageMotion();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [videoModalOpen, setVideoModalOpen] = useState(false);
+  const [selectedDetail, setSelectedDetail] = useState(null);
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }, []);
+
+  // Scroll-reveal section & card entrance animations
+  useEffect(() => {
+    const targets = document.querySelectorAll(
+      'main > section:not(#hero), footer, .sec-title, .process-card, .project-card, .team-card, .blog-card, .footer-quote-box'
+    );
+
+    targets.forEach((el, index) => {
+      el.classList.add('scroll-reveal');
+      el.style.setProperty('--reveal-delay', `${(index % 3) * 65}ms`);
+    });
+
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+    );
+
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div className="page-wrapper">
       {/* Header Navigation */}
-      <Header 
-        onOpenSearch={() => setSearchOpen(true)}
+      <Header
         onOpenMobileMenu={() => setMobileMenuOpen(true)}
       />
 
-      {/* Hero / Banner Three */}
+      {/* Main Content */}
       <main>
-        <HeroBanner onOpenVideo={() => setVideoModalOpen(true)} />
-        <ServicesSection />
+        <HeroBanner onOpenVideo={() => setVideoModalOpen(true)} onSelectDetail={setSelectedDetail} />
+        <ServicesSection onSelectDetail={setSelectedDetail} />
         <AboutSection />
         <BrandMarquee />
-        <PortfolioSection />
+        <PortfolioSection onSelectDetail={setSelectedDetail} />
         <CtaBanner />
-        <TeamSection />
+        <TeamSection onSelectDetail={setSelectedDetail} />
         <WorkingProcessSection />
-        <TestimonialsSection />
-        <BlogSection />
+        <TestimonialsSection onSelectDetail={setSelectedDetail} />
+        <BlogSection onSelectDetail={setSelectedDetail} />
       </main>
 
-      {/* Footer */}
+      {/* Redesigned Footer */}
       <Footer />
 
       {/* Interactive Overlays & Modals */}
-      <SearchModal 
-        isOpen={searchOpen} 
-        onClose={() => setSearchOpen(false)} 
+      <MobileDrawer
+        isOpen={mobileMenuOpen}
+        onClose={() => setMobileMenuOpen(false)}
       />
-      <MobileDrawer 
-        isOpen={mobileMenuOpen} 
-        onClose={() => setMobileMenuOpen(false)} 
+      <VideoModal
+        isOpen={videoModalOpen}
+        onClose={() => setVideoModalOpen(false)}
       />
-      <VideoModal 
-        isOpen={videoModalOpen} 
-        onClose={() => setVideoModalOpen(false)} 
+      <DetailModal
+        item={selectedDetail}
+        onClose={() => setSelectedDetail(null)}
       />
       <BackToTop />
     </div>
   );
 }
-

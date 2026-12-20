@@ -1,17 +1,22 @@
 import React, { useState } from 'react';
-import { 
-  ArrowUpRight, 
-  MapPin, 
-  Phone, 
-  Mail, 
-  Linkedin, 
-  Github, 
-  Twitter, 
-  Youtube 
+import { allServices } from '../services';
+import {
+  ArrowUpRight,
+  MapPin,
+  Phone,
+  Mail,
+  Linkedin,
+  Github,
+  Twitter,
+  Youtube,
+  CheckCircle2
 } from 'lucide-react';
+
+const inquiryTopics = ['Web & Mobile', 'AI & Automation', 'Cloud & DevOps', 'Modernization'];
 
 export default function Footer() {
   const [email, setEmail] = useState('');
+  const [selectedTopic, setSelectedTopic] = useState('Web & Mobile');
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e) => {
@@ -26,44 +31,82 @@ export default function Footer() {
   return (
     <footer className="footer-three" id="footer">
       <div className="container">
-        {/* Top Consultation / Quote Bar */}
-        <div className="footer-quote-box">
+        {/* Clean Enterprise Consultation Card */}
+        <div className="footer-quote-box card-3d">
           <div className="quote-box-text">
-            <h2>Transform Ideas Into Impactful Solutions</h2>
-            <p>Connect with our solutions architects to discuss your technology initiatives.</p>
+            <h2>
+              Let&apos;s Build Something <span className="text-glow-accent">Extraordinary</span> Together
+            </h2>
+            <p>
+              Select your focus area and drop your business email—our solutions architects will send a tailored roadmap.
+            </p>
+
+            {/* Formal Topic Selector Buttons */}
+            <div className="quote-topic-chips" role="group" aria-label="Project focus area">
+              {inquiryTopics.map((topic) => (
+                <button
+                  key={topic}
+                  type="button"
+                  onClick={() => setSelectedTopic(topic)}
+                  className={`topic-chip ${selectedTopic === topic ? 'active' : ''}`}
+                  aria-pressed={selectedTopic === topic}
+                >
+                  {topic}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <form onSubmit={handleSubmit} className="quote-form-flex">
-            <input 
-              type="email" 
-              placeholder="Enter your business email..."
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="quote-input"
-            />
-            <button type="submit" className="thm-btn thm-btn--dark">
-              {submitted ? 'Inquiry Sent!' : 'Get A Proposal'} <ArrowUpRight size={17} />
-            </button>
+          <form onSubmit={handleSubmit} className="quote-form-panel">
+            <div className="quote-form-label">
+              Selected Focus: <strong>{selectedTopic}</strong>
+            </div>
+            <div className="quote-form-flex">
+              <div className="quote-input-group">
+                <Mail size={17} className="quote-input-icon" />
+                <input
+                  type="email"
+                  placeholder="Enter your business email..."
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="quote-input"
+                />
+              </div>
+              <button type="submit" className="thm-btn quote-submit-btn">
+                {submitted ? (
+                  <>
+                    Inquiry Sent <CheckCircle2 size={16} />
+                  </>
+                ) : (
+                  <>
+                    Get A Proposal <ArrowUpRight size={16} />
+                  </>
+                )}
+              </button>
+            </div>
+            <span className="quote-form-note">
+              Free 30-min architecture consultation · NDA-protected
+            </span>
           </form>
         </div>
 
-        {/* 4-Column Main Footer Links */}
+        {/* 4-Column Main Footer Grid */}
         <div className="footer-main-grid">
           {/* Col 1: Brand & Mission */}
-          <div className="footer-widget">
-            <a href="#" className="header-logo" style={{ marginBottom: '20px' }}>
-              <img src="/Logo.svg" alt="OpusByte Logo" className="header-logo-img" />
+          <div className="footer-widget footer-brand-col">
+            <a href="#" className="header-logo footer-logo">
+              <img src={`${import.meta.env.BASE_URL}Logo.svg`} alt="OpusByte Logo" className="header-logo-img" />
               <span>OpusByte</span>
             </a>
             <p className="footer-about-text">
-              OpusByte is a technology solutions company dedicated to helping businesses transform ideas into impactful digital products and intelligent business solutions. Driven by innovation and guided by quality.
+              A technology solutions company dedicated to transforming ambitious ideas into scalable digital products, cloud platforms, and intelligent AI systems.
             </p>
             <div className="footer-social-links">
-              <a href="#" aria-label="LinkedIn"><Linkedin size={18} /></a>
-              <a href="#" aria-label="GitHub"><Github size={18} /></a>
-              <a href="#" aria-label="Twitter"><Twitter size={18} /></a>
-              <a href="#" aria-label="YouTube"><Youtube size={18} /></a>
+              <a href="#" aria-label="LinkedIn"><Linkedin size={16} /></a>
+              <a href="#" aria-label="GitHub"><Github size={16} /></a>
+              <a href="#" aria-label="Twitter"><Twitter size={16} /></a>
+              <a href="#" aria-label="YouTube"><Youtube size={16} /></a>
             </div>
           </div>
 
@@ -71,23 +114,20 @@ export default function Footer() {
           <div className="footer-widget">
             <h3 className="widget-title">Core Services</h3>
             <ul className="footer-links-list">
-              <li><a href="#services">Custom Software Development</a></li>
-              <li><a href="#services">Web Application Development</a></li>
-              <li><a href="#services">Mobile Application Development</a></li>
-              <li><a href="#services">Desktop Software Solutions</a></li>
-              <li><a href="#services">AI Integration & Automation</a></li>
+              {allServices.slice(0, 3).map(({ id, title }) => (
+                <li key={id}><a href="#services">{title}</a></li>
+              ))}
             </ul>
           </div>
 
-          {/* Col 3: Cloud & Modernization */}
+          {/* Col 3: AI & Cloud */}
           <div className="footer-widget">
-            <h3 className="widget-title">Cloud & Systems</h3>
+            <h3 className="widget-title">AI &amp; Cloud</h3>
             <ul className="footer-links-list">
-              <li><a href="#services">Cloud Migration & Cloud-Native</a></li>
-              <li><a href="#services">Legacy System Modernization</a></li>
-              <li><a href="#services">API & System Integration</a></li>
-              <li><a href="#services">Maintenance & Support</a></li>
-              <li><a href="#portfolio">Case Studies & Deliverables</a></li>
+              {allServices.slice(3).map(({ id, title }) => (
+                <li key={id}><a href="#services">{title}</a></li>
+              ))}
+              <li><a href="#portfolio">Case Studies &amp; Deliverables</a></li>
             </ul>
           </div>
 
@@ -96,15 +136,15 @@ export default function Footer() {
             <h3 className="widget-title">Contact OpusByte</h3>
             <ul className="footer-contact-info">
               <li>
-                <MapPin size={18} />
+                <span className="contact-icon-chip"><MapPin size={15} /></span>
                 <span>100 Innovation Way, Suite 400, Technology Corridor, NY 10001</span>
               </li>
               <li>
-                <Phone size={18} />
+                <span className="contact-icon-chip"><Phone size={15} /></span>
                 <a href="tel:18005550198">+1 (800) 555-0198</a>
               </li>
               <li>
-                <Mail size={18} />
+                <span className="contact-icon-chip"><Mail size={15} /></span>
                 <a href="mailto:contact@opusbyte.com">contact@opusbyte.com</a>
               </li>
             </ul>
@@ -113,13 +153,15 @@ export default function Footer() {
 
         {/* Bottom Copyright Bar */}
         <div className="footer-bottom-bar">
-          <p>
-            Copyright © 2026 <strong>OpusByte</strong>. Driven by innovation, guided by quality. All Rights Reserved.
-          </p>
-          <div style={{ display: 'flex', gap: '20px' }}>
+          <div className="footer-bottom-left">
+            <p>
+              © 2026 <strong>OpusByte</strong>. Driven by innovation, guided by quality.
+            </p>
+          </div>
+          <div className="footer-legal-links">
             <a href="#">Privacy Policy</a>
             <a href="#">Terms of Service</a>
-            <a href="#">Security & Compliance</a>
+            <a href="#">Security &amp; Compliance</a>
           </div>
         </div>
       </div>

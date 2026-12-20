@@ -1,47 +1,64 @@
 import React from 'react';
-import { ArrowUpRight, Play, CheckCircle2, Cpu, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Play } from 'lucide-react';
+import HeroIllustration from './HeroIllustration';
 
-export default function HeroBanner({ onOpenVideo }) {
+function HeroTagline() {
+  return (
+    <div className="hero-tagline">
+      <svg className="tagline-pass" viewBox="0 0 36 28" aria-hidden="true">
+        <defs>
+          <linearGradient id="pass-steel" x2=".4" y2="1">
+            <stop stopColor="#135b2a" />
+            <stop offset=".38" stopColor="#1b8335" />
+            <stop offset=".52" stopColor="#77ce91" />
+            <stop offset=".66" stopColor="#1b8335" />
+            <stop offset="1" stopColor="#104f26" />
+          </linearGradient>
+          <clipPath id="pass-brush">
+            <path d="M1 14 C3 11 5 10 7 12 C9 14 10 17 11 19
+              C17 11 27 3 35 1 C27 6 19 15 13 25
+              C11 28 8 27 7 24 C5 19 4 15 1 14Z" />
+          </clipPath>
+          <linearGradient id="pass-sheen">
+            <stop stopColor="white" stopOpacity="0" />
+            <stop offset=".5" stopColor="white" stopOpacity=".72" />
+            <stop offset="1" stopColor="white" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <g clipPath="url(#pass-brush)">
+          <path className="pass-ink" pathLength="100" stroke="url(#pass-steel)" strokeWidth="9"
+            d="M1 13 Q6 11 10 24 Q22 7 35 1" />
+          <rect className="pass-glint" x="-10" width="9" height="28" fill="url(#pass-sheen)" />
+        </g>
+      </svg>
+      <span>Your Technology Partner for Growth</span>
+    </div>
+  );
+}
+
+export default function HeroBanner({ onOpenVideo, onSelectDetail }) {
   return (
     <section className="banner-three" id="hero">
-      {/* Background Decorative Shapes */}
-      <div 
-        className="deco-shape float-bob-x" 
-        style={{ top: '15%', left: '4%', opacity: 0.7 }}
-      >
-        <svg width="45" height="45" viewBox="0 0 45 45" fill="none">
-          <circle cx="22.5" cy="22.5" r="22.5" fill="var(--thm-secondary)" fillOpacity="0.4" />
-        </svg>
-      </div>
-
-      <div 
-        className="deco-shape float-bob-y" 
-        style={{ top: '65%', left: '8%', opacity: 0.6 }}
-      >
-        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
-          <rect width="36" height="36" rx="8" fill="var(--thm-primary)" fillOpacity="0.3" transform="rotate(25 18 18)" />
-        </svg>
-      </div>
-
-      <div 
-        className="deco-shape rotate-me" 
-        style={{ top: '20%', right: '6%', opacity: 0.5 }}
-      >
-        <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
-          <path d="M30 0L39 21L60 30L39 39L30 60L21 39L0 30L21 21L30 0Z" fill="var(--thm-secondary)" fillOpacity="0.6"/>
-        </svg>
-      </div>
-
+      <svg className="hero-frames" aria-hidden="true">
+        <defs>
+          <pattern id="hero-frame-pattern" patternUnits="userSpaceOnUse" width="144" height="88" patternTransform="rotate(-32)">
+            <g fill="none" stroke="#849445" strokeWidth="1.5">
+              <rect x="6" y="6" width="112" height="56" rx="4" />
+              <rect x="24" y="23" width="112" height="56" rx="4" opacity=".7" />
+            </g>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#hero-frame-pattern)" />
+      </svg>
       <div className="container">
         <div className="banner-three-grid">
           {/* Left Content Column */}
           <div className="banner-content">
-            <div className="hero-badge">
-              <Cpu size={16} color="var(--thm-primary)" />
-              <span>Technology Solutions & AI Innovation</span>
-            </div>
-
-            <h1>Transform Ideas Into<br />Impactful Digital Products</h1>
+            <HeroTagline />
+            <h1>
+              Transform Ideas Into{' '}
+              <span className="text-glow-accent">Impactful</span> Digital Products
+            </h1>
 
             <p className="hero-desc">
               We combine software engineering excellence, cloud technologies, and artificial intelligence to deliver innovative solutions that drive growth, efficiency, and long-term success.
@@ -49,50 +66,22 @@ export default function HeroBanner({ onOpenVideo }) {
 
             <div className="banner-btn-group">
               <a href="#services" className="thm-btn">
-                Explore Services <ArrowUpRight size={17} />
+                Explore Services <ArrowUpRight size={16} />
               </a>
 
-              <div className="video-trigger-btn" onClick={onOpenVideo}>
-                <div className="play-pulse-circle">
-                  <Play size={20} fill="#fff" />
-                </div>
-                <div className="video-btn-text">
+              <button type="button" className="video-trigger-btn" onClick={onOpenVideo}>
+                <span className="play-pulse-circle">
+                  <Play size={16} fill="currentColor" />
+                </span>
+                <span className="video-btn-text">
                   <span className="label">Watch Company</span>
                   <span className="title">Overview Video</span>
-                </div>
-              </div>
+                </span>
+              </button>
             </div>
           </div>
 
-          {/* Right Image Composition Column */}
-          <div className="banner-images-wrapper">
-            {/* Floating Metric Card */}
-            <div className="hero-floating-stat float-bob-y">
-              <div className="stat-icon-box">
-                <CheckCircle2 size={24} />
-              </div>
-              <div className="stat-text">
-                <h4>99.9%</h4>
-                <p>Enterprise Scalability & SLA</p>
-              </div>
-            </div>
-
-            {/* Main Technology Solutions Visual */}
-            <div className="hero-main-card">
-              <img 
-                src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=900&q=80" 
-                alt="OpusByte Software Engineers Designing Scalable Systems" 
-              />
-            </div>
-
-            {/* Secondary Accent Card */}
-            <div className="hero-secondary-card float-bob-x">
-              <img 
-                src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80" 
-                alt="Intelligent Cloud & AI Integration" 
-              />
-            </div>
-          </div>
+          <HeroIllustration onSelectDetail={onSelectDetail} />
         </div>
       </div>
     </section>
